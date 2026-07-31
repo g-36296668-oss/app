@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kuiz Termokimia · Sains Tingkatan 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg-0:#080a1c; --bg-1:#0e1030; --surface:#15183c; --surface-2:#1b1f4a;
+  --border:#2a2f63; --border-soft:#232750;
+  --ink:#eef1ff; --muted:#9aa0cc; --faint:#6b719f;
+  --c-teal:#37d3c4; --c-violet:#9e8bff; --c-amber:#f6b44c; --c-rose:#ff7ea6;
+  --ok:#4ad893; --ok-soft:rgba(74,216,147,.15); --ok-line:rgba(74,216,147,.6);
+  --no:#f77b8a; --no-soft:rgba(247,123,138,.15); --no-line:rgba(247,123,138,.55);
+  --shadow:0 18px 44px -22px rgba(0,0,0,.78);
+  --disp:"Space Grotesk","Inter",system-ui,sans-serif;
+  --body:"Inter",system-ui,sans-serif; --mono:"Space Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box} html{-webkit-text-size-adjust:100%}
+body{margin:0; font-family:var(--body); color:var(--ink); line-height:1.5;
+  background:
+    radial-gradient(1100px 560px at 82% -6%, rgba(158,139,255,.20) 0%, rgba(158,139,255,0) 60%),
+    radial-gradient(900px 520px at -6% 4%, rgba(55,211,196,.16) 0%, rgba(55,211,196,0) 58%),
+    radial-gradient(1000px 620px at 50% 108%, rgba(255,126,166,.12) 0%, rgba(255,126,166,0) 60%),
+    linear-gradient(180deg,var(--bg-1) 0%, var(--bg-0) 100%);
+  background-attachment:fixed; min-height:100vh;}
+.wrap{position:relative; z-index:1; max-width:660px; margin:0 auto; padding:16px 16px 112px}
+.title{position:relative; overflow:hidden; border:1px solid var(--border); border-radius:18px; padding:20px 20px 22px;
+  background:linear-gradient(160deg,rgba(27,31,74,.7),rgba(15,17,46,.7)); box-shadow:var(--shadow)}
+.title .eyebrow{font-family:var(--mono); font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:var(--c-violet)}
+.title h1{font-family:var(--disp); font-weight:700; letter-spacing:-.02em; font-size:clamp(26px,7vw,38px); line-height:1.03; margin:9px 0 0}
+.title h1 .en{color:var(--muted); font-weight:500}
+.title .wavebg{position:absolute; left:0; right:0; bottom:-2px; height:34px; width:100%; opacity:.5; color:var(--c-violet)}
+.title p{margin:11px 0 0; color:var(--muted); font-size:13.5px; max-width:44ch}
+.section{margin-top:28px}
+.sec-head{display:flex; align-items:center; gap:12px; padding:0 2px}
+.sec-num{font-family:var(--disp); font-weight:700; font-size:30px; line-height:1; letter-spacing:-.02em; color:var(--accent)}
+.sec-meta .k{font-family:var(--mono); font-size:10.5px; letter-spacing:.2em; text-transform:uppercase; color:var(--accent)}
+.sec-meta h2{font-family:var(--disp); font-weight:600; font-size:17px; margin:2px 0 0; letter-spacing:-.01em}
+.sec-meta h2 .en{color:var(--muted); font-weight:500}
+.sec-rule{color:var(--accent); margin:12px 0 2px; height:14px; opacity:.85}
+.sec-rule svg{display:block; width:100%; height:14px}
+#secA{--accent:var(--c-teal)} #secB{--accent:var(--c-violet)} #secC{--accent:var(--c-amber)} #secD{--accent:var(--c-rose)}
+.card{position:relative; margin-top:15px; padding:17px 16px 15px; border:1px solid var(--border-soft); border-radius:16px;
+  background:linear-gradient(180deg,var(--surface),var(--bg-1)); box-shadow:var(--shadow)}
+.q-head{display:flex; align-items:center; gap:9px; margin-bottom:10px}
+.q-num{font-family:var(--mono); font-weight:700; font-size:12.5px; color:var(--bg-0); background:var(--accent); border-radius:7px; padding:3px 8px; min-width:30px; text-align:center}
+.q-tag{font-family:var(--mono); font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent)}
+.q-mark{margin-left:auto; font-size:19px; line-height:1; opacity:0; transform:scale(.6); transition:.2s}
+.card.answered .q-mark{opacity:1; transform:scale(1)}
+.card.correct .q-mark::after{content:"\2714"; color:var(--ok)}
+.card.wrong   .q-mark::after{content:"\2716"; color:var(--no)}
+.q-text{font-family:var(--disp); font-weight:500; font-size:16px; letter-spacing:-.005em}
+.q-text .t-en{color:var(--muted); font-weight:400}
+.q-fig{margin:13px 0 3px; border:1px solid var(--border); border-radius:12px; padding:12px 10px; background:rgba(255,255,255,.02); color:var(--accent)}
+.q-fig svg{display:block; width:100%; height:auto; max-height:190px}
+.opts{display:flex; flex-direction:column; gap:9px; margin-top:13px}
+.opt{display:flex; align-items:flex-start; gap:11px; width:100%; text-align:left; font-family:var(--body); font-size:14.5px; color:var(--ink); cursor:pointer;
+  background:var(--surface-2); border:1px solid var(--border-soft); border-radius:12px; padding:12px 13px; transition:border-color .15s, background .15s, transform .05s}
+.opt:hover{border-color:var(--accent); background:rgba(255,255,255,.035)}
+.opt:active{transform:translateY(1px)}
+.opt:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+.opt-let{flex:0 0 auto; width:24px; height:24px; border-radius:7px; display:grid; place-items:center; font-family:var(--mono); font-weight:700; font-size:12.5px; color:var(--muted); background:rgba(255,255,255,.05); border:1px solid var(--border-soft); margin-top:1px; transition:.15s}
+.opt .txt .t-en{display:block; color:var(--muted); font-size:12.5px; margin-top:2px}
+.opts.locked .opt{cursor:default}
+.opts.locked .opt:hover{background:var(--surface-2); border-color:var(--border-soft)}
+.opt.is-correct{border-color:var(--ok-line); background:var(--ok-soft)}
+.opt.is-correct .opt-let{background:var(--ok); color:#04120a; border-color:var(--ok)}
+.opt.is-wrong{border-color:var(--no-line); background:var(--no-soft)}
+.opt.is-wrong .opt-let{background:var(--no); color:#1a0407; border-color:var(--no)}
+.feedback{display:none; margin-top:12px; padding:12px 13px; border-radius:11px; border:1px solid var(--border-soft); background:rgba(255,255,255,.028); font-size:13.5px}
+.card.answered .feedback{display:block}
+.fb-badge{font-family:var(--mono); font-weight:700; font-size:11px; letter-spacing:.08em; text-transform:uppercase; display:inline-block; padding:3px 8px; border-radius:6px; margin-bottom:7px}
+.card.correct .fb-badge{color:var(--ok); background:var(--ok-soft); border:1px solid var(--ok-line)}
+.card.wrong   .fb-badge{color:var(--no); background:var(--no-soft); border:1px solid var(--no-line)}
+.feedback .exp{color:var(--muted); line-height:1.55}
+.feedback .exp .t-en{display:block; margin-top:3px; color:var(--faint)}
+.results{margin-top:36px; border:1px solid var(--border); border-radius:20px; overflow:hidden; background:linear-gradient(165deg,rgba(27,31,74,.9),rgba(14,16,44,.92)); box-shadow:var(--shadow)}
+.rtop{padding:22px 20px 16px; display:flex; align-items:center; gap:18px; flex-wrap:wrap}
+.rscore{font-family:var(--disp); font-weight:700; letter-spacing:-.02em; line-height:.9}
+.rscore .big{font-size:52px} .rscore .big b{color:var(--c-violet)} .rscore .of{font-size:19px; color:var(--muted)}
+.rmsg{flex:1; min-width:180px}
+.rmsg .m{font-family:var(--disp); font-weight:600; font-size:18px}
+.rmsg .m .en{display:block; color:var(--muted); font-weight:500; font-size:14px; margin-top:2px}
+.rpct{font-family:var(--mono); font-size:12px; color:var(--faint); margin-top:6px}
+.rbar{height:9px; margin:0 20px; border-radius:99px; background:rgba(255,255,255,.08); overflow:hidden}
+.rbar > i{display:block; height:100%; width:0; background:linear-gradient(90deg,var(--c-teal),var(--c-violet),var(--c-amber),var(--c-rose)); border-radius:99px; transition:width .5s}
+.rbreak{display:flex; flex-wrap:wrap; gap:9px; padding:16px 20px 4px}
+.rcell{flex:1 1 45%; border:1px solid var(--border-soft); border-radius:12px; padding:11px 12px; background:rgba(255,255,255,.02)}
+.rcell .lab{font-family:var(--mono); font-size:10px; letter-spacing:.1em; text-transform:uppercase}
+.rcell.a .lab{color:var(--c-teal)} .rcell.b .lab{color:var(--c-violet)} .rcell.c .lab{color:var(--c-amber)} .rcell.d .lab{color:var(--c-rose)}
+.rcell .val{font-family:var(--disp); font-weight:600; font-size:20px; margin-top:3px}
+.rcell .val small{color:var(--muted); font-size:13px; font-weight:500}
+.racts{padding:14px 20px 22px}
+.reset{width:100%; font-family:var(--disp); font-weight:600; font-size:15px; color:var(--ink); background:var(--surface-2); border:1px solid var(--border); border-radius:13px; padding:14px; cursor:pointer; transition:.15s; display:flex; align-items:center; justify-content:center; gap:8px; flex-wrap:wrap}
+.reset:hover{border-color:var(--c-violet); background:rgba(158,139,255,.07)}
+.reset:focus-visible{outline:2px solid var(--c-violet); outline-offset:2px}
+.reset .en{color:var(--muted); font-weight:500}
+.reset .note{display:block; width:100%; text-align:center; font-family:var(--body); font-weight:400; font-size:11.5px; color:var(--faint); margin-top:6px}
+.foot{text-align:center; color:var(--faint); font-size:12px; margin-top:24px; line-height:1.6}
+.foot .t-en{display:block}
+.dock{position:fixed; left:0; right:0; bottom:0; z-index:60; background:rgba(8,10,26,.93); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border-top:1px solid var(--border); box-shadow:0 -14px 30px -20px rgba(0,0,0,.95); padding:10px 16px; padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+.dock-prog{position:absolute; left:0; top:0; height:3px; width:100%; background:rgba(255,255,255,.08)}
+.dock-prog > i{display:block; height:100%; width:0; background:linear-gradient(90deg,var(--c-teal),var(--c-violet),var(--c-amber),var(--c-rose)); transition:width .4s cubic-bezier(.4,.1,.2,1)}
+.dock-inner{max-width:660px; margin:0 auto; display:flex; align-items:center; gap:12px}
+.lang{display:inline-flex; background:var(--surface); border:1px solid var(--border); border-radius:11px; padding:3px; gap:2px}
+.lang button{font-family:var(--mono); font-size:12px; letter-spacing:.03em; color:var(--muted); background:transparent; border:0; padding:6px 11px; border-radius:8px; cursor:pointer; transition:.15s}
+.lang button.on{background:var(--surface-2); color:var(--ink); box-shadow:inset 0 0 0 1px var(--border-soft)}
+.lang button:hover{color:var(--ink)}
+.dock-score{margin-left:auto; font-family:var(--disp); font-weight:600; font-size:15px; letter-spacing:-.01em; white-space:nowrap}
+.dock-score b{color:var(--c-violet)}
+body.lang-both .t-en{display:inline}
+body.lang-ms  .t-en{display:none !important}
+body.lang-en  .t-ms{display:none !important}
+body.lang-both .q-text .t-en, body.lang-both .exp .t-en, body.lang-both .opt .txt .t-en{display:block}
+@media(prefers-reduced-motion:reduce){ *{animation:none !important; transition:none !important} }
+</style>
+</head>
+<body class="lang-both">
+<div class="wrap">
+  <header class="title">
+    <div class="eyebrow">Bab 5 · Sains Tingkatan 3</div>
+    <h1>Termokimia <span class="en">/ Thermochemistry</span></h1>
+    <p>40 soalan aneka pilihan. Ketik satu jawapan untuk melihat sama ada betul dan membaca penerangan ringkas.</p>
+    <svg class="wavebg" viewBox="0 0 320 16" preserveAspectRatio="none" aria-hidden="true"><polyline points="0.0,8.0 4.0,4.7 8.0,4.3 12.0,7.0 16.0,10.7 20.0,12.0 24.0,9.9 28.0,6.1 32.0,4.0 36.0,5.3 40.0,9.0 44.0,11.7 48.0,11.3 52.0,8.0 56.0,4.7 60.0,4.3 64.0,7.0 68.0,10.7 72.0,12.0 76.0,9.9 80.0,6.1 84.0,4.0 88.0,5.3 92.0,9.0 96.0,11.7 100.0,11.3 104.0,8.0 108.0,4.7 112.0,4.3 116.0,7.0 120.0,10.7 124.0,12.0 128.0,9.9 132.0,6.1 136.0,4.0 140.0,5.3 144.0,9.0 148.0,11.7 152.0,11.3 156.0,8.0 160.0,4.7 164.0,4.3 168.0,7.0 172.0,10.7 176.0,12.0 180.0,9.9 184.0,6.1 188.0,4.0 192.0,5.3 196.0,9.0 200.0,11.7 204.0,11.3 208.0,8.0 212.0,4.7 216.0,4.3 220.0,7.0 224.0,10.7 228.0,12.0 232.0,9.9 236.0,6.1 240.0,4.0 244.0,5.3 248.0,9.0 252.0,11.7 256.0,11.3 260.0,8.0 264.0,4.7 268.0,4.3 272.0,7.0 276.0,10.7 280.0,12.0 284.0,9.9 288.0,6.1 292.0,4.0 296.0,5.3 300.0,9.0 304.0,11.7 308.0,11.3 312.0,8.0 316.0,4.7 320.0,4.3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+  </header>
+  <div id="quiz"></div>
+  <section class="results" id="results" aria-live="polite">
+    <div class="rtop">
+      <div class="rscore"><span class="big"><b id="rNum">0</b></span><span class="of"> / 40</span></div>
+      <div class="rmsg">
+        <div class="m" id="rMsg"><span class="t-ms">Jawab soalan untuk melihat skor anda.</span><span class="t-en">Answer the questions to see your score.</span></div>
+        <div class="rpct" id="rPct">0% &middot; 0 dijawab</div>
+      </div>
+    </div>
+    <div class="rbar"><i id="rBar"></i></div>
+    <div class="rbreak">
+      <div class="rcell a"><div class="lab">01 · Asas</div><div class="val"><span id="rA">0</span><small> / 8</small></div></div>
+      <div class="rcell b"><div class="lab">02 · Ekso</div><div class="val"><span id="rB">0</span><small> / 12</small></div></div>
+      <div class="rcell c"><div class="lab">03 · Endo</div><div class="val"><span id="rC">0</span><small> / 12</small></div></div>
+      <div class="rcell d"><div class="lab">04 · Aplikasi</div><div class="val"><span id="rD">0</span><small> / 8</small></div></div>
+    </div>
+    <div class="racts">
+      <button class="reset" id="resetBtn"><span class="t-ms">Cuba semula</span><span class="t-en">&nbsp;/ Try again</span>
+        <span class="note">Pilihan jawapan diselak semula setiap kali · Answer options are reshuffled each time</span>
+      </button>
+    </div>
+  </section>
+  <p class="foot">
+    <span class="t-ms">Soalan disusun daripada nota Sains Tingkatan 3, Bab 5 (Termokimia).</span>
+    <span class="t-en">Questions compiled from Form 3 Science notes, Chapter 5 (Thermochemistry).</span>
+  </p>
+</div>
+<div class="dock">
+  <div class="dock-prog"><i id="tkBar"></i></div>
+  <div class="dock-inner">
+    <div class="lang" role="group" aria-label="Bahasa / Language">
+      <button data-lang="both" class="on">Dwi</button><button data-lang="ms">BM</button><button data-lang="en">EN</button>
+    </div>
+    <div class="dock-score">Skor <b id="tkScore">0</b> / 40</div>
+  </div>
+</div>
+<script>
+const DATA = {"sections": [{"id": "A", "num": "01", "tms": "Asas Termokimia", "ten": "Thermochemistry Basics", "accent": "var(--c-teal)"}, {"id": "B", "num": "02", "tms": "Tindak Balas Eksotermik", "ten": "Exothermic Reactions", "accent": "var(--c-violet)"}, {"id": "C", "num": "03", "tms": "Tindak Balas Endotermik", "ten": "Endothermic Reactions", "accent": "var(--c-amber)"}, {"id": "D", "num": "04", "tms": "Perbandingan & Aplikasi", "ten": "Comparison & Applications", "accent": "var(--c-rose)"}], "questions": [{"sec": "A", "qms": "Apakah itu termokimia?", "qen": "What is thermochemistry?", "opts": [["Kajian tentang perubahan haba semasa tindak balas kimia", "The study of heat changes during chemical reactions"], ["Kajian tentang pergerakan planet", "The study of the motion of planets"], ["Kajian tentang bunyi", "The study of sound"], ["Kajian tentang cahaya", "The study of light"]], "ans": 0, "ems": "Termokimia ialah kajian tentang perubahan tenaga haba semasa tindak balas kimia.", "een": "Thermochemistry is the study of heat energy changes during chemical reactions.", "svg": null}, {"sec": "A", "qms": "Semasa tindak balas kimia berlaku, haba boleh...", "qen": "During a chemical reaction, heat can be...", "opts": [["Diserap atau dibebaskan", "Absorbed or released"], ["Hanya dicipta", "Only created"], ["Hanya dimusnahkan", "Only destroyed"], ["Tidak pernah berubah", "Never changed"]], "ans": 0, "ems": "Apabila tindak balas kimia berlaku, tenaga haba diserap atau dibebaskan.", "een": "When a chemical reaction occurs, heat energy is absorbed or released.", "svg": null}, {"sec": "A", "qms": "Apakah yang berlaku kepada haba apabila ikatan dalam sebatian diputuskan?", "qen": "What happens to heat when a bond in a compound is broken?", "opts": [["Haba diserap", "Heat is absorbed"], ["Haba dibebaskan", "Heat is released"], ["Tiada perubahan haba", "No heat change"], ["Haba dimusnahkan", "Heat is destroyed"]], "ans": 0, "ems": "Haba diserap untuk memutuskan ikatan dalam sebatian.", "een": "Heat is absorbed to break a bond in a compound.", "svg": null}, {"sec": "A", "qms": "Apakah yang berlaku kepada haba apabila ikatan terbentuk?", "qen": "What happens to heat when a bond is formed?", "opts": [["Haba dibebaskan", "Heat is released"], ["Haba diserap", "Heat is absorbed"], ["Haba dimusnahkan", "Heat is destroyed"], ["Tiada apa berlaku", "Nothing happens"]], "ans": 0, "ems": "Haba dibebaskan apabila ikatan terbentuk.", "een": "Heat is released when a bond is formed.", "svg": null}, {"sec": "A", "qms": "Tindak balas kimia boleh dikelaskan kepada dua jenis. Apakah dua jenis itu?", "qen": "Chemical reactions can be classified into two types. What are they?", "opts": [["Tindak balas eksotermik dan endotermik", "Exothermic and endothermic reactions"], ["Tindak balas cepat dan lambat", "Fast and slow reactions"], ["Tindak balas asid dan bes", "Acid and base reactions"], ["Tindak balas cahaya dan bunyi", "Light and sound reactions"]], "ans": 0, "ems": "Tindak balas kimia dikelaskan kepada tindak balas eksotermik dan endotermik.", "een": "Chemical reactions are classified into exothermic and endothermic reactions.", "svg": null}, {"sec": "A", "qms": "Perubahan haba (tenaga) berlaku dalam ... tindak balas kimia.", "qen": "A heat (energy) change occurs in ... chemical reactions.", "opts": [["kebanyakan", "most"], ["tiada", "no"], ["hanya satu", "only one"], ["tiada satu pun", "none of the"]], "ans": 0, "ems": "Perubahan haba atau tenaga berlaku dalam kebanyakan tindak balas kimia.", "een": "A heat or energy change occurs in most chemical reactions.", "svg": null}, {"sec": "A", "qms": "Prinsip termokimia diaplikasikan dalam pembuatan apa?", "qen": "The principles of thermochemistry are applied in making what?", "opts": [["Pek panas dan pek sejuk", "Hot packs and cold packs"], ["Cermin dan kaca", "Mirrors and glass"], ["Bateri kereta sahaja", "Only car batteries"], ["Wayar elektrik", "Electrical wires"]], "ans": 0, "ems": "Tindak balas eksotermik dan endotermik diaplikasikan dalam pembuatan pek panas dan pek sejuk.", "een": "Exothermic and endothermic reactions are applied in making hot and cold packs.", "svg": null}, {"sec": "A", "qms": "Termokimia menumpukan perhatian kepada pertukaran tenaga antara tindak balas dengan apa?", "qen": "Thermochemistry focuses on the exchange of energy between a reaction and what?", "opts": [["Persekitarannya (sekeliling)", "Its surroundings"], ["Cahaya matahari", "Sunlight"], ["Graviti", "Gravity"], ["Bunyi", "Sound"]], "ans": 0, "ems": "Termokimia menumpu pada pertukaran tenaga haba dengan persekitarannya.", "een": "Thermochemistry focuses on the exchange of heat energy with its surroundings.", "svg": null}, {"sec": "B", "qms": "Apakah takrif tindak balas eksotermik?", "qen": "What is the definition of an exothermic reaction?", "opts": [["Tindak balas yang membebaskan haba ke persekitaran", "A reaction that releases heat to the surroundings"], ["Tindak balas yang menyerap haba dari persekitaran", "A reaction that absorbs heat from the surroundings"], ["Tindak balas yang tidak melibatkan haba", "A reaction with no heat involved"], ["Tindak balas yang menghasilkan cahaya sahaja", "A reaction that only produces light"]], "ans": 0, "ems": "Tindak balas eksotermik membebaskan tenaga haba ke persekitaran.", "een": "An exothermic reaction releases heat energy to the surroundings.", "svg": null}, {"sec": "B", "qms": "Semasa tindak balas eksotermik, apakah yang berlaku kepada suhu persekitaran?", "qen": "During an exothermic reaction, what happens to the surrounding temperature?", "opts": [["Meningkat", "Increases"], ["Menurun", "Decreases"], ["Kekal", "Stays the same"], ["Menjadi sifar", "Becomes zero"]], "ans": 0, "ems": "Haba dibebaskan ke persekitaran, jadi suhu sekeliling meningkat.", "een": "Heat is released to the surroundings, so the surrounding temperature increases.", "svg": null}, {"sec": "B", "qms": "Bagaimanakah keadaan bekas semasa tindak balas eksotermik?", "qen": "How does the container feel during an exothermic reaction?", "opts": [["Terasa panas", "Feels hot"], ["Terasa sejuk", "Feels cool"], ["Terasa sama", "Feels the same"], ["Terasa basah", "Feels wet"]], "ans": 0, "ems": "Kandungan dalam bekas menjadi panas, jadi bekas terasa panas apabila disentuh.", "een": "The contents become hot, so the container feels hot when touched.", "svg": null}, {"sec": "B", "qms": "Dalam tindak balas eksotermik, bahan tindak balas akan ... haba ke persekitaran.", "qen": "In an exothermic reaction, the reactant will ... heat to the surroundings.", "opts": [["Kehilangan", "Lose"], ["Menerima", "Gain"], ["Menyimpan", "Store"], ["Menggandakan", "Double"]], "ans": 0, "ems": "Bahan tindak balas kehilangan haba ke persekitaran.", "een": "The reactant loses heat to the surroundings.", "svg": null}, {"sec": "B", "qms": "Bagaimanakah jumlah kandungan tenaga hasil berbanding bahan tindak balas dalam tindak balas eksotermik?", "qen": "How does the total energy of the products compare with the reactants in an exothermic reaction?", "opts": [["Kurang daripada bahan tindak balas", "Less than the reactants"], ["Lebih daripada bahan tindak balas", "More than the reactants"], ["Sama dengan bahan tindak balas", "Equal to the reactants"], ["Sifar", "Zero"]], "ans": 0, "ems": "Jumlah kandungan tenaga hasil adalah kurang daripada bahan tindak balas kerana haba dibebaskan.", "een": "The total energy of the products is less than the reactants because heat is released.", "svg": null}, {"sec": "B", "qms": "Rajah menunjukkan dua profil tenaga, P dan Q. Yang manakah mewakili tindak balas EKSOTERMIK?", "qen": "The diagram shows two energy profiles, P and Q. Which represents an EXOTHERMIC reaction?", "opts": [["P (hasil lebih rendah daripada bahan)", "P (products lower than reactants)"], ["Q (hasil lebih tinggi daripada bahan)", "Q (products higher than reactants)"], ["Kedua-duanya", "Both"], ["Tiada", "Neither"]], "ans": 0, "ems": "Dalam tindak balas eksotermik, tenaga hasil lebih rendah daripada bahan kerana haba dibebaskan — iaitu profil P.", "een": "In an exothermic reaction, the products' energy is lower than the reactants' because heat is released — profile P.", "svg": "<svg viewBox=\"0 0 400 190\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Profil tenaga / Energy profiles\">\n<line x1=\"200\" y1=\"20\" x2=\"200\" y2=\"164\" stroke=\"rgba(255,255,255,.12)\" stroke-width=\"1\"/>\n<!-- Panel P : exothermic (products lower) -->\n<line x1=\"34\" y1=\"28\" x2=\"34\" y2=\"150\" stroke=\"rgba(255,255,255,.35)\" stroke-width=\"1.4\"/>\n<path d=\"M34,28 l-3,7 h6 z\" fill=\"rgba(255,255,255,.55)\"/>\n<text x=\"30\" y=\"98\" fill=\"var(--faint,#9aa0cc)\" font-family=\"Space Mono, monospace\" font-size=\"9\" transform=\"rotate(-90 30 98)\" text-anchor=\"middle\" opacity=\".8\">Tenaga</text>\n<line x1=\"46\" y1=\"58\" x2=\"90\" y2=\"58\" stroke=\"currentColor\" stroke-width=\"2.6\"/>\n<line x1=\"118\" y1=\"122\" x2=\"178\" y2=\"122\" stroke=\"currentColor\" stroke-width=\"2.6\"/>\n<path d=\"M90,58 Q105,45 118,122\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\"/>\n<line x1=\"150\" y1=\"66\" x2=\"150\" y2=\"114\" stroke=\"#eef1ff\" stroke-width=\"1.5\"/>\n<path d=\"M150,114 l-4,-8 h8 z\" fill=\"#eef1ff\"/>\n<text x=\"68\" y=\"52\" fill=\"#eef1ff\" font-family=\"Space Mono, monospace\" font-size=\"9.5\" text-anchor=\"middle\">Bahan</text>\n<text x=\"148\" y=\"136\" fill=\"#eef1ff\" font-family=\"Space Mono, monospace\" font-size=\"9.5\" text-anchor=\"middle\">Hasil</text>\n<text x=\"105\" y=\"180\" fill=\"#eef1ff\" font-family=\"Space Mono, monospace\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\">P</text>\n<!-- Panel Q : endothermic (products higher) -->\n<line x1=\"214\" y1=\"28\" x2=\"214\" y2=\"150\" stroke=\"rgba(255,255,255,.35)\" stroke-width=\"1.4\"/>\n<path d=\"M214,28 l-3,7 h6 z\" fill=\"rgba(255,255,255,.55)\"/>\n<text x=\"210\" y=\"98\" fill=\"var(--faint,#9aa0cc)\" font-family=\"Space Mono, monospace\" font-size=\"9\" transform=\"rotate(-90 210 98)\" text-anchor=\"middle\" opacity=\".8\">Tenaga</text>\n<line x1=\"226\" y1=\"122\" x2=\"270\" y2=\"122\" stroke=\"currentColor\" stroke-width=\"2.6\"/>\n<line x1=\"300\" y1=\"58\" x2=\"360\" y2=\"58\" stroke=\"currentColor\" stroke-width=\"2.6\"/>\n<path d=\"M270,122 Q286,108 300,58\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\"/>\n<line x1=\"332\" y1=\"114\" x2=\"332\" y2=\"66\" stroke=\"#eef1ff\" stroke-width=\"1.5\"/>\n<path d=\"M332,66 l-4,8 h8 z\" fill=\"#eef1ff\"/>\n<text x=\"248\" y=\"136\" fill=\"#eef1ff\" font-family=\"Space Mono, monospace\" font-size=\"9.5\" text-anchor=\"middle\">Bahan</text>\n<text x=\"330\" y=\"52\" fill=\"#eef1ff\" font-family=\"Space Mono, monospace\" font-size=\"9.5\" text-anchor=\"middle\">Hasil</text>\n<text x=\"292\" y=\"180\" fill=\"#eef1ff\" font-family=\"Space Mono, monospace\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\">Q</text>\n</svg>"}, {"sec": "B", "qms": "Yang manakah contoh tindak balas eksotermik?", "qen": "Which is an example of an exothermic reaction?", "opts": [["Pembakaran kertas", "Burning of paper"], ["Fotosintesis", "Photosynthesis"], ["Peleburan ais", "Melting of ice"], ["Membuat kek", "Baking a cake"]], "ans": 0, "ems": "Pembakaran kertas ialah tindak balas eksotermik kerana membebaskan haba.", "een": "Burning paper is exothermic because it releases heat.", "svg": null}, {"sec": "B", "qms": "Melarutkan hablur natrium hidroksida di dalam air ialah tindak balas...", "qen": "Dissolving sodium hydroxide crystals in water is a ... reaction.", "opts": [["Eksotermik", "Exothermic"], ["Endotermik", "Endothermic"], ["Tidak berlaku", "Non-reacting"], ["Neutral", "Neutral"]], "ans": 0, "ems": "Melarutkan natrium hidroksida membebaskan haba — eksotermik (bekas menjadi panas).", "een": "Dissolving sodium hydroxide releases heat — exothermic (the container becomes hot).", "svg": null}, {"sec": "B", "qms": "Mencairkan asid sulfurik pekat dengan air ialah tindak balas...", "qen": "Diluting concentrated sulfuric acid with water is a ... reaction.", "opts": [["Eksotermik", "Exothermic"], ["Endotermik", "Endothermic"], ["Tiada perubahan haba", "No heat change"], ["Endotermik lemah", "Weakly endothermic"]], "ans": 0, "ems": "Mencairkan asid sulfurik pekat membebaskan banyak haba — eksotermik.", "een": "Diluting concentrated sulfuric acid releases a lot of heat — exothermic.", "svg": null}, {"sec": "B", "qms": "Antara berikut, yang manakah tindak balas eksotermik?", "qen": "Which of the following is an exothermic reaction?", "opts": [["Paku besi berkarat", "Rusting of an iron nail"], ["Peleburan ais", "Melting of ice"], ["Pendidihan air", "Boiling water"], ["Penyejatan air", "Evaporation of water"]], "ans": 0, "ems": "Pengaratan paku besi membebaskan haba — eksotermik.", "een": "The rusting of an iron nail releases heat — exothermic.", "svg": null}, {"sec": "B", "qms": "Proses fizikal manakah yang bersifat eksotermik?", "qen": "Which physical process is exothermic?", "opts": [["Kondensasi (pemeluwapan) wap air", "Condensation of water vapour"], ["Peleburan ais", "Melting of ice"], ["Pendidihan", "Boiling"], ["Penyejatan", "Evaporation"]], "ans": 0, "ems": "Kondensasi membebaskan haba — eksotermik. Peleburan, pendidihan dan penyejatan menyerap haba (endotermik).", "een": "Condensation releases heat — exothermic. Melting, boiling and evaporation absorb heat (endothermic).", "svg": null}, {"sec": "B", "qms": "Respirasi (pernafasan sel) ialah tindak balas...", "qen": "Respiration (cellular) is a ... reaction.", "opts": [["Eksotermik", "Exothermic"], ["Endotermik", "Endothermic"], ["Tiada haba", "Heat-free"], ["Endotermik seperti fotosintesis", "Endothermic like photosynthesis"]], "ans": 0, "ems": "Respirasi membebaskan tenaga haba — eksotermik.", "een": "Respiration releases heat energy — exothermic.", "svg": null}, {"sec": "C", "qms": "Apakah takrif tindak balas endotermik?", "qen": "What is the definition of an endothermic reaction?", "opts": [["Tindak balas yang menyerap haba dari persekitaran", "A reaction that absorbs heat from the surroundings"], ["Tindak balas yang membebaskan haba ke persekitaran", "A reaction that releases heat to the surroundings"], ["Tindak balas tanpa perubahan tenaga", "A reaction with no energy change"], ["Tindak balas yang menghasilkan bunyi", "A reaction that produces sound"]], "ans": 0, "ems": "Tindak balas endotermik menyerap haba dari persekitaran.", "een": "An endothermic reaction absorbs heat from the surroundings.", "svg": null}, {"sec": "C", "qms": "Semasa tindak balas endotermik, apakah yang berlaku kepada suhu persekitaran?", "qen": "During an endothermic reaction, what happens to the surrounding temperature?", "opts": [["Menurun", "Decreases"], ["Meningkat", "Increases"], ["Kekal", "Stays the same"], ["Berganda", "Doubles"]], "ans": 0, "ems": "Haba diserap dari persekitaran, jadi suhu sekeliling menurun.", "een": "Heat is absorbed from the surroundings, so the temperature decreases.", "svg": null}, {"sec": "C", "qms": "Bagaimanakah keadaan bekas semasa tindak balas endotermik?", "qen": "How does the container feel during an endothermic reaction?", "opts": [["Terasa sejuk", "Feels cool"], ["Terasa panas", "Feels hot"], ["Terasa sama", "Feels the same"], ["Terasa kering", "Feels dry"]], "ans": 0, "ems": "Kandungan menjadi sejuk, jadi bekas terasa sejuk apabila disentuh.", "een": "The contents become cool, so the container feels cool when touched.", "svg": null}, {"sec": "C", "qms": "Dalam tindak balas endotermik, bahan tindak balas akan ... haba dari persekitaran.", "qen": "In an endothermic reaction, the reactant will ... heat from the surroundings.", "opts": [["Menerima (mendapat)", "Gain"], ["Kehilangan", "Lose"], ["Memusnahkan", "Destroy"], ["Memantulkan", "Reflect"]], "ans": 0, "ems": "Bahan tindak balas menerima (menyerap) haba dari persekitaran.", "een": "The reactant gains (absorbs) heat from the surroundings.", "svg": null}, {"sec": "C", "qms": "Jumlah kandungan tenaga hasil dalam tindak balas endotermik adalah...", "qen": "The total energy of the products in an endothermic reaction is...", "opts": [["Lebih daripada bahan tindak balas", "More than the reactants"], ["Kurang daripada bahan tindak balas", "Less than the reactants"], ["Sama dengan bahan tindak balas", "Equal to the reactants"], ["Sifar", "Zero"]], "ans": 0, "ems": "Jumlah kandungan tenaga hasil adalah lebih daripada bahan tindak balas kerana haba diserap.", "een": "The total energy of the products is more than the reactants because heat is absorbed.", "svg": null}, {"sec": "C", "qms": "Rajah menunjukkan dua profil tenaga, P dan Q. Yang manakah mewakili tindak balas ENDOTERMIK?", "qen": "The diagram shows two energy profiles, P and Q. Which represents an ENDOTHERMIC reaction?", "opts": [["Q (hasil lebih tinggi daripada bahan)", "Q (products higher than reactants)"], ["P (hasil lebih rendah daripada bahan)", "P (products lower than reactants)"], ["Kedua-duanya", "Both"], ["Tiada", "Neither"]], "ans": 0, "ems": "Dalam tindak balas endotermik, tenaga hasil lebih tinggi daripada bahan kerana haba diserap — iaitu profil Q.", "een": "In an endothermic reaction, the products' energy is higher than the reactants' because heat is absorbed — profile Q.", "svg": "<svg viewBox=\"0 0 400 190\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Profil tenaga / Energy profiles\">\n<line x1=\"200\" y1=\"20\" x2=\"200\" y2=\"164\" stroke=\"rgba(255,255,255,.12)\" stroke-width=\"1\"/>\n<!-- Panel P : exothermic (products lower) -->\n<line x1=\"34\" y1=\"28\" x2=\"34\" y2=\"150\" stroke=\"rgba(255,255,255,.35)\" stroke-width=\"1.4\"/>\n<path d=\"M34,28 l-3,7 h6 z\" fill=\"rgba(255,255,255,.55)\"/>\n<text x=\"30\" y=\"98\" fill=\"var(--faint,#9aa0cc)\" font-family=\"Space Mono, monospace\" font-size=\"9\" transform=\"rotate(-90 30 98)\" text-anchor=\"middle\" opacity=\".8\">Tenaga</text>\n<line x1=\"46\" y1=\"58\" x2=\"90\" y2=\"58\" stroke=\"currentColor\" stroke-width=\"2.6\"/>\n<line x1=\"118\" y1=\"122\" x2=\"178\" y2=\"122\" stroke=\"currentColor\" stroke-width=\"2.6\"/>\n<path d=\"M90,58 Q105,45 118,122\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\"/>\n<line x1=\"150\" y1=\"66\" x2=\"150\" y2=\"114\" stroke=\"#eef1ff\" stroke-width=\"1.5\"/>\n<path d=\"M150,114 l-4,-8 h8 z\" fill=\"#eef1ff\"/>\n<text x=\"68\" y=\"52\" fill=\"#eef1ff\" font-family=\"Space Mono, monospace\" font-size=\"9.5\" text-anchor=\"middle\">Bahan</text>\n<text x=\"148\" y=\"136\" fill=\"#eef1ff\" font-family=\"Space Mono, monospace\" font-size=\"9.5\" text-anchor=\"middle\">Hasil</text>\n<text x=\"105\" y=\"180\" fill=\"#eef1ff\" font-family=\"Space Mono, monospace\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\">P</text>\n<!-- Panel Q : endothermic (products higher) -->\n<line x1=\"214\" y1=\"28\" x2=\"214\" y2=\"150\" stroke=\"rgba(255,255,255,.35)\" stroke-width=\"1.4\"/>\n<path d=\"M214,28 l-3,7 h6 z\" fill=\"rgba(255,255,255,.55)\"/>\n<text x=\"210\" y=\"98\" fill=\"var(--faint,#9aa0cc)\" font-family=\"Space Mono, monospace\" font-size=\"9\" transform=\"rotate(-90 210 98)\" text-anchor=\"middle\" opacity=\".8\">Tenaga</text>\n<line x1=\"226\" y1=\"122\" x2=\"270\" y2=\"122\" stroke=\"currentColor\" stroke-width=\"2.6\"/>\n<line x1=\"300\" y1=\"58\" x2=\"360\" y2=\"58\" stroke=\"currentColor\" stroke-width=\"2.6\"/>\n<path d=\"M270,122 Q286,108 300,58\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\"/>\n<line x1=\"332\" y1=\"114\" x2=\"332\" y2=\"66\" stroke=\"#eef1ff\" stroke-width=\"1.5\"/>\n<path d=\"M332,66 l-4,8 h8 z\" fill=\"#eef1ff\"/>\n<text x=\"248\" y=\"136\" fill=\"#eef1ff\" font-family=\"Space Mono, monospace\" font-size=\"9.5\" text-anchor=\"middle\">Bahan</text>\n<text x=\"330\" y=\"52\" fill=\"#eef1ff\" font-family=\"Space Mono, monospace\" font-size=\"9.5\" text-anchor=\"middle\">Hasil</text>\n<text x=\"292\" y=\"180\" fill=\"#eef1ff\" font-family=\"Space Mono, monospace\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\">Q</text>\n</svg>"}, {"sec": "C", "qms": "Yang manakah contoh tindak balas endotermik?", "qen": "Which is an example of an endothermic reaction?", "opts": [["Fotosintesis", "Photosynthesis"], ["Pembakaran kertas", "Burning of paper"], ["Letupan bom", "Explosion of a bomb"], ["Pengaratan besi", "Rusting of iron"]], "ans": 0, "ems": "Fotosintesis menyerap tenaga (haba/cahaya) — endotermik.", "een": "Photosynthesis absorbs energy — endothermic.", "svg": null}, {"sec": "C", "qms": "Melarutkan serbuk ammonium nitrat dalam air ialah tindak balas...", "qen": "Dissolving ammonium nitrate powder in water is a ... reaction.", "opts": [["Endotermik", "Endothermic"], ["Eksotermik", "Exothermic"], ["Neutral", "Neutral"], ["Tiada haba", "Heat-free"]], "ans": 0, "ems": "Melarutkan ammonium nitrat menyerap haba — endotermik (bekas menjadi sejuk).", "een": "Dissolving ammonium nitrate absorbs heat — endothermic (the container becomes cool).", "svg": null}, {"sec": "C", "qms": "Melarutkan serbuk ammonium klorida dalam air pada suhu bilik menyebabkan suhu larutan...", "qen": "Dissolving ammonium chloride powder in water at room temperature causes the solution's temperature to...", "opts": [["Menurun (di bawah suhu bilik)", "Decrease (below room temperature)"], ["Meningkat dengan banyak", "Increase greatly"], ["Kekal tepat sama", "Stay exactly the same"], ["Mendidih", "Boil"]], "ans": 0, "ems": "Ini tindak balas endotermik, jadi suhu larutan menurun di bawah suhu bilik.", "een": "This is endothermic, so the solution's temperature drops below room temperature.", "svg": null}, {"sec": "C", "qms": "Antara berikut, yang manakah tindak balas endotermik?", "qen": "Which of the following is endothermic?", "opts": [["Peleburan ais", "Melting of ice"], ["Kondensasi", "Condensation"], ["Pembekuan", "Freezing"], ["Pengaratan besi", "Rusting of iron"]], "ans": 0, "ems": "Peleburan ais menyerap haba — endotermik. Kondensasi, pembekuan dan pengaratan adalah eksotermik.", "een": "Melting ice absorbs heat — endothermic. Condensation, freezing and rusting are exothermic.", "svg": null}, {"sec": "C", "qms": "Membuat kek dan memasak nasi ialah contoh tindak balas...", "qen": "Baking a cake and cooking rice are examples of ... reactions.", "opts": [["Endotermik", "Endothermic"], ["Eksotermik", "Exothermic"], ["Tanpa haba", "Heat-free"], ["Eksotermik seperti pembakaran", "Exothermic like burning"]], "ans": 0, "ems": "Membuat kek dan memasak nasi memerlukan penyerapan haba — endotermik.", "een": "Baking a cake and cooking rice require absorbing heat — endothermic.", "svg": null}, {"sec": "C", "qms": "Penguraian (pemanasan) nitrat logam ialah tindak balas...", "qen": "The decomposition (heating) of metal nitrates is a ... reaction.", "opts": [["Endotermik", "Endothermic"], ["Eksotermik", "Exothermic"], ["Neutral", "Neutral"], ["Tiada perubahan tenaga", "No energy change"]], "ans": 0, "ems": "Penguraian nitrat logam memerlukan penyerapan haba — endotermik.", "een": "The decomposition of metal nitrates requires the absorption of heat — endothermic.", "svg": null}, {"sec": "D", "qms": "Dalam tindak balas eksotermik haba ___, manakala dalam tindak balas endotermik haba ___.", "qen": "In an exothermic reaction heat is ___, while in an endothermic reaction heat is ___.", "opts": [["dibebaskan; diserap", "released; absorbed"], ["diserap; dibebaskan", "absorbed; released"], ["dimusnahkan; dicipta", "destroyed; created"], ["disimpan; dibebaskan", "stored; released"]], "ans": 0, "ems": "Eksotermik membebaskan haba; endotermik menyerap haba.", "een": "Exothermic releases heat; endothermic absorbs heat.", "svg": null}, {"sec": "D", "qms": "Bahan kimia manakah yang biasanya terkandung dalam pek SEJUK?", "qen": "Which chemical is usually found in a COLD pack?", "opts": [["Ammonium nitrat", "Ammonium nitrate"], ["Kalsium hidroksida", "Calcium hydroxide"], ["Natrium klorida", "Sodium chloride"], ["Kalium oksida", "Potassium oxide"]], "ans": 0, "ems": "Pek sejuk mengandungi ammonium nitrat yang melarut secara endotermik dan menyerap haba (menjadi sejuk).", "een": "A cold pack contains ammonium nitrate, which dissolves endothermically and absorbs heat (becoming cool).", "svg": null}, {"sec": "D", "qms": "Pek panas berfungsi berdasarkan tindak balas jenis apa?", "qen": "A hot pack works based on which type of reaction?", "opts": [["Eksotermik", "Exothermic"], ["Endotermik", "Endothermic"], ["Tiada tindak balas", "No reaction"], ["Fotosintesis", "Photosynthesis"]], "ans": 0, "ems": "Pek panas menggunakan tindak balas eksotermik yang membebaskan haba.", "een": "A hot pack uses an exothermic reaction that releases heat.", "svg": null}, {"sec": "D", "qms": "Seorang atlet meletakkan pek sejuk pada sendi yang bengkak. Pek itu berfungsi kerana tindak balas di dalamnya...", "qen": "An athlete puts a cold pack on a swollen joint. It works because the reaction inside it...", "opts": [["Menyerap haba (endotermik)", "Absorbs heat (endothermic)"], ["Membebaskan haba (eksotermik)", "Releases heat (exothermic)"], ["Menghasilkan cahaya", "Produces light"], ["Menghasilkan gas beracun", "Produces toxic gas"]], "ans": 0, "ems": "Pek sejuk menggunakan tindak balas endotermik yang menyerap haba, menyejukkan bahagian yang bengkak.", "een": "A cold pack uses an endothermic reaction that absorbs heat, cooling the swollen area.", "svg": null}, {"sec": "D", "qms": "Dalam satu eksperimen, hablur kalium nitrat dilarutkan dalam air: suhu turun daripada 24.0°C ke 21.0°C. Jenis tindak balas ini ialah...", "qen": "In an experiment, potassium nitrate crystals dissolve in water: the temperature drops from 24.0°C to 21.0°C. This reaction is...", "opts": [["Endotermik", "Endothermic"], ["Eksotermik", "Exothermic"], ["Neutral", "Neutral"], ["Tiada tindak balas", "No reaction"]], "ans": 0, "ems": "Suhu menurun bermakna haba diserap — tindak balas endotermik.", "een": "A temperature drop means heat was absorbed — endothermic.", "svg": null}, {"sec": "D", "qms": "Dalam eksperimen yang sama, hablur natrium hidroksida dilarutkan: suhu naik daripada 24.0°C ke 46.0°C. Jenis tindak balas ini ialah...", "qen": "In the same experiment, sodium hydroxide crystals dissolve: the temperature rises from 24.0°C to 46.0°C. This reaction is...", "opts": [["Eksotermik", "Exothermic"], ["Endotermik", "Endothermic"], ["Neutral", "Neutral"], ["Tiada perubahan", "No change"]], "ans": 0, "ems": "Suhu meningkat bermakna haba dibebaskan — tindak balas eksotermik.", "een": "A temperature rise means heat was released — exothermic.", "svg": null}, {"sec": "D", "qms": "Apabila kuprum(II) karbonat (pepejal hijau) dipanaskan, ia bertukar kepada pepejal hitam dan membebaskan gas karbon dioksida. Jenis tindak balas ini ialah...", "qen": "When copper(II) carbonate (green solid) is heated, it turns into a black solid and releases carbon dioxide gas. This reaction is...", "opts": [["Endotermik (menyerap haba, terurai)", "Endothermic (absorbs heat, decomposes)"], ["Eksotermik (membebaskan haba)", "Exothermic (releases heat)"], ["Neutral", "Neutral"], ["Tiada perubahan kimia", "No chemical change"]], "ans": 0, "ems": "Kuprum(II) karbonat menyerap haba dan terurai menjadi kuprum(II) oksida dan karbon dioksida — endotermik.", "een": "Copper(II) carbonate absorbs heat and decomposes into copper(II) oxide and carbon dioxide — endothermic.", "svg": null}, {"sec": "D", "qms": "Antara pernyataan berikut, yang manakah BETUL tentang perbandingan tindak balas eksotermik dan endotermik?", "qen": "Which statement is CORRECT when comparing exothermic and endothermic reactions?", "opts": [["Eksotermik: suhu sekeliling naik; endotermik: suhu sekeliling turun", "Exothermic: surrounding temp rises; endothermic: surrounding temp falls"], ["Kedua-duanya menyerap haba", "Both absorb heat"], ["Kedua-duanya menyebabkan bekas menjadi panas", "Both make the container hot"], ["Endotermik membebaskan haba", "Endothermic releases heat"]], "ans": 0, "ems": "Eksotermik membebaskan haba (suhu naik); endotermik menyerap haba (suhu turun).", "een": "Exothermic releases heat (temp rises); endothermic absorbs heat (temp falls).", "svg": null}], "divider": "0.0,8.0 4.0,4.7 8.0,4.3 12.0,7.0 16.0,10.7 20.0,12.0 24.0,9.9 28.0,6.1 32.0,4.0 36.0,5.3 40.0,9.0 44.0,11.7 48.0,11.3 52.0,8.0 56.0,4.7 60.0,4.3 64.0,7.0 68.0,10.7 72.0,12.0 76.0,9.9 80.0,6.1 84.0,4.0 88.0,5.3 92.0,9.0 96.0,11.7 100.0,11.3 104.0,8.0 108.0,4.7 112.0,4.3 116.0,7.0 120.0,10.7 124.0,12.0 128.0,9.9 132.0,6.1 136.0,4.0 140.0,5.3 144.0,9.0 148.0,11.7 152.0,11.3 156.0,8.0 160.0,4.7 164.0,4.3 168.0,7.0 172.0,10.7 176.0,12.0 180.0,9.9 184.0,6.1 188.0,4.0 192.0,5.3 196.0,9.0 200.0,11.7 204.0,11.3 208.0,8.0 212.0,4.7 216.0,4.3 220.0,7.0 224.0,10.7 228.0,12.0 232.0,9.9 236.0,6.1 240.0,4.0 244.0,5.3 248.0,9.0 252.0,11.7 256.0,11.3 260.0,8.0 264.0,4.7 268.0,4.3 272.0,7.0 276.0,10.7 280.0,12.0 284.0,9.9 288.0,6.1 292.0,4.0 296.0,5.3 300.0,9.0 304.0,11.7 308.0,11.3 312.0,8.0 316.0,4.7 320.0,4.3"};
+const LET=["A","B","C","D"]; const QS=DATA.questions;
+const state=new Array(QS.length).fill(null);
+function bil(ms,en,tag){const w=document.createElement(tag||"span");const a=document.createElement("span");a.className="t-ms";a.textContent=ms;const b=document.createElement("span");b.className="t-en";b.textContent=en;w.append(a,b);return w;}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function renderOpts(card,item,gi){
+  const opts=card.querySelector(".opts"); opts.innerHTML=""; opts.classList.remove("locked");
+  shuffle([0,1,2,3]).forEach((orig,pos)=>{
+    const o=item.opts[orig]; const btn=document.createElement("button");
+    btn.type="button"; btn.className="opt"; btn.dataset.oi=orig;
+    const let_=document.createElement("span"); let_.className="opt-let"; let_.textContent=LET[pos];
+    const txt=bil(o[0],o[1],"span"); txt.classList.add("txt"); btn.append(let_,txt);
+    btn.addEventListener("click",()=>choose(gi,orig)); opts.append(btn);
+  });
+}
+function buildCard(item,gi,localNum){
+  const card=document.createElement("article"); card.className="card"; card.dataset.gi=gi;
+  const head=document.createElement("div"); head.className="q-head";
+  const num=document.createElement("span"); num.className="q-num"; num.textContent=String(localNum).padStart(2,"0");
+  const tag=document.createElement("span"); tag.className="q-tag"; tag.textContent="Bahagian "+item.sec;
+  const mark=document.createElement("span"); mark.className="q-mark"; head.append(num,tag,mark);
+  const qt=bil(item.qms,item.qen,"div"); qt.classList.add("q-text"); card.append(head,qt);
+  if(item.svg){const fig=document.createElement("figure"); fig.className="q-fig"; fig.innerHTML=item.svg; card.append(fig);}
+  const opts=document.createElement("div"); opts.className="opts"; card.append(opts); renderOpts(card,item,gi);
+  const fb=document.createElement("div"); fb.className="feedback";
+  const badge=document.createElement("span"); badge.className="fb-badge";
+  const exp=bil(item.ems,item.een,"div"); exp.classList.add("exp"); fb.append(badge,exp); card.append(fb);
+  return card;
+}
+function choose(gi,oi){
+  if(state[gi]!==null) return; state[gi]=oi;
+  const item=QS[gi]; const card=document.querySelector('.card[data-gi="'+gi+'"]');
+  const opts=card.querySelector(".opts"); const correct=item.ans; opts.classList.add("locked");
+  opts.querySelectorAll(".opt").forEach(b=>{const bi=+b.dataset.oi; if(bi===correct)b.classList.add("is-correct"); if(bi===oi&&oi!==correct)b.classList.add("is-wrong");});
+  const right=oi===correct; card.classList.add("answered",right?"correct":"wrong");
+  card.querySelector(".fb-badge").textContent=right?"Betul · Correct":"Kurang tepat · Not quite"; update();
+}
+function update(){
+  let answered=0,score=0; const s={A:0,B:0,C:0,D:0};
+  QS.forEach((q,i)=>{if(state[i]!==null){answered++; if(state[i]===q.ans){score++; s[q.sec]++;}}});
+  const total=QS.length;
+  document.getElementById("tkScore").textContent=score;
+  document.getElementById("tkBar").style.width=(answered/total*100)+"%";
+  document.getElementById("rNum").textContent=score;
+  document.getElementById("rA").textContent=s.A; document.getElementById("rB").textContent=s.B;
+  document.getElementById("rC").textContent=s.C; document.getElementById("rD").textContent=s.D;
+  const pct=answered?Math.round(score/answered*100):0;
+  document.getElementById("rBar").style.width=(score/total*100)+"%";
+  document.getElementById("rPct").textContent=pct+"% betul · "+answered+" dijawab";
+  const m=document.getElementById("rMsg"); let ms,en;
+  if(answered<total){ms="Teruskan menjawab — "+(total-answered)+" soalan lagi."; en="Keep going — "+(total-answered)+" question(s) left.";}
+  else{const p=score/total*100;
+    if(p>=90){ms="Cemerlang! Kamu benar-benar menguasai bab ini."; en="Excellent! You've really mastered this chapter.";}
+    else if(p>=70){ms="Bagus! Cuma perlu perhalusi beberapa bahagian."; en="Well done! Just polish a few areas.";}
+    else if(p>=50){ms="Boleh tahan — ulang kaji nota dan cuba lagi."; en="Not bad — review the notes and try again.";}
+    else{ms="Jangan putus asa. Baca semula nota Bab 5, kemudian ulang kuiz."; en="Don't give up. Re-read the Chapter 5 notes, then retake the quiz.";}
+  }
+  m.querySelector(".t-ms").textContent=ms; m.querySelector(".t-en").textContent=en;
+}
+function resetQuiz(){
+  state.fill(null);
+  document.querySelectorAll(".card").forEach(card=>{card.classList.remove("answered","correct","wrong"); renderOpts(card,QS[+card.dataset.gi],+card.dataset.gi);});
+  update(); window.scrollTo({top:0,behavior:"smooth"});
+}
+document.querySelectorAll(".lang button").forEach(btn=>{btn.addEventListener("click",()=>{document.querySelectorAll(".lang button").forEach(b=>b.classList.remove("on")); btn.classList.add("on"); document.body.classList.remove("lang-both","lang-ms","lang-en"); document.body.classList.add("lang-"+btn.dataset.lang);});});
+document.getElementById("resetBtn").addEventListener("click",resetQuiz);
+(function(){
+  const quiz=document.getElementById("quiz"); const counters={A:0,B:0,C:0,D:0};
+  DATA.sections.forEach(sec=>{
+    const s=document.createElement("section"); s.className="section"; s.id="sec"+sec.id;
+    const head=document.createElement("div"); head.className="sec-head";
+    const num=document.createElement("div"); num.className="sec-num"; num.textContent=sec.num;
+    const meta=document.createElement("div"); meta.className="sec-meta";
+    const k=document.createElement("div"); k.className="k"; k.textContent="Bahagian / Part "+sec.id;
+    const h=document.createElement("h2"); const hm=document.createElement("span"); hm.className="t-ms"; hm.textContent=sec.tms+" ";
+    const he=document.createElement("span"); he.className="t-en en"; he.textContent="/ "+sec.ten; h.append(hm,he);
+    meta.append(k,h); head.append(num,meta);
+    const rule=document.createElement("div"); rule.className="sec-rule";
+    rule.innerHTML='<svg viewBox="0 0 320 16" preserveAspectRatio="none"><polyline points="'+DATA.divider+'" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
+    s.append(head,rule);
+    QS.forEach((item,gi)=>{if(item.sec===sec.id){counters[sec.id]++; s.append(buildCard(item,gi,counters[sec.id]));}});
+    quiz.append(s);
+  });
+  update();
+})();
+</script>
+</body>
+</html>
