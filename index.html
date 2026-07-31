@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CG Huong Quiz Hub — Physics &amp; Science</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff;
+  --bg-2:#ffffff;
+  --panel:#ffffff;
+  --panel-solid:#ffffff;
+  --ink:#0f172a;
+  --ink-2:#334155;
+  --muted:#7c8aa5;
+  --line:rgba(15,23,42,.08);
+  --line-2:rgba(15,23,42,.14);
+  --accent:#4f46e5;
+  --accent-2:#7c3aed;
+  --ring:rgba(79,70,229,.35);
+  --shadow-sm:0 1px 2px rgba(15,23,42,.05);
+  --shadow:0 4px 12px rgba(15,23,42,.06), 0 18px 40px -18px rgba(15,23,42,.22);
+  --shadow-lg:0 8px 20px rgba(15,23,42,.09), 0 30px 60px -24px rgba(15,23,42,.3);
+}
+html[data-theme="dark"]{
+  --bg:#080b14;
+  --bg-2:#0d1220;
+  --panel:rgba(23,30,48,.72);
+  --panel-solid:#151d31;
+  --ink:#f1f5f9;
+  --ink-2:#cbd5e1;
+  --muted:#8b9ab4;
+  --line:rgba(255,255,255,.08);
+  --line-2:rgba(255,255,255,.16);
+  --accent:#818cf8;
+  --accent-2:#a78bfa;
+  --ring:rgba(129,140,248,.4);
+  --shadow-sm:0 1px 2px rgba(0,0,0,.4);
+  --shadow:0 4px 12px rgba(0,0,0,.35), 0 18px 40px -18px rgba(0,0,0,.7);
+  --shadow-lg:0 8px 20px rgba(0,0,0,.45), 0 30px 60px -24px rgba(0,0,0,.85);
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;min-height:100vh;background:var(--bg);color:var(--ink);
+  font-family:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  line-height:1.55;-webkit-font-smoothing:antialiased;
+  transition:background .35s ease,color .35s ease;
+}
+/* ambient background (dark mode only) */
+body::before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:var(--bg);
+}
+html[data-theme="dark"] body::before{
+  background:
+    radial-gradient(680px 420px at 12% -8%, rgba(99,102,241,.20), transparent 62%),
+    radial-gradient(620px 400px at 92% 4%, rgba(168,85,247,.16), transparent 60%),
+    radial-gradient(700px 500px at 50% 108%, rgba(14,165,233,.13), transparent 62%),
+    linear-gradient(180deg,var(--bg),var(--bg-2));
+}
+
+.wrap{max-width:1200px;margin:0 auto;padding:26px 22px 72px}
+
+/* ── nav ─────────────────────────────── */
+nav{
+  display:flex;align-items:center;gap:14px;
+  padding:12px 16px;border-radius:18px;
+  background:var(--panel);border:1px solid var(--line);
+  backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);
+  box-shadow:var(--shadow-sm);
+  position:sticky;top:14px;z-index:40;
+}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.logo{
+  width:40px;height:40px;border-radius:13px;flex:none;display:grid;place-items:center;
+  background:linear-gradient(140deg,var(--accent),var(--accent-2));
+  box-shadow:0 6px 18px -6px var(--ring);
+}
+.logo svg{width:21px;height:21px;color:#fff}
+.brand b{display:block;font-size:15.5px;font-weight:800;letter-spacing:-.03em;line-height:1.2}
+.brand span{display:block;font-size:11.5px;color:var(--muted);font-weight:500}
+.grow{flex:1}
+.ghost{
+  border:1px solid var(--line-2);background:transparent;color:var(--ink-2);
+  width:38px;height:38px;border-radius:12px;display:grid;place-items:center;
+  cursor:pointer;transition:.2s;flex:none;
+}
+.ghost:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
+.ghost svg{width:17px;height:17px}
+
+/* ── hero ────────────────────────────── */
+.hero{padding:52px 4px 30px;max-width:680px}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--accent);
+  background:linear-gradient(90deg,var(--ring),transparent);
+  padding:6px 13px;border-radius:999px;border:1px solid var(--line);
+  margin-bottom:18px;
+}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.75)}}
+h1{
+  font-size:clamp(32px,5.4vw,50px);line-height:1.06;letter-spacing:-.045em;
+  font-weight:800;margin:0 0 14px;
+}
+h1 em{
+  font-style:normal;
+  background:linear-gradient(100deg,var(--accent),var(--accent-2) 55%,#0ea5e9);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
+.lede{font-size:16px;color:var(--muted);margin:0;max-width:520px}
+
+.stats{display:flex;gap:26px;flex-wrap:wrap;margin-top:26px}
+.stat b{display:block;font-size:24px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.stat span{font-size:11.5px;color:var(--muted);font-weight:600;letter-spacing:.05em;text-transform:uppercase}
+
+/* ── toolbar ─────────────────────────── */
+.toolbar{
+  display:flex;gap:12px;align-items:center;flex-wrap:wrap;
+  margin:38px 0 18px;
+}
+.search{position:relative;flex:1;min-width:250px}
+.search input{
+  width:100%;padding:14px 46px 14px 46px;border-radius:15px;font-size:14.5px;
+  font-family:inherit;font-weight:500;
+  border:1px solid var(--line);background:var(--panel);color:var(--ink);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  box-shadow:var(--shadow-sm);outline:none;transition:.22s;
+}
+.search input::placeholder{color:var(--muted);font-weight:500}
+.search input:focus{border-color:var(--accent);box-shadow:0 0 0 4px var(--ring)}
+.search .mag{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:var(--muted);pointer-events:none}
+.kbd{
+  position:absolute;right:13px;top:50%;transform:translateY(-50%);
+  font-size:11px;font-weight:700;color:var(--muted);
+  border:1px solid var(--line-2);border-radius:7px;padding:2px 7px;pointer-events:none;
+}
+.search input:focus ~ .kbd{opacity:0}
+
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.chip{
+  font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;
+  padding:9px 16px;border-radius:999px;transition:.2s;
+  border:1px solid var(--line);background:var(--panel);color:var(--muted);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+}
+.chip:hover{color:var(--ink);border-color:var(--line-2);transform:translateY(-1px)}
+.chip.on{
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  border-color:transparent;color:#fff;box-shadow:0 6px 18px -8px var(--ring);
+}
+.chip .cnt{opacity:.6;margin-left:5px;font-weight:700}
+
+/* ── sections ────────────────────────── */
+.sec-head{display:flex;align-items:center;gap:12px;margin:38px 0 16px}
+.sec-head h2{
+  font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;
+  margin:0;color:var(--ink-2);white-space:nowrap;
+}
+.sec-head .pill{
+  font-size:11px;font-weight:700;padding:2px 9px;border-radius:999px;
+  background:var(--panel-solid);border:1px solid var(--line);color:var(--muted);
+}
+.sec-head .rule{flex:1;height:1px;background:linear-gradient(90deg,var(--line-2),transparent)}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+
+.card{
+  --c1:#6366f1; --c2:#8b5cf6;
+  position:relative;display:flex;flex-direction:column;gap:14px;overflow:hidden;
+  text-decoration:none;color:inherit;
+  padding:20px;border-radius:20px;
+  background:var(--panel);border:1px solid var(--line);
+  backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);
+  box-shadow:var(--shadow);
+  transition:transform .28s cubic-bezier(.22,1,.36,1),box-shadow .28s,border-color .28s;
+  animation:rise .5s cubic-bezier(.22,1,.36,1) backwards;
+}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.card::before{
+  content:"";position:absolute;inset:0 0 auto;height:3px;
+  background:linear-gradient(90deg,var(--c1),var(--c2));
+  opacity:0;transition:opacity .28s;
+}
+.card::after{
+  content:"";position:absolute;right:-40px;top:-40px;width:150px;height:150px;border-radius:50%;
+  background:radial-gradient(circle,var(--c1),transparent 68%);opacity:0;transition:opacity .3s;
+}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:var(--line-2)}
+.card:hover::before{opacity:1}
+.card:hover::after{opacity:.14}
+.card:focus-visible{outline:none;box-shadow:0 0 0 4px var(--ring),var(--shadow-lg)}
+
+.card .top{display:flex;align-items:flex-start;gap:13px;position:relative;z-index:1}
+.ico{
+  width:44px;height:44px;border-radius:14px;flex:none;display:grid;place-items:center;
+  font-size:21px;line-height:1;
+  background:linear-gradient(140deg,var(--c1),var(--c2));
+  box-shadow:0 8px 20px -10px var(--c1);
+  transition:transform .3s cubic-bezier(.34,1.56,.64,1);
+}
+.card:hover .ico{transform:scale(1.08) rotate(-5deg)}
+.card h3{margin:0;font-size:15.5px;font-weight:700;letter-spacing:-.02em;line-height:1.3}
+.card p{margin:4px 0 0;font-size:12.5px;color:var(--muted);font-weight:500}
+
+.foot{display:flex;align-items:center;gap:7px;margin-top:auto;position:relative;z-index:1}
+.tag{
+  font-size:11px;font-weight:700;padding:4px 10px;border-radius:8px;
+  background:var(--panel-solid);border:1px solid var(--line);color:var(--ink-2);
+}
+.tag.lang{background:transparent;color:var(--muted);font-weight:600}
+.go{
+  margin-left:auto;width:30px;height:30px;border-radius:10px;flex:none;
+  display:grid;place-items:center;color:var(--muted);
+  border:1px solid var(--line);transition:.28s;
+}
+.go svg{width:14px;height:14px}
+.card:hover .go{
+  background:linear-gradient(135deg,var(--c1),var(--c2));
+  border-color:transparent;color:#fff;transform:translateX(3px);
+}
+
+.empty{
+  display:none;padding:64px 24px;text-align:center;color:var(--muted);
+  border:1px dashed var(--line-2);border-radius:20px;margin-top:20px;
+}
+.empty b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
+
+footer{
+  margin-top:56px;padding-top:24px;border-top:1px solid var(--line);
+  color:var(--muted);font-size:12.5px;text-align:center;
+}
+footer code{
+  background:var(--panel-solid);border:1px solid var(--line);
+  padding:1.5px 6px;border-radius:6px;font-size:11.5px;
+}
+
+@media (max-width:560px){
+  .wrap{padding:16px 15px 56px}
+  .hero{padding:34px 2px 22px}
+  .stats{gap:18px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <nav>
+    <div class="brand">
+      <div class="logo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+        </svg>
+      </div>
+      <div>
+        <b>CG Huong Quiz Hub</b>
+        <span>Physics &amp; Science · KSSM</span>
+      </div>
+    </div>
+    <div class="grow"></div>
+    <button class="ghost" id="themeBtn" title="Toggle theme" aria-label="Toggle theme"></button>
+  </nav>
+
+  <header class="hero">
+    <div class="eyebrow"><span class="dot"></span> <span id="count">15</span> interactive quizzes</div>
+    <h1>Practice makes<br><em>perfect.</em></h1>
+    <p class="lede">Objective quizzes for Form 2–5 Physics &amp; Science, plus full SPM Kertas 1 past papers. Pick a chapter and start.</p>
+    <div class="stats" id="stats"></div>
+  </header>
+
+  <div class="toolbar">
+    <div class="search">
+      <svg class="mag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+      <input id="q" type="search" placeholder="Search quizzes, chapters, topics…" autocomplete="off" spellcheck="false">
+      <span class="kbd">/</span>
+    </div>
+  </div>
+
+  <div class="chips" id="chips"></div>
+
+  <div id="results"></div>
+  <div class="empty" id="empty"><b>Nothing found</b>Try a different chapter, topic or year.</div>
+
+  <footer>Add a quiz folder, then add one line to the <code>QUIZZES</code> array in this file.</footer>
+</div>
+
+<script>
+const QUIZZES = [
+  // Physics — Form 5
+  {t:"Chapter 1: Force and Motion II", s:"Form 5 Physics · Paper 1 objective", p:"F5C1/index.html", c:"Physics F5", i:"🚀", n:"40 questions", lang:"BM"},
+  {t:"Chapter 2: Pressure", s:"Form 5 Physics · objective quiz", p:"f5c2/index.html", c:"Physics F5", i:"🎈", n:"40 questions", lang:"EN"},
+  {t:"Chapter 3: Electricity", s:"Form 5 Physics · objective quiz", p:"f5c3/index.html", c:"Physics F5", i:"⚡", n:"40 questions", lang:"EN"},
+  {t:"Chapter 4: Electromagnetism", s:"Form 5 Physics · KSSM objective quiz", p:"F5C4/index.html", c:"Physics F5", i:"🧲", n:"", lang:"BM"},
+  {t:"Chapter 5: Electronics", s:"Form 5 Physics · objective quiz", p:"F5c5/index.html", c:"Physics F5", i:"💻", n:"40 questions", lang:"EN"},
+  {t:"Chapter 6: Nuclear Physics", s:"Form 5 Physics · objective quiz", p:"F5C6/index.html", c:"Physics F5", i:"☢️", n:"40 questions", lang:"EN"},
+  {t:"Chapter 7: Quantum Physics", s:"Form 5 Physics · objective quiz", p:"F5C7/index.html", c:"Physics F5", i:"🔬", n:"40 questions", lang:"EN"},
+
+  // Physics — Form 4
+  {t:"Chapter 2: Forces and Motion I", s:"Form 4 Physics · objective quiz", p:"F4C2/index.html", c:"Physics F4", i:"🏃", n:"50 questions", lang:"EN"},
+  {t:"Chapter 3: Gravitation", s:"Form 4 Physics · objective quiz", p:"F4C3/index.html", c:"Physics F4", i:"🪐", n:"55 questions", lang:"EN"},
+  {t:"Chapter 4: Heat", s:"Form 4 Physics · objective quiz", p:"heat/index.html", c:"Physics F4", i:"🔥", n:"40 questions", lang:"EN"},
+  {t:"Chapter 5: Waves", s:"Form 4 Physics · objective quiz", p:"C5WAVE/index.html", c:"Physics F4", i:"🌊", n:"40 questions", lang:"EN"},
+  {t:"Chapter 6: Light and Optics", s:"Form 4 Physics · full chapter quiz", p:"light/index.html", c:"Physics F4", i:"💡", n:"55 questions", lang:"EN"},
+  {t:"Light &amp; Optics — Pre-Test", s:"Form 4 Physics Ch.6 · before teaching", p:"light/Pretest/index.html", c:"Physics F4", i:"📥", n:"10 questions", lang:"EN"},
+  {t:"Light &amp; Optics — Post-Test", s:"Form 4 Physics Ch.6 · after teaching", p:"light/postest/index.html", c:"Physics F4", i:"📤", n:"10 questions", lang:"EN"},
+
+  // SPM past papers
+  {t:"SPM Fizik 2022 — Kertas 1", s:"4531/1 · kuiz kertas penuh", p:"2022 p1/index.html", c:"SPM Past Paper", i:"📄", n:"40 soalan", lang:"BM"},
+  {t:"SPM Fizik 2023 — Kertas 1", s:"4531/1 · kuiz kertas penuh", p:"2023 p1/index.html", c:"SPM Past Paper", i:"📄", n:"40 soalan", lang:"BM"},
+  {t:"SPM Fizik 2025 — Kertas 1", s:"4531/1 · kuiz kertas penuh", p:"2025 p1/index.html", c:"SPM Past Paper", i:"📄", n:"40 soalan", lang:"BM"},
+
+  // Science — Form 3
+  {t:"Chapter 1: Stimulus and Responses", s:"Form 3 Science · KSSM objective quiz", p:"f3c1/index.html", c:"Science F3", i:"🧠", n:"40 questions", lang:"BM/EN"},
+  {t:"Chapter 2: Respiration", s:"Form 3 Science · KSSM objective quiz", p:"f3c2/index.html", c:"Science F3", i:"🫁", n:"50 questions", lang:"BM"},
+  {t:"Chapter 3: Transport", s:"Form 3 Science · KSSM objective quiz", p:"f3c3/index.html", c:"Science F3", i:"🩸", n:"50 questions", lang:"BM"},
+  {t:"Chapter 4: Reactivity of Metals", s:"Form 3 Science · KSSM objective quiz", p:"c4/index.html", c:"Science F3", i:"⚗️", n:"40 questions", lang:"BM/EN"},
+  {t:"Chapter 6: Electricity and Magnetism", s:"Form 3 Science · KSSM objective quiz", p:"c6/index.html", c:"Science F3", i:"⚡", n:"40 questions", lang:"BM/EN"},
+  {t:"Chapter 7: Energy and Power", s:"Form 3 Science · KSSM objective quiz", p:"F3C7/index.html", c:"Science F3", i:"🔋", n:"40 questions", lang:"EN"},
+  {t:"Chapter 8: Radioactivity", s:"Form 3 Science · KSSM objective quiz", p:"F3C8/index.html", c:"Science F3", i:"☢️", n:"40 questions", lang:"EN"},
+  {t:"Chapters 9 &amp; 10: Space", s:"Form 3 Science · Space Weather &amp; Exploration", p:"F3C910/index.html", c:"Science F3", i:"🛰️", n:"40 questions", lang:"EN"},
+
+  // Science — Form 2
+  {t:"Chapter 1: Biodiversity", s:"Form 2 Science · objective quiz", p:"F2C1/index.html", c:"Science F2", i:"🦋", n:"40 questions", lang:"EN"},
+  {t:"Chapter 2: Ecosystem", s:"Form 2 Science · objective quiz", p:"F2C2/index.html", c:"Science F2", i:"🌿", n:"40 questions", lang:"EN"},
+  {t:"Chapter 3: Nutrition", s:"Form 2 Science · objective quiz", p:"F2C3/index.html", c:"Science F2", i:"🥗", n:"40 questions", lang:"BM/EN"},
+  {t:"Chapter 4: Human Health", s:"Form 2 Science · objective quiz", p:"F2C4/index.html", c:"Science F2", i:"🫀", n:"40 questions", lang:"BM/EN"},
+  {t:"Chapter 5: Water and Solution", s:"Form 2 Science · objective quiz", p:"F2C5/index.html", c:"Science F2", i:"💧", n:"40 questions", lang:"BM/EN"},
+  {t:"Chapter 6: Acids and Alkalis", s:"Form 2 Science · objective quiz", p:"f2c6/index.html", c:"Science F2", i:"🧪", n:"40 questions", lang:"EN"},
+  {t:"Chapter 7: Electricity and Magnetism", s:"Form 2 Science · objective quiz", p:"f2c7/index.html", c:"Science F2", i:"🔌", n:"30 questions", lang:"EN"},
+  {t:"Chapter 8: Force and Motion", s:"Form 2 Science · objective quiz", p:"f2c8/index.html", c:"Science F2", i:"🏃", n:"40 questions", lang:"BM/EN"},
+  {t:"Chapter 9: Heat", s:"Form 2 Science · objective quiz", p:"f2c9/index.html", c:"Science F2", i:"🔥", n:"40 questions", lang:"BM"}
+];
+
+const CATS = {
+  "Physics F5":     {c1:"#6366f1", c2:"#a855f7"},
+  "Physics F4":     {c1:"#0ea5e9", c2:"#22d3ee"},
+  "Science F3":     {c1:"#10b981", c2:"#84cc16"},
+  "Science F2":     {c1:"#f59e0b", c2:"#facc15"},
+  "SPM Past Paper": {c1:"#f43f5e", c2:"#fb923c"}   // not a subject — always last
+};
+const ORDER = Object.keys(CATS);
+const SUBJECTS = ORDER.filter(c => c !== "SPM Past Paper");
+
+const chipsEl = document.getElementById("chips");
+const resEl   = document.getElementById("results");
+const emptyEl = document.getElementById("empty");
+const qEl     = document.getElementById("q");
+let filter = "All";
+
+document.getElementById("count").textContent = QUIZZES.length;
+
+// stats
+const totalQ = QUIZZES.reduce((a,x)=>a + (parseInt(x.n)||0), 0);
+document.getElementById("stats").innerHTML = [
+  ["" + QUIZZES.length, "Quizzes"],
+  [totalQ + "+", "Questions"],
+  ["" + SUBJECTS.length, "Subjects"]
+].map(([b,s]) => '<div class="stat"><b>'+b+'</b><span>'+s+'</span></div>').join("");
+
+// chips
+function makeChip(label, key, count){
+  const b = document.createElement("button");
+  b.className = "chip" + (key===filter ? " on" : "");
+  b.innerHTML = label + '<span class="cnt">'+count+'</span>';
+  b.onclick = ()=>{
+    filter = key;
+    [...chipsEl.children].forEach(x=>x.classList.remove("on"));
+    b.classList.add("on");
+    render();
+  };
+  chipsEl.appendChild(b);
+}
+makeChip("All", "All", QUIZZES.length);
+ORDER.forEach(c => makeChip(c, c, QUIZZES.filter(x=>x.c===c).length));
+
+const strip = h => { const d=document.createElement("div"); d.innerHTML=h; return d.textContent; };
+
+function render(){
+  const term = qEl.value.trim().toLowerCase();
+  const list = QUIZZES.filter(x=>{
+    const okCat = filter==="All" || x.c===filter;
+    const hay = strip(x.t+" "+x.s+" "+x.c+" "+x.n).toLowerCase();
+    return okCat && (!term || hay.includes(term));
+  });
+
+  resEl.innerHTML = "";
+  emptyEl.style.display = list.length ? "none" : "block";
+  let d = 0;
+
+  ORDER.forEach(cat=>{
+    const items = list.filter(x=>x.c===cat);
+    if(!items.length) return;
+
+    const head = document.createElement("div");
+    head.className = "sec-head";
+    head.innerHTML = '<h2>'+cat+'</h2><span class="pill">'+items.length+'</span><span class="rule"></span>';
+    resEl.appendChild(head);
+
+    const g = document.createElement("div");
+    g.className = "grid";
+    items.forEach(x=>{
+      const col = CATS[x.c];
+      const a = document.createElement("a");
+      a.className = "card";
+      a.href = encodeURI(x.p);
+      a.style.cssText = "--c1:"+col.c1+";--c2:"+col.c2+";animation-delay:"+(d++*32)+"ms";
+      a.innerHTML =
+        '<div class="top"><div class="ico">'+x.i+'</div>'+
+        '<div><h3>'+x.t+'</h3><p>'+x.s+'</p></div></div>'+
+        '<div class="foot">'+
+          (x.n ? '<span class="tag">'+x.n+'</span>' : '')+
+          '<span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>'+
+        '</div>';
+      g.appendChild(a);
+    });
+    resEl.appendChild(g);
+  });
+}
+
+qEl.addEventListener("input", render);
+render();
+
+// theme
+const SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.5 1.5M17.6 17.6l1.5 1.5M19.1 4.9l-1.5 1.5M6.4 17.6l-1.5 1.5"/></svg>';
+const MOON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+const btn = document.getElementById("themeBtn");
+function setTheme(t){
+  document.documentElement.setAttribute("data-theme", t);
+  btn.innerHTML = t==="dark" ? SUN : MOON;
+  try{ localStorage.setItem("quizhub-theme", t); }catch(e){}
+}
+let saved="light";
+try{ saved = localStorage.getItem("quizhub-theme") || "light"; }catch(e){}
+setTheme(saved);
+btn.onclick = ()=> setTheme(document.documentElement.getAttribute("data-theme")==="dark" ? "light" : "dark");
+
+// "/" focuses search
+addEventListener("keydown", e=>{
+  if(e.key==="/" && document.activeElement!==qEl){ e.preventDefault(); qEl.focus(); }
+  if(e.key==="Escape" && document.activeElement===qEl){ qEl.value=""; render(); qEl.blur(); }
+});
+</script>
+</body>
+</html>

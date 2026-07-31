@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="ms"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapter 4 Heat</title>
+<style>
+:root{--bg:#f4f6fa;--card:#fff;--ink:#15243b;--mut:#5b6b85;--line:#dde3ee;
+--acc:#1d4ed8;--acc2:#eef3ff;--ok:#0d8f5b;--okbg:#e7f7ef;--no:#c92a2a;--nobg:#fdecec;--amb:#b45309}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+font:16px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+header{background:linear-gradient(120deg,#12306e,#1d4ed8 60%,#3b82f6);color:#fff;padding:30px 20px 26px}
+.wrap{max-width:940px;margin:0 auto;padding:0 16px}
+header h1{margin:0 0 4px;font-size:27px;letter-spacing:.2px}
+header .sub{opacity:.9;font-size:14.5px}
+header .meta{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+header .meta span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);
+padding:4px 11px;border-radius:20px;font-size:12.5px}
+.bar{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);
+padding:9px 0;box-shadow:0 2px 10px rgba(20,40,80,.06)}
+.bar .wrap{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.score{font-weight:700;font-size:14.5px}
+.score b{color:var(--acc)}
+.grow{flex:1}
+button.tool{background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 12px;
+font-size:13.5px;cursor:pointer;color:var(--ink)}
+button.tool:hover{background:var(--acc2);border-color:#b9caf5}
+button.tool.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+h2.sec{margin:34px 0 6px;font-size:20px;display:flex;align-items:center;gap:10px}
+h2.sec:before{content:"";width:5px;height:24px;background:var(--acc);border-radius:3px}
+p.secnote{margin:0 0 18px;color:var(--mut);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;
+margin:0 0 16px;box-shadow:0 1px 3px rgba(20,40,80,.05)}
+.qhead{display:flex;align-items:center;gap:9px;margin-bottom:9px;flex-wrap:wrap}
+.qnum{background:var(--acc);color:#fff;width:29px;height:29px;border-radius:50%;
+display:grid;place-items:center;font-weight:700;font-size:14.5px;flex:none}
+.chip{background:var(--acc2);color:var(--acc);border-radius:20px;padding:2px 10px;font-size:12px;font-weight:600}
+.kbat{background:#fff5e6;color:var(--amb);border:1px solid #ffe0b2;border-radius:4px;
+padding:2px 8px;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.3px}
+.qtext p{margin:0}
+.bm{display:block}
+.en{display:block;color:var(--mut);font-style:italic;font-size:14.5px}
+.dgwrap{margin:12px 0;text-align:center}
+svg.dg{max-width:340px;width:100%;height:auto;color:var(--ink)}
+.opt-dg svg.dg{max-width:250px}
+.opts{display:grid;gap:8px;margin-top:12px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;
+background:#fbfcfe;border:1px solid var(--line);border-radius:9px;padding:10px 12px;
+cursor:pointer;font:inherit;color:inherit;transition:.15s}
+.opt:hover{border-color:var(--acc);background:var(--acc2)}
+.ltr{font-weight:700;color:var(--acc);flex:none;width:18px}
+.otxt{flex:1}
+.opt.correct{background:var(--okbg);border-color:var(--ok)}
+.opt.correct .ltr{color:var(--ok)}
+.opt.wrong{background:var(--nobg);border-color:var(--no)}
+.opt.wrong .ltr{color:var(--no)}
+.opt.locked{cursor:default}
+.opt.locked:hover{border-color:var(--line);background:#fbfcfe}
+.opt.locked.correct:hover{background:var(--okbg);border-color:var(--ok)}
+.opt.locked.wrong:hover{background:var(--nobg);border-color:var(--no)}
+.exp{display:none;margin-top:13px;border-left:4px solid var(--ok);background:#f6fbf8;
+border-radius:0 9px 9px 0;padding:12px 15px}
+.exp.show{display:block}
+.expans{font-weight:700;color:var(--ok);margin-bottom:5px;font-size:14.5px}
+.exp p{margin:0 0 4px;font-size:14.5px}
+/* svg primitives */
+.ax,.tk{stroke:currentColor;stroke-width:1.3;fill:none}
+.wv{stroke:#1d4ed8;stroke-width:2;fill:none}
+.wv2{stroke:currentColor;stroke-width:1.4;fill:none}
+.wf{stroke:#1d4ed8;stroke-width:1.4;fill:none}
+.wfd{stroke:#1d4ed8;stroke-width:1.2;fill:none;stroke-dasharray:4 3}
+.thin{stroke:currentColor;stroke-width:1.1;fill:none}
+.dash{stroke:currentColor;stroke-width:1.1;fill:none;stroke-dasharray:5 4}
+.ray{stroke:#c2410c;stroke-width:1.8;fill:none}
+.bar{stroke:#334155;stroke-width:5;fill:none}
+.dim{stroke:currentColor;stroke-width:1.1;fill:none}
+.arw{stroke:#0d8f5b;stroke-width:1.6;fill:none;color:#0d8f5b}
+.fill{fill:#cbd5e1;stroke:#475569;stroke-width:1}
+.ball{fill:#93a3b8;stroke:#334155;stroke-width:1}
+.dot{fill:#1d4ed8}
+.pt{fill:#fff;stroke:#c2410c;stroke-width:2}
+.sea{fill:#e5f0fb;stroke:#94a3b8;stroke-width:1}
+.seabed{fill:#c8b89a;stroke:#8a7a5e;stroke-width:1}
+.land{fill:#d9cdb4;stroke:#8a7a5e;stroke-width:1}
+.scr{fill:#f1f5f9;stroke:#475569;stroke-width:1}
+text.lbl{font:10.5px "Segoe UI",Arial,sans-serif;fill:currentColor}
+footer{color:var(--mut);font-size:13px;text-align:center;padding:30px 16px 46px}
+.hidebm .bm{display:none}
+.hideen .en{display:none}
+@media print{
+ .bar,footer .noprint{display:none}
+ body{background:#fff}
+ .card{break-inside:avoid;box-shadow:none}
+ .exp{display:block!important}
+}
+@media(max-width:560px){header h1{font-size:22px}.card{padding:14px}}
+
+.merc{fill:#c92a2a;stroke:#7a1a1a;stroke-width:1}
+.water{fill:#bfe0f5;stroke:#5b8fb0;stroke-width:1}
+.metal{fill:#94a3b8;stroke:#334155;stroke-width:1}
+.flame{fill:#f59e0b;stroke:#c2410c;stroke-width:1}
+.beaker{fill:none;stroke:#475569;stroke-width:1.6}
+.bub{fill:#dbeefb;stroke:#3b82f6;stroke-width:1.4}
+.airgap{fill:#fdf6e3;stroke:none}
+.bal{fill:#f8d6e0;stroke:#c2410c;stroke-width:1.4}
+.wv2b{stroke:#0d8f5b;stroke-width:2;fill:none}
+</style></head><body>
+<!-- quizhub-back: added by Quiz Hub -->
+<style>
+#quizhub-back-bar{
+  box-sizing:border-box;width:100%;padding:12px 16px 0;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+}
+#quizhub-back-bar a{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:8px 15px 8px 12px;border-radius:999px;
+  background:linear-gradient(135deg,#4f46e5,#7c3aed);
+  color:#fff!important;text-decoration:none!important;
+  font-size:13px;font-weight:700;line-height:1;letter-spacing:-.01em;
+  box-shadow:0 6px 16px -8px rgba(79,70,229,.9);
+  border:none;transition:transform .18s ease,box-shadow .18s ease;
+}
+#quizhub-back-bar a:hover{transform:translateY(-1px);box-shadow:0 10px 22px -8px rgba(79,70,229,.95)}
+#quizhub-back-bar svg{width:15px;height:15px;flex:none}
+@media print{#quizhub-back-bar{display:none}}
+</style>
+<div id="quizhub-back-bar">
+  <a href="../index.html">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H6M12 5l-7 7 7 7"/></svg>
+    Quiz Hub
+  </a>
+</div>
+<!-- /quizhub-back -->
+
+<header><div class="wrap">
+<h1>Chapter 4 Heat</h1>
+</div></header>
+
+<div class="bar"><div class="wrap">
+<div class="score" id="sc"></div><div class="grow"></div>
+<button class="tool" id="lg" onclick="toggleLang()">Bahasa: BM + English</button>
+<button class="tool" onclick="showAll()">Tunjuk semua jawapan</button>
+<button class="tool" onclick="reset()">Set semula</button>
+<button class="tool" onclick="window.print()">Cetak / PDF</button>
+</div></div>
+
+<main class="wrap">
+
+<article class="card" id="q1">
+  <div class="qhead"><span class="qnum">1</span>
+    <span class="chip">4.1 Keseimbangan Terma</span><span class="kbat">KBAT Mengaplikasi</span></div>
+  <div class="qtext"><p class="bm">Daniel mengalami demam. Dia meletakkan termometer ke dalam mulutnya dan menunggu beberapa saat sehingga keseimbangan terma tercapai sebelum membaca bacaan termometer. Pernyataan yang manakah benar untuk menjelaskan situasi di atas?</p><p class="en">Daniel has a fever. He puts a thermometer into his mouth and waits a few seconds until thermal equilibrium is achieved before reading the thermometer. Which statement correctly explains the situation?</p></div>
+  
+  <div class="opts"><button class="opt" data-q="1" data-o="A"><span class="ltr">A</span><span class="otxt"><span class="bm">Suhu badan Daniel lebih tinggi daripada termometer.</span><span class="en">The temperature of Daniel's body is higher than the thermometer.</span></span></button><button class="opt" data-q="1" data-o="B"><span class="ltr">B</span><span class="otxt"><span class="bm">Kuantiti haba di dalam badan Daniel sama dengan termometer.</span><span class="en">The quantity of heat in Daniel's body is the same as in the thermometer.</span></span></button><button class="opt" data-q="1" data-o="C"><span class="ltr">C</span><span class="otxt"><span class="bm">Kadar perubahan suhu badan Daniel lebih besar daripada termometer.</span><span class="en">The rate of change in temperature of Daniel's body is bigger than the thermometer's.</span></span></button><button class="opt" data-q="1" data-o="D"><span class="ltr">D</span><span class="otxt"><span class="bm">Pengaliran haba bersih antara badan Daniel dan termometer ialah sifar.</span><span class="en">The net rate of heat flow between Daniel's body and the thermometer is zero.</span></span></button></div>
+  <div class="exp" id="e1">
+    <div class="expans">Jawapan / Answer: <b>D</b></div>
+    <p class="bm">Pada keseimbangan terma, kedua-dua objek berada pada <b>suhu yang sama</b> dan kadar pemindahan haba dari badan ke termometer <b>sama</b> dengan kadar dari termometer ke badan, jadi <b>pemindahan haba bersih = sifar</b>. Kuantiti haba tidak semestinya sama kerana jisim dan muatan haba tentu berbeza.</p><p class="en">At thermal equilibrium both objects are at the <b>same temperature</b> and the rate of heat transfer from body to thermometer <b>equals</b> that from thermometer to body, so the <b>net heat transfer is zero</b>. The quantity of heat need not be equal, since their masses and specific heat capacities differ.</p>
+  </div>
+</article>
+<article class="card" id="q2">
+  <div class="qhead"><span class="qnum">2</span>
+    <span class="chip">4.1 Termometer</span><span class="kbat">KBAT Menilai</span></div>
+  <div class="qtext"><p class="bm">Halim menggunakan termometer cecair-dalam-kaca untuk merekod suhu air yang dipanaskan, tetapi bacaan berubah terlalu perlahan (31.0 &#176;C, 31.5 &#176;C, 32.0 &#176;C, 32.5 &#176;C setiap 5 minit). Antara berikut, yang manakah boleh meningkatkan kepekaan termometer itu?</p><p class="en">Halim uses a liquid-in-glass thermometer to record the temperature of water being heated, but the reading changes very slowly (31.0 &#176;C, 31.5 &#176;C, 32.0 &#176;C, 32.5 &#176;C every 5 minutes). Which of the following can increase the sensitivity of the thermometer?</p></div>
+  <div class="dgwrap"><svg class="dg" viewBox="0 0 300 100" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="currentColor"/></marker></defs><rect class="scr" x="30" y="52" width="250" height="20" rx="10"/><circle class="merc" cx="34" cy="62" r="13"/><rect class="merc" x="34" y="57" width="120" height="10"/><line class="thin" x1="60" y1="52" x2="60" y2="64"/><line class="thin" x1="78" y1="52" x2="78" y2="60"/><line class="thin" x1="96" y1="52" x2="96" y2="64"/><line class="thin" x1="114" y1="52" x2="114" y2="60"/><line class="thin" x1="132" y1="52" x2="132" y2="64"/><line class="thin" x1="150" y1="52" x2="150" y2="60"/><line class="thin" x1="168" y1="52" x2="168" y2="64"/><line class="thin" x1="186" y1="52" x2="186" y2="60"/><line class="thin" x1="204" y1="52" x2="204" y2="64"/><line class="thin" x1="222" y1="52" x2="222" y2="60"/><line class="thin" x1="240" y1="52" x2="240" y2="64"/><line class="thin" x1="258" y1="52" x2="258" y2="60"/><text class="lbl" x="30" y="90">bebuli / bulb</text><text class="lbl" x="150" y="44">tiub kapilari / capillary tube</text></svg></div>
+  <div class="opts"><button class="opt" data-q="2" data-o="A"><span class="ltr">A</span><span class="otxt"><span class="bm">Menggunakan tiub kapilari yang lebih panjang.</span><span class="en">Use a longer capillary tube.</span></span></button><button class="opt" data-q="2" data-o="B"><span class="ltr">B</span><span class="otxt"><span class="bm">Menggunakan bebuli dengan dinding yang lebih tebal.</span><span class="en">Use a bulb with a thicker wall.</span></span></button><button class="opt" data-q="2" data-o="C"><span class="ltr">C</span><span class="otxt"><span class="bm">Menggunakan tiub kapilari dengan diameter yang lebih kecil.</span><span class="en">Use a capillary tube with a smaller diameter.</span></span></button><button class="opt" data-q="2" data-o="D"><span class="ltr">D</span><span class="otxt"><span class="bm">Menggunakan batang kaca dengan dinding tebal.</span><span class="en">Use a glass stem with a thick wall.</span></span></button></div>
+  <div class="exp" id="e2">
+    <div class="expans">Jawapan / Answer: <b>C</b></div>
+    <p class="bm">Kepekaan bermaksud <b>perubahan panjang turus cecair yang besar bagi perubahan suhu yang kecil</b>. Tiub kapilari yang lebih <b>sempit</b> menyebabkan isi padu cecair yang sama menolak turus lebih jauh. Dinding bebuli yang <b>nipis</b> (bukan tebal) juga mempercepatkan pemindahan haba.</p><p class="en">Sensitivity means a <b>large change in the liquid column for a small temperature change</b>. A <b>narrower</b> capillary makes the same volume of liquid push the column much further. A <b>thin</b> bulb wall (not thick) also speeds up heat transfer.</p>
+  </div>
+</article>
+<article class="card" id="q3">
+  <div class="qhead"><span class="qnum">3</span>
+    <span class="chip">4.1 Keseimbangan Terma</span><span class="kbat">KBAT Menganalisis</span></div>
+  <div class="qtext"><p class="bm">Susu sejuk ditambah kepada kopi panas. Pernyataan manakah yang betul sekiranya tiada haba hilang ke persekitaran?</p><p class="en">Cold milk is added to hot coffee. Which statement is correct if there is no heat loss to the surroundings?</p></div>
+  
+  <div class="opts"><button class="opt" data-q="3" data-o="A"><span class="ltr">A</span><span class="otxt"><span class="bm">Haba yang diperoleh susu sejuk kurang daripada haba yang hilang oleh kopi panas.</span><span class="en">The heat gained by the cold milk is less than the heat lost by the hot coffee.</span></span></button><button class="opt" data-q="3" data-o="B"><span class="ltr">B</span><span class="otxt"><span class="bm">Haba yang diperoleh susu sejuk lebih besar daripada haba yang hilang oleh kopi panas.</span><span class="en">The heat gained by the cold milk is greater than the heat lost by the hot coffee.</span></span></button><button class="opt" data-q="3" data-o="C"><span class="ltr">C</span><span class="otxt"><span class="bm">Haba yang diperoleh susu sejuk sama dengan haba yang hilang oleh kopi panas.</span><span class="en">The heat gained by the cold milk is equal to the heat lost by the hot coffee.</span></span></button></div>
+  <div class="exp" id="e3">
+    <div class="expans">Jawapan / Answer: <b>C</b></div>
+    <p class="bm">Mengikut <b>prinsip keabadian tenaga</b>, jika sistem terasing (tiada haba hilang ke persekitaran), maka <b>haba yang dibebaskan oleh kopi = haba yang diserap oleh susu</b>. Ini asas kepada persamaan m<sub>1</sub>c<sub>1</sub>&theta;<sub>1</sub> = m<sub>2</sub>c<sub>2</sub>&theta;<sub>2</sub>.</p><p class="en">By the <b>conservation of energy</b>, in an isolated system (no heat lost to the surroundings) the <b>heat released by the coffee equals the heat absorbed by the milk</b>. This is the basis of m<sub>1</sub>c<sub>1</sub>&theta;<sub>1</sub> = m<sub>2</sub>c<sub>2</sub>&theta;<sub>2</sub>.</p>
+  </div>
+</article>
+<article class="card" id="q4">
+  <div class="qhead"><span class="qnum">4</span>
+    <span class="chip">4.2 Muatan Haba Tentu</span><span class="kbat">KBAT Menilai</span></div>
+  <div class="qtext"><p class="bm">Hanna memanaskan dua mangkuk X dan Y yang mengandungi isi padu air yang berbeza (X lebih banyak) dengan jumlah tenaga haba yang sama. Suhu awal kedua-duanya sama. Apakah kesimpulan penyiasatan Hanna?</p><p class="en">Hanna heats two pots X and Y containing different volumes of water (X has more) with the same amount of heat energy. Both start at the same initial temperature. What is the conclusion of her investigation?</p></div>
+  <div class="dgwrap"><svg class="dg" viewBox="0 0 300 140" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="currentColor"/></marker></defs><path class="fill" d="M20,40 L90,40 L82,95 L28,95 z"/><rect class="water" x="29" y="49" width="55" height="46"/><line class="thin" x1="14" y1="40" x2="96" y2="40"/><path class="flame" d="M38,112 q6,-12 0,-16 q10,6 6,16 z"/><path class="flame" d="M55,112 q6,-12 0,-16 q10,6 6,16 z"/><path class="flame" d="M72,112 q6,-12 0,-16 q10,6 6,16 z"/><text class="lbl" x="55" y="130" text-anchor="middle">Mangkuk X / Pot X</text><path class="fill" d="M165,40 L235,40 L227,95 L173,95 z"/><rect class="water" x="174" y="73" width="58" height="22"/><line class="thin" x1="159" y1="40" x2="241" y2="40"/><path class="flame" d="M183,112 q6,-12 0,-16 q10,6 6,16 z"/><path class="flame" d="M200,112 q6,-12 0,-16 q10,6 6,16 z"/><path class="flame" d="M217,112 q6,-12 0,-16 q10,6 6,16 z"/><text class="lbl" x="200" y="130" text-anchor="middle">Mangkuk Y / Pot Y</text></svg></div>
+  <div class="opts"><button class="opt" data-q="4" data-o="A"><span class="ltr">A</span><span class="otxt"><span class="bm">Suhu mangkuk X &gt; suhu mangkuk Y</span><span class="en">Temperature of pot X &gt; temperature of pot Y</span></span></button><button class="opt" data-q="4" data-o="B"><span class="ltr">B</span><span class="otxt"><span class="bm">Suhu mangkuk X &lt; suhu mangkuk Y</span><span class="en">Temperature of pot X &lt; temperature of pot Y</span></span></button><button class="opt" data-q="4" data-o="C"><span class="ltr">C</span><span class="otxt"><span class="bm">Suhu mangkuk X = suhu mangkuk Y</span><span class="en">Temperature of pot X = temperature of pot Y</span></span></button></div>
+  <div class="exp" id="e4">
+    <div class="expans">Jawapan / Answer: <b>B</b></div>
+    <p class="bm">Daripada Q = mc&theta;, &theta; = Q/mc. Dengan Q dan c yang sama, <b>kenaikan suhu berkadar songsang dengan jisim</b>. Mangkuk X mempunyai air yang lebih banyak, jadi kenaikan suhunya <b>lebih kecil</b>: suhu X &lt; suhu Y.</p><p class="en">From Q = mc&theta;, &theta; = Q/mc. With Q and c fixed, the <b>temperature rise is inversely proportional to mass</b>. Pot X holds more water, so its temperature rise is <b>smaller</b>: temperature of X &lt; temperature of Y.</p>
+  </div>
+</article>
+<article class="card" id="q5">
+  <div class="qhead"><span class="qnum">5</span>
+    <span class="chip">4.2 Muatan Haba Tentu</span><span class="kbat">KBAT Menganalisis</span></div>
+  <div class="qtext"><p class="bm">Siti memanaskan silinder logam berjisim 2.5 kg (muatan haba tentu = 400 J kg<sup>-1</sup> &#176;C<sup>-1</sup>) menggunakan pemanas rendam 100 W selama 5 minit. Berapakah kenaikan suhu silinder itu?</p><p class="en">Siti heats a 2.5 kg metal cylinder (specific heat capacity = 400 J kg<sup>-1</sup> &#176;C<sup>-1</sup>) using a 100 W immersion heater for 5 minutes. What is the temperature rise of the cylinder?</p></div>
+  <div class="dgwrap"><svg class="dg" viewBox="0 0 320 146" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="currentColor"/></marker></defs><rect class="fill" x="95" y="35" width="90" height="95"/><rect class="merc" x="120" y="16" width="9" height="99"/><text class="lbl" x="115" y="12" text-anchor="end">termometer</text><rect class="metal" x="152" y="16" width="10" height="99"/><text class="lbl" x="168" y="12">pemanas rendam 100 W</text><text class="lbl" x="99" y="126">blok logam 2.5 kg</text></svg></div>
+  <div class="opts"><button class="opt" data-q="5" data-o="A"><span class="ltr">A</span><span class="otxt"><span class="bm">40 &#176;C</span></span></button><button class="opt" data-q="5" data-o="B"><span class="ltr">B</span><span class="otxt"><span class="bm">30 &#176;C</span></span></button><button class="opt" data-q="5" data-o="C"><span class="ltr">C</span><span class="otxt"><span class="bm">25 &#176;C</span></span></button><button class="opt" data-q="5" data-o="D"><span class="ltr">D</span><span class="otxt"><span class="bm">20 &#176;C</span></span></button></div>
+  <div class="exp" id="e5">
+    <div class="expans">Jawapan / Answer: <b>B</b></div>
+    <p class="bm">Tenaga haba dibekalkan: Q = Pt = 100 &times; (5 &times; 60) = 30 000 J.<br>Q = mc&theta; &rarr; &theta; = Q/(mc) = 30 000 &divide; (2.5 &times; 400) = <b>30 &#176;C</b>. Kesilapan biasa: lupa menukar 5 minit kepada 300 saat.</p><p class="en">Heat supplied: Q = Pt = 100 &times; 300 = 30 000 J.<br>Q = mc&theta; &rarr; &theta; = 30 000 &divide; (2.5 &times; 400) = <b>30 &#176;C</b>. Common slip: forgetting to convert 5 minutes into 300 seconds.</p>
+  </div>
+</article>
+<article class="card" id="q6">
+  <div class="qhead"><span class="qnum">6</span>
+    <span class="chip">4.2 Muatan Haba Tentu</span></div>
+  <div class="qtext"><p class="bm">Muatan haba tentu air ialah 4 200 J kg<sup>-1</sup> &#176;C<sup>-1</sup>. Pernyataan manakah yang menerangkan muatan haba tentu air dengan betul?</p><p class="en">The specific heat capacity of water is 4 200 J kg<sup>-1</sup> &#176;C<sup>-1</sup>. Which statement explains this correctly?</p></div>
+  
+  <div class="opts"><button class="opt" data-q="6" data-o="A"><span class="ltr">A</span><span class="otxt"><span class="bm">1 kg air menyerap 4 200 J tenaga haba semasa pemanasan.</span><span class="en">1 kg of water absorbs 4 200 J of heat energy during heating.</span></span></button><button class="opt" data-q="6" data-o="B"><span class="ltr">B</span><span class="otxt"><span class="bm">Suhu 1 kg air akan meningkat sebanyak 1 &#176;C apabila menyerap 4 200 J tenaga haba.</span><span class="en">The temperature of 1 kg of water rises by 1 &#176;C when it absorbs 4 200 J of heat energy.</span></span></button><button class="opt" data-q="6" data-o="C"><span class="ltr">C</span><span class="otxt"><span class="bm">Suhu 1 kg air akan menurun sebanyak 1 &#176;C apabila menyerap 4 200 J tenaga haba.</span><span class="en">The temperature of 1 kg of water drops by 1 &#176;C when it absorbs 4 200 J of heat energy.</span></span></button><button class="opt" data-q="6" data-o="D"><span class="ltr">D</span><span class="otxt"><span class="bm">Air memerlukan 4 200 J tenaga haba untuk meningkatkan suhunya sebanyak 1 &#176;C.</span><span class="en">Water requires 4 200 J of heat energy to increase its temperature by 1 &#176;C.</span></span></button></div>
+  <div class="exp" id="e6">
+    <div class="expans">Jawapan / Answer: <b>B</b></div>
+    <p class="bm">Muatan haba tentu ialah kuantiti haba yang diperlukan untuk menaikkan suhu <b>1 kg</b> bahan sebanyak <b>1 &#176;C</b>. Pilihan D tidak lengkap kerana jisim tidak dinyatakan; pilihan A tidak menyebut perubahan suhu; pilihan C songsang (menyerap haba menaikkan suhu).</p><p class="en">Specific heat capacity is the heat needed to raise the temperature of <b>1 kg</b> of a substance by <b>1 &#176;C</b>. Option D omits the mass, option A omits the temperature change, and option C is reversed (absorbing heat raises temperature).</p>
+  </div>
+</article>
+<article class="card" id="q7">
+  <div class="qhead"><span class="qnum">7</span>
+    <span class="chip">4.2 Muatan Haba Tentu</span><span class="kbat">KBAT Menganalisis</span></div>
+  <div class="qtext"><p class="bm">Suhu 400 g air panas di dalam bikar menurun daripada 75 &#176;C kepada 25 &#176;C. Kira haba yang hilang daripada air itu. (Muatan haba tentu air = 4 200 J kg<sup>-1</sup> &#176;C<sup>-1</sup>)</p><p class="en">The temperature of 400 g of hot water in a beaker drops from 75 &#176;C to 25 &#176;C. Calculate the heat lost by the water. (Specific heat capacity of water = 4 200 J kg<sup>-1</sup> &#176;C<sup>-1</sup>)</p></div>
+  
+  <div class="opts"><button class="opt" data-q="7" data-o="A"><span class="ltr">A</span><span class="otxt"><span class="bm">8.4 kJ</span></span></button><button class="opt" data-q="7" data-o="B"><span class="ltr">B</span><span class="otxt"><span class="bm">84 000 kJ</span></span></button><button class="opt" data-q="7" data-o="C"><span class="ltr">C</span><span class="otxt"><span class="bm">84 kJ</span></span></button><button class="opt" data-q="7" data-o="D"><span class="ltr">D</span><span class="otxt"><span class="bm">0.84 kJ</span></span></button></div>
+  <div class="exp" id="e7">
+    <div class="expans">Jawapan / Answer: <b>C</b></div>
+    <p class="bm">m = 400 g = <b>0.4 kg</b>, &theta; = 75 &minus; 25 = 50 &#176;C.<br>Q = mc&theta; = 0.4 &times; 4 200 &times; 50 = 84 000 J = <b>84 kJ</b>. Kesilapan biasa: tidak menukar gram kepada kilogram, atau tidak menukar J kepada kJ.</p><p class="en">m = 400 g = <b>0.4 kg</b>, &theta; = 50 &#176;C.<br>Q = mc&theta; = 0.4 &times; 4 200 &times; 50 = 84 000 J = <b>84 kJ</b>. Common slips: not converting g to kg, or J to kJ.</p>
+  </div>
+</article>
+<article class="card" id="q8">
+  <div class="qhead"><span class="qnum">8</span>
+    <span class="chip">4.3 Haba Pendam Tentu</span><span class="kbat">KBAT Mengaplikasi</span></div>
+  <div class="qtext"><p class="bm">Rajah menunjukkan lengkung penyejukan suatu bahan. Titik yang manakah menunjukkan fasa campuran cecair dan gas?</p><p class="en">The diagram shows the cooling curve of a substance. Which point shows the phase of a mixture of liquid and gas?</p></div>
+  <div class="dgwrap"><svg class="dg" viewBox="0 0 355 165" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="currentColor"/></marker></defs><line class="ax" x1="40" y1="130" x2="278" y2="130" marker-end="url(#ar)"/><line class="ax" x1="40" y1="230" x2="40" y2="16" marker-end="url(#ar)"/><text class="lbl" x="282" y="124">Masa/Time</text><text class="lbl" x="36" y="10">Suhu/Temp (&#176;C)</text><path class="wv" d="M40,30 L85,52 L150,52 L185,88 L235,88 L258,110"/><circle class="dot" cx="62" cy="41" r="3.5"/><text class="lbl" x="58" y="33">A</text><circle class="dot" cx="118" cy="52" r="3.5"/><text class="lbl" x="114" y="44">B</text><circle class="dot" cx="168" cy="70" r="3.5"/><text class="lbl" x="164" y="62">C</text><circle class="dot" cx="212" cy="88" r="3.5"/><text class="lbl" x="208" y="80">D</text></svg></div>
+  <div class="opts"><button class="opt" data-q="8" data-o="A"><span class="ltr">A</span><span class="otxt"><span class="bm">A</span></span></button><button class="opt" data-q="8" data-o="B"><span class="ltr">B</span><span class="otxt"><span class="bm">B</span></span></button><button class="opt" data-q="8" data-o="C"><span class="ltr">C</span><span class="otxt"><span class="bm">C</span></span></button><button class="opt" data-q="8" data-o="D"><span class="ltr">D</span><span class="otxt"><span class="bm">D</span></span></button></div>
+  <div class="exp" id="e8">
+    <div class="expans">Jawapan / Answer: <b>B</b></div>
+    <p class="bm">Pada lengkung <b>penyejukan</b>, bahan bermula sebagai gas. Bahagian mendatar yang <b>pertama</b> (titik B) ialah proses <b>kondensasi</b> &mdash; gas dan cecair wujud bersama pada suhu tetap. Bahagian mendatar kedua (titik D) ialah pembekuan, iaitu campuran cecair dan pepejal.</p><p class="en">On a <b>cooling</b> curve the substance starts as a gas. The <b>first</b> horizontal section (point B) is <b>condensation</b> &mdash; gas and liquid coexist at constant temperature. The second plateau (point D) is freezing, a liquid&ndash;solid mixture.</p>
+  </div>
+</article>
+<article class="card" id="q9">
+  <div class="qhead"><span class="qnum">9</span>
+    <span class="chip">4.3 Haba Pendam Tentu</span><span class="kbat">KBAT Menilai</span></div>
+  <div class="qtext"><p class="bm">Air dipanaskan dengan pemanas rendam 1 kW sehingga takat didihnya. Jisim air berkurang daripada 200.00 g kepada 120.40 g selepas dididihkan selama 3 minit. Kira haba pendam tentu pengewapan air.</p><p class="en">Water is heated with a 1 kW immersion heater until it boils. Its mass drops from 200.00 g to 120.40 g after boiling for 3 minutes. Calculate the specific latent heat of vaporisation of water.</p></div>
+  <div class="dgwrap"><svg class="dg" viewBox="0 0 300 142" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="currentColor"/></marker></defs><rect class="scr" x="15" y="90" width="110" height="26" rx="4"/><text class="lbl" x="70" y="107" text-anchor="middle">200.00 g</text><path class="beaker" d="M43,34 L43,88 L97,88 L97,34"/><rect class="water" x="44" y="58" width="52" height="30"/><rect class="metal" x="65" y="20" width="9" height="55"/><text class="lbl" x="70" y="132" text-anchor="middle">Sebelum / Before</text><rect class="scr" x="165" y="90" width="110" height="26" rx="4"/><text class="lbl" x="220" y="107" text-anchor="middle">120.40 g</text><path class="beaker" d="M193,34 L193,88 L247,88 L247,34"/><rect class="water" x="194" y="58" width="52" height="30"/><rect class="metal" x="215" y="20" width="9" height="55"/><text class="lbl" x="220" y="132" text-anchor="middle">Selepas 3 min / After</text></svg></div>
+  <div class="opts"><button class="opt" data-q="9" data-o="A"><span class="ltr">A</span><span class="otxt"><span class="bm">3.77 &times; 10 J kg<sup>-1</sup></span></span></button><button class="opt" data-q="9" data-o="B"><span class="ltr">B</span><span class="otxt"><span class="bm">3.77 &times; 10<sup>4</sup> J kg<sup>-1</sup></span></span></button><button class="opt" data-q="9" data-o="C"><span class="ltr">C</span><span class="otxt"><span class="bm">2.26 &times; 10<sup>3</sup> J kg<sup>-1</sup></span></span></button><button class="opt" data-q="9" data-o="D"><span class="ltr">D</span><span class="otxt"><span class="bm">2.26 &times; 10<sup>6</sup> J kg<sup>-1</sup></span></span></button></div>
+  <div class="exp" id="e9">
+    <div class="expans">Jawapan / Answer: <b>D</b></div>
+    <p class="bm">Jisim yang tersejat, m = 200.00 &minus; 120.40 = 79.60 g = 0.0796 kg.<br>Q = Pt = 1 000 &times; 180 = 180 000 J.<br>l = Q/m = 180 000 &divide; 0.0796 = <b>2.26 &times; 10<sup>6</sup> J kg<sup>-1</sup></b> &mdash; nilai piawai bagi air.</p><p class="en">Mass evaporated, m = 200.00 &minus; 120.40 = 79.60 g = 0.0796 kg.<br>Q = Pt = 1 000 &times; 180 = 180 000 J.<br>l = Q/m = 180 000 &divide; 0.0796 = <b>2.26 &times; 10<sup>6</sup> J kg<sup>-1</sup></b> &mdash; the standard value for water.</p>
+  </div>
+</article>
+<article class="card" id="q10">
+  <div class="qhead"><span class="qnum">10</span>
+    <span class="chip">4.3 Haba Pendam Tentu</span><span class="kbat">KBAT Mengaplikasi</span></div>
+  <div class="qtext"><p class="bm">Fatimah mendapati nilai haba pendam tentu pelakuran ais yang diperoleh lebih besar daripada nilai sebenar. Dia mengulangi eksperimen dengan menyediakan satu set kawalan (ais yang sama tetapi pemanas tidak disambungkan ke bekalan kuasa). Apakah fungsi set kawalan itu?</p><p class="en">Fatimah found her value for the specific latent heat of fusion of ice was greater than the actual value. She repeats the experiment with a control set (identical ice, but the heater is not connected to the power supply). What is the purpose of the control set?</p></div>
+  
+  <div class="opts"><button class="opt" data-q="10" data-o="A"><span class="ltr">A</span><span class="otxt"><span class="bm">Mengawal kadar peleburan ais</span><span class="en">To control the melting rate of the ice</span></span></button><button class="opt" data-q="10" data-o="B"><span class="ltr">B</span><span class="otxt"><span class="bm">Menentukan jisim ais yang lebur disebabkan haba persekitaran</span><span class="en">To determine the mass of ice melted by the surrounding heat</span></span></button><button class="opt" data-q="10" data-o="C"><span class="ltr">C</span><span class="otxt"><span class="bm">Memastikan ais yang digunakan adalah tulen</span><span class="en">To make sure the ice used is pure</span></span></button><button class="opt" data-q="10" data-o="D"><span class="ltr">D</span><span class="otxt"><span class="bm">Mengira nilai purata haba pendam tentu pelakuran ais</span><span class="en">To calculate the average value of the specific latent heat of fusion</span></span></button></div>
+  <div class="exp" id="e10">
+    <div class="expans">Jawapan / Answer: <b>B</b></div>
+    <p class="bm">Sebahagian ais melebur akibat <b>haba dari persekitaran</b>, bukan dari pemanas. Set kawalan mengukur jisim ais itu supaya ia boleh <b>ditolak</b> daripada jisim ais yang lebur dalam set eksperimen. Pembetulan ini menghapuskan ralat sistematik dan menjadikan nilai haba pendam tentu yang diperoleh lebih tepat.</p><p class="en">Some ice melts because of <b>heat from the surroundings</b>, not from the heater. The control set measures that mass so it can be <b>subtracted</b> from the mass melted in the experimental set, correcting the systematic error and giving a more accurate value.</p>
+  </div>
+</article>
+<article class="card" id="q11">
+  <div class="qhead"><span class="qnum">11</span>
+    <span class="chip">4.4 Hukum Gas</span></div>
+  <div class="qtext"><p class="bm">Isi padu gelembung udara ialah 10.0 cm<sup>3</sup> pada kedalaman 4 m. Berapakah isi padunya pada kedalaman 2 m? [Anggap tekanan atmosfera bersamaan 10 m air, suhu tetap.]</p><p class="en">An air bubble has a volume of 10.0 cm<sup>3</sup> at a depth of 4 m. What is its volume at a depth of 2 m? [Assume atmospheric pressure equals 10 m of water and the temperature is constant.]</p></div>
+  <div class="dgwrap"><svg class="dg" viewBox="0 0 300 148" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="currentColor"/></marker></defs><rect class="water" x="10" y="18" width="280" height="118"/><line class="ax" x1="10" y1="18" x2="290" y2="18"/><line class="dim" x1="150" y1="18" x2="150" y2="60" marker-start="url(#ar)" marker-end="url(#ar)"/><text class="lbl" x="156" y="42">2 m</text><line class="dim" x1="105" y1="18" x2="105" y2="102" marker-start="url(#ar)" marker-end="url(#ar)"/><text class="lbl" x="70" y="64">4 m</text><circle class="bub" cx="150" cy="60" r="11"/><circle class="bub" cx="105" cy="102" r="7"/><text class="lbl" x="120" y="122">gelembung udara / air bubble</text></svg></div>
+  <div class="opts"><button class="opt" data-q="11" data-o="A"><span class="ltr">A</span><span class="otxt"><span class="bm">12.4 cm<sup>3</sup></span></span></button><button class="opt" data-q="11" data-o="B"><span class="ltr">B</span><span class="otxt"><span class="bm">9.8 cm<sup>3</sup></span></span></button><button class="opt" data-q="11" data-o="C"><span class="ltr">C</span><span class="otxt"><span class="bm">20.0 cm<sup>3</sup></span></span></button><button class="opt" data-q="11" data-o="D"><span class="ltr">D</span><span class="otxt"><span class="bm">11.7 cm<sup>3</sup></span></span></button></div>
+  <div class="exp" id="e11">
+    <div class="expans">Jawapan / Answer: <b>D</b></div>
+    <p class="bm">Tekanan pada gelembung = tekanan atmosfera + tekanan air.<br>Pada 4 m: P<sub>1</sub> = 10 + 4 = 14 m air. Pada 2 m: P<sub>2</sub> = 10 + 2 = 12 m air.<br>Hukum Boyle: P<sub>1</sub>V<sub>1</sub> = P<sub>2</sub>V<sub>2</sub> &rarr; V<sub>2</sub> = (14 &times; 10.0) &divide; 12 = <b>11.7 cm<sup>3</sup></b>.</p><p class="en">Pressure on the bubble = atmospheric + water pressure.<br>At 4 m: P<sub>1</sub> = 14 m of water; at 2 m: P<sub>2</sub> = 12 m of water.<br>Boyle's law: V<sub>2</sub> = (14 &times; 10.0) &divide; 12 = <b>11.7 cm<sup>3</sup></b>. Forgetting the atmospheric 10 m gives the wrong answer.</p>
+  </div>
+</article>
+<article class="card" id="q12">
+  <div class="qhead"><span class="qnum">12</span>
+    <span class="chip">4.4 Hukum Gas</span><span class="kbat">KBAT Menganalisis</span></div>
+  <div class="qtext"><p class="bm">Sebuah bikar kosong diterbalikkan pada permukaan air, kemudian dimasukkan dengan perlahan ke dalam air. Pernyataan manakah yang benar?</p><p class="en">An empty beaker is turned upside down on the water surface and then slowly lowered into the water. Which statement is true?</p></div>
+  <div class="dgwrap"><svg class="dg" viewBox="0 0 300 148" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="currentColor"/></marker></defs><rect class="water" x="10" y="55" width="280" height="85"/><line class="ax" x1="10" y1="55" x2="290" y2="55"/><path class="beaker" d="M120,15 L120,88 L180,88 L180,15"/><rect class="airgap" x="121" y="16" width="58" height="71"/><text class="lbl" x="188" y="30">bikar / beaker</text><text class="lbl" x="290" y="50" text-anchor="end">permukaan air / water surface</text><line class="arw" x1="150" y1="100" x2="150" y2="128" marker-end="url(#ar)"/></svg></div>
+  <div class="opts"><button class="opt" data-q="12" data-o="A"><span class="ltr">A</span><span class="otxt"><span class="bm">Suhu udara di dalam bikar meningkat.</span><span class="en">The temperature of the air inside the beaker increases.</span></span></button><button class="opt" data-q="12" data-o="B"><span class="ltr">B</span><span class="otxt"><span class="bm">Ketumpatan udara di dalam bikar meningkat.</span><span class="en">The density of the air inside the beaker increases.</span></span></button><button class="opt" data-q="12" data-o="C"><span class="ltr">C</span><span class="otxt"><span class="bm">Tekanan udara di dalam bikar meningkat.</span><span class="en">The pressure of the air inside the beaker increases.</span></span></button><button class="opt" data-q="12" data-o="D"><span class="ltr">D</span><span class="otxt"><span class="bm">Jisim udara di dalam bikar meningkat.</span><span class="en">The mass of the air inside the beaker increases.</span></span></button></div>
+  <div class="exp" id="e12">
+    <div class="expans">Jawapan / Answer: <b>C</b></div>
+    <p class="bm">Semakin dalam bikar dimasukkan, <b>tekanan air pada udara terperangkap meningkat</b>, jadi tekanan udara di dalam bikar juga meningkat dan isi padunya mengecil (Hukum Boyle). Jisim udara kekal (tiada udara keluar/masuk) dan suhunya kekal. Ketumpatan sebenarnya turut meningkat kerana isi padu mengecil &mdash; tetapi punca langsung yang diuji ialah tekanan.</p><p class="en">As the beaker goes deeper, the <b>water pressure on the trapped air increases</b>, so the air pressure inside rises and its volume shrinks (Boyle's law). The mass of air is unchanged and the temperature stays constant. Its density does also rise as the volume shrinks, but the direct cause being tested here is the pressure.</p>
+  </div>
+</article>
+<article class="card" id="q13">
+  <div class="qhead"><span class="qnum">13</span>
+    <span class="chip">4.4 Hukum Gas</span></div>
+  <div class="qtext"><p class="bm">Sebuah belon mengecil apabila diletakkan ke dalam besen berisi air berais dan mengembang apabila diletakkan ke dalam air mendidih. Situasi ini boleh diterangkan melalui</p><p class="en">A balloon shrinks when placed in a basin of ice water and expands when placed in boiling water. This situation can be explained by</p></div>
+  <div class="dgwrap"><svg class="dg" viewBox="0 0 300 100" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="currentColor"/></marker></defs><ellipse class="beaker" cx="78" cy="45" rx="60" ry="20"/><ellipse class="bal" cx="78" cy="41" rx="26" ry="20"/><text class="lbl" x="78" y="83" text-anchor="middle">air berais / ice water</text><ellipse class="beaker" cx="222" cy="45" rx="60" ry="20"/><ellipse class="bal" cx="222" cy="41" rx="44" ry="30"/><text class="lbl" x="222" y="83" text-anchor="middle">air mendidih / boiling water</text></svg></div>
+  <div class="opts"><button class="opt" data-q="13" data-o="A"><span class="ltr">A</span><span class="otxt"><span class="bm">Hukum Boyle</span><span class="en">Boyle's law</span></span></button><button class="opt" data-q="13" data-o="B"><span class="ltr">B</span><span class="otxt"><span class="bm">Hukum Charles</span><span class="en">Charles's law</span></span></button><button class="opt" data-q="13" data-o="C"><span class="ltr">C</span><span class="otxt"><span class="bm">Hukum Tekanan</span><span class="en">Pressure law</span></span></button></div>
+  <div class="exp" id="e13">
+    <div class="expans">Jawapan / Answer: <b>B</b></div>
+    <p class="bm">Tekanan pada belon kekal (tekanan atmosfera), tetapi <b>suhu berubah dan isi padu berubah</b>. Hubungan isi padu&ndash;suhu pada tekanan tetap ialah <b>Hukum Charles</b> (V/T = pemalar). Hukum Boyle melibatkan P&ndash;V pada suhu tetap; Hukum Tekanan melibatkan P&ndash;T pada isi padu tetap.</p><p class="en">The pressure on the balloon stays at atmospheric, but the <b>temperature and volume change</b>. The volume&ndash;temperature relationship at constant pressure is <b>Charles's law</b> (V/T = constant). Boyle's law relates P&ndash;V at constant temperature; the pressure law relates P&ndash;T at constant volume.</p>
+  </div>
+</article>
+<article class="card" id="q14">
+  <div class="qhead"><span class="qnum">14</span>
+    <span class="chip">4.4 Hukum Gas</span></div>
+  <div class="qtext"><p class="bm">Rajah menunjukkan graf garis lurus yang diperoleh daripada eksperimen hukum tekanan. Kombinasi manakah yang betul?</p><p class="en">The diagram shows the straight-line graph obtained from a pressure law experiment. Which combination is correct?</p></div>
+  <div class="dgwrap"><svg class="dg" viewBox="0 0 300 152" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="currentColor"/></marker></defs><line class="ax" x1="45" y1="122" x2="263" y2="122" marker-end="url(#ar)"/><line class="ax" x1="45" y1="214" x2="45" y2="16" marker-end="url(#ar)"/><text class="lbl" x="267" y="116">x</text><text class="lbl" x="41" y="10">y</text><line class="wv" x1="60" y1="92" x2="235" y2="34"/></svg></div>
+  <div class="opts"><button class="opt" data-q="14" data-o="A"><span class="ltr">A</span><span class="otxt"><span class="bm">y = Tekanan, x = Suhu, dimalarkan = Isi padu</span><span class="en">y = Pressure, x = Temperature, fixed = Volume</span></span></button><button class="opt" data-q="14" data-o="B"><span class="ltr">B</span><span class="otxt"><span class="bm">y = Ketumpatan, x = Suhu, dimalarkan = Tekanan</span><span class="en">y = Density, x = Temperature, fixed = Pressure</span></span></button><button class="opt" data-q="14" data-o="C"><span class="ltr">C</span><span class="otxt"><span class="bm">y = Suhu, x = Tekanan, dimalarkan = Isi padu</span><span class="en">y = Temperature, x = Pressure, fixed = Volume</span></span></button><button class="opt" data-q="14" data-o="D"><span class="ltr">D</span><span class="otxt"><span class="bm">y = Tekanan, x = Isi padu, dimalarkan = Suhu</span><span class="en">y = Pressure, x = Volume, fixed = Temperature</span></span></button></div>
+  <div class="exp" id="e14">
+    <div class="expans">Jawapan / Answer: <b>A</b></div>
+    <p class="bm">Hukum Tekanan menyatakan <b>P &prop; T pada isi padu tetap</b>. Graf P melawan suhu (&#176;C) ialah garis lurus yang tidak melalui asalan (ia memotong paksi suhu pada &minus;273 &#176;C). Pilihan C menukar paksi, dan D menerangkan Hukum Boyle.</p><p class="en">The pressure law states <b>P &prop; T at constant volume</b>. A graph of P against temperature (&#176;C) is a straight line that does not pass through the origin (it cuts the temperature axis at &minus;273 &#176;C). Option C swaps the axes and D describes Boyle's law.</p>
+  </div>
+</article>
+<article class="card" id="q15">
+  <div class="qhead"><span class="qnum">15</span>
+    <span class="chip">4.4 Hukum Gas</span><span class="kbat">KBAT Menganalisis</span></div>
+  <div class="qtext"><p class="bm">Bacaan tolok Bourdon pada tong gas ialah 1.20 Pa pada suhu bilik 30 &#176;C. Berapakah tekanan gas di dalam tong jika suhunya meningkat kepada 60 &#176;C pada isi padu tetap?</p><p class="en">The Bourdon gauge reading on a gas tank is 1.20 Pa at a room temperature of 30 &#176;C. What is the pressure of the gas in the tank if its temperature increases to 60 &#176;C at constant volume?</p></div>
+  
+  <div class="opts"><button class="opt" data-q="15" data-o="A"><span class="ltr">A</span><span class="otxt"><span class="bm">0.72 Pa</span></span></button><button class="opt" data-q="15" data-o="B"><span class="ltr">B</span><span class="otxt"><span class="bm">2.40 Pa</span></span></button><button class="opt" data-q="15" data-o="C"><span class="ltr">C</span><span class="otxt"><span class="bm">1.20 Pa</span></span></button><button class="opt" data-q="15" data-o="D"><span class="ltr">D</span><span class="otxt"><span class="bm">1.32 Pa</span></span></button></div>
+  <div class="exp" id="e15">
+    <div class="expans">Jawapan / Answer: <b>D</b></div>
+    <p class="bm">Hukum Tekanan mesti menggunakan <b>suhu mutlak (Kelvin)</b>:<br>T<sub>1</sub> = 30 + 273 = 303 K, T<sub>2</sub> = 60 + 273 = 333 K.<br>P<sub>2</sub> = P<sub>1</sub> &times; T<sub>2</sub>/T<sub>1</sub> = 1.20 &times; 333/303 = <b>1.32 Pa</b>. Menggunakan &#176;C secara terus (1.20 &times; 60/30 = 2.40) memberi jawapan salah B.</p><p class="en">The pressure law must use <b>absolute temperature (Kelvin)</b>: T<sub>1</sub> = 303 K, T<sub>2</sub> = 333 K.<br>P<sub>2</sub> = 1.20 &times; 333/303 = <b>1.32 Pa</b>. Using &#176;C directly (1.20 &times; 60/30 = 2.40) gives the wrong answer B.</p>
+  </div>
+</article>
+<article class="card" id="q16">
+  <div class="qhead"><span class="qnum">16</span>
+    <span class="chip">4.1 Keseimbangan Terma</span></div>
+  <div class="qtext"><p class="bm">Dua objek P dan Q bersentuhan antara satu sama lain. Objek P berada pada suhu 80 &#176;C dan objek Q pada suhu 30 &#176;C. Apakah yang berlaku sehingga keseimbangan terma tercapai?</p><p class="en">Two objects P and Q are in contact with each other. Object P is at 80 &#176;C and object Q is at 30 &#176;C. What happens until thermal equilibrium is reached?</p></div>
+  
+  <div class="opts"><button class="opt" data-q="16" data-o="A"><span class="ltr">A</span><span class="otxt"><span class="bm">Haba mengalir dari Q ke P sehingga kedua-duanya berada pada suhu yang sama</span><span class="en">Heat flows from Q to P until both are at the same temperature</span></span></button><button class="opt" data-q="16" data-o="B"><span class="ltr">B</span><span class="otxt"><span class="bm">Tiada pengaliran haba kerana kedua-duanya bersentuhan</span><span class="en">No heat flows because they are in contact</span></span></button><button class="opt" data-q="16" data-o="C"><span class="ltr">C</span><span class="otxt"><span class="bm">Haba mengalir dari P ke Q sehingga kedua-duanya mempunyai tenaga haba yang sama</span><span class="en">Heat flows from P to Q until both have the same quantity of heat energy</span></span></button><button class="opt" data-q="16" data-o="D"><span class="ltr">D</span><span class="otxt"><span class="bm">Haba mengalir dari P ke Q sehingga kedua-duanya berada pada suhu yang sama</span><span class="en">Heat flows from P to Q until both are at the same temperature</span></span></button></div>
+  <div class="exp" id="e16">
+    <div class="expans">Jawapan / Answer: <b>D</b></div>
+    <p class="bm">Haba sentiasa mengalir secara semula jadi dari objek <b>bersuhu tinggi ke objek bersuhu rendah</b>. Aliran berterusan sehingga <b>suhu kedua-duanya sama</b> (aliran haba bersih = sifar), bukan sehingga kuantiti haba sama.</p><p class="en">Heat naturally flows from the object at <b>higher temperature to the one at lower temperature</b>, and keeps flowing until <b>both reach the same temperature</b> (zero net heat flow) &mdash; not until they contain equal quantities of heat.</p>
+  </div>
+</article>
+<article class="card" id="q17">
+  <div class="qhead"><span class="qnum">17</span>
+    <span class="chip">4.1 Haba dan Suhu</span></div>
+  <div class="qtext"><p class="bm">Apakah perbezaan antara haba dan suhu?</p><p class="en">What is the difference between heat and temperature?</p></div>
+  
+  <div class="opts"><button class="opt" data-q="17" data-o="A"><span class="ltr">A</span><span class="otxt"><span class="bm">Haba ialah tenaga yang dipindahkan; suhu ialah ukuran tenaga kinetik purata molekul</span><span class="en">Heat is energy transferred; temperature is a measure of the average kinetic energy of the molecules</span></span></button><button class="opt" data-q="17" data-o="B"><span class="ltr">B</span><span class="otxt"><span class="bm">Haba ialah darjah kepanasan; suhu ialah bentuk tenaga</span><span class="en">Heat is the degree of hotness; temperature is a form of energy</span></span></button><button class="opt" data-q="17" data-o="C"><span class="ltr">C</span><span class="otxt"><span class="bm">Haba dan suhu adalah kuantiti yang sama tetapi dengan unit berbeza</span><span class="en">Heat and temperature are the same quantity with different units</span></span></button><button class="opt" data-q="17" data-o="D"><span class="ltr">D</span><span class="otxt"><span class="bm">Haba ialah kuantiti vektor; suhu ialah kuantiti skalar</span><span class="en">Heat is a vector quantity; temperature is a scalar quantity</span></span></button></div>
+  <div class="exp" id="e17">
+    <div class="expans">Jawapan / Answer: <b>A</b></div>
+    <p class="bm"><b>Haba</b> ialah tenaga yang dipindahkan disebabkan perbezaan suhu; unitnya joule (J). <b>Suhu</b> ialah ukuran darjah kepanasan, iaitu berkadar dengan <b>tenaga kinetik purata</b> molekul; unitnya &#176;C atau K. Kedua-duanya kuantiti skalar.</p><p class="en"><b>Heat</b> is energy transferred because of a temperature difference, measured in joules (J). <b>Temperature</b> measures the degree of hotness and is proportional to the <b>average kinetic energy</b> of the molecules, measured in &#176;C or K. Both are scalar quantities.</p>
+  </div>
+</article>
+<article class="card" id="q18">
+  <div class="qhead"><span class="qnum">18</span>
+    <span class="chip">4.1 Termometer</span><span class="kbat">KBAT Menganalisis</span></div>
+  <div class="qtext"><p class="bm">Panjang turus merkuri sebuah termometer ialah 2 cm pada takat ais dan 22 cm pada takat stim. Berapakah suhu yang ditunjukkan apabila panjang turus merkuri ialah 7 cm?</p><p class="en">The mercury column of a thermometer is 2 cm long at the ice point and 22 cm at the steam point. What temperature is shown when the mercury column is 7 cm long?</p></div>
+  
+  <div class="opts"><button class="opt" data-q="18" data-o="A"><span class="ltr">A</span><span class="otxt"><span class="bm">20 &#176;C</span></span></button><button class="opt" data-q="18" data-o="B"><span class="ltr">B</span><span class="otxt"><span class="bm">25 &#176;C</span></span></button><button class="opt" data-q="18" data-o="C"><span class="ltr">C</span><span class="otxt"><span class="bm">32 &#176;C</span></span></button><button class="opt" data-q="18" data-o="D"><span class="ltr">D</span><span class="otxt"><span class="bm">35 &#176;C</span></span></button></div>
+  <div class="exp" id="e18">
+    <div class="expans">Jawapan / Answer: <b>B</b></div>
+    <p class="bm">&theta; = (l<sub>&theta;</sub> &minus; l<sub>0</sub>) / (l<sub>100</sub> &minus; l<sub>0</sub>) &times; 100<br>= (7 &minus; 2) / (22 &minus; 2) &times; 100 = (5/20) &times; 100 = <b>25 &#176;C</b>. Ingat menolak panjang pada takat ais dahulu &mdash; terus mengira 7/22 &times; 100 memberi jawapan yang salah.</p><p class="en">&theta; = (l<sub>&theta;</sub> &minus; l<sub>0</sub>)/(l<sub>100</sub> &minus; l<sub>0</sub>) &times; 100 = (5/20) &times; 100 = <b>25 &#176;C</b>. Remember to subtract the ice-point length first; using 7/22 &times; 100 gives a wrong value.</p>
+  </div>
+</article>
+<article class="card" id="q19">
+  <div class="qhead"><span class="qnum">19</span>
+    <span class="chip">4.1 Termometer</span></div>
+  <div class="qtext"><p class="bm">Antara ciri berikut, yang manakah menjadikan sebuah termometer lebih <b>cepat bertindak balas</b> terhadap perubahan suhu?</p><p class="en">Which of the following features makes a thermometer <b>respond more quickly</b> to a change in temperature?</p></div>
+  
+  <div class="opts"><button class="opt" data-q="19" data-o="A"><span class="ltr">A</span><span class="otxt"><span class="bm">Bebuli yang kecil dengan dinding nipis</span><span class="en">A small bulb with thin walls</span></span></button><button class="opt" data-q="19" data-o="B"><span class="ltr">B</span><span class="otxt"><span class="bm">Bebuli yang besar dengan dinding tebal</span><span class="en">A large bulb with thick walls</span></span></button><button class="opt" data-q="19" data-o="C"><span class="ltr">C</span><span class="otxt"><span class="bm">Tiub kapilari yang sangat lebar</span><span class="en">A very wide capillary tube</span></span></button><button class="opt" data-q="19" data-o="D"><span class="ltr">D</span><span class="otxt"><span class="bm">Cecair dengan muatan haba tentu yang tinggi</span><span class="en">A liquid with a high specific heat capacity</span></span></button></div>
+  <div class="exp" id="e19">
+    <div class="expans">Jawapan / Answer: <b>A</b></div>
+    <p class="bm">Bebuli <b>kecil</b> mengandungi sedikit cecair (jisim kecil), dan dinding <b>nipis</b> memberikan rintangan haba yang rendah &mdash; jadi cecair menyerap haba dan mencapai keseimbangan terma dengan cepat. Cecair dengan muatan haba tentu <b>rendah</b> juga memanas dengan lebih cepat.</p><p class="en">A <b>small</b> bulb holds little liquid (small mass) and <b>thin</b> walls offer low thermal resistance, so the liquid absorbs heat and reaches thermal equilibrium quickly. A liquid with a <b>low</b> specific heat capacity also warms up faster.</p>
+  </div>
+</article>
+<article class="card" id="q20">
+  <div class="qhead"><span class="qnum">20</span>
+    <span class="chip">4.1 Keseimbangan Terma</span><span class="kbat">KBAT Mengaplikasi</span></div>
+  <div class="qtext"><p class="bm">Antara berikut, yang manakah <b>bukan</b> aplikasi prinsip keseimbangan terma?</p><p class="en">Which of the following is <b>not</b> an application of the principle of thermal equilibrium?</p></div>
+  
+  <div class="opts"><button class="opt" data-q="20" data-o="A"><span class="ltr">A</span><span class="otxt"><span class="bm">Termometer digunakan untuk mengukur suhu badan</span><span class="en">A thermometer used to measure body temperature</span></span></button><button class="opt" data-q="20" data-o="B"><span class="ltr">B</span><span class="otxt"><span class="bm">Termostat mengawal suhu di dalam peti sejuk</span><span class="en">A thermostat controlling the temperature inside a refrigerator</span></span></button><button class="opt" data-q="20" data-o="C"><span class="ltr">C</span><span class="otxt"><span class="bm">Tuala basah diletakkan pada dahi untuk menurunkan suhu badan</span><span class="en">A wet towel placed on the forehead to lower body temperature</span></span></button><button class="opt" data-q="20" data-o="D"><span class="ltr">D</span><span class="otxt"><span class="bm">Cermin mata menjadi kabur apabila memasuki bilik sejuk</span><span class="en">Spectacles fogging up when entering a cold room</span></span></button></div>
+  <div class="exp" id="e20">
+    <div class="expans">Jawapan / Answer: <b>D</b></div>
+    <p class="bm">Pengabusan pada cermin mata ialah proses <b>kondensasi wap air</b> pada permukaan sejuk &mdash; ia melibatkan perubahan fasa, bukan pencapaian keseimbangan terma antara dua jasad. Termometer, termostat dan tuala basah semuanya bergantung pada aliran haba sehingga suhu seimbang.</p><p class="en">Fogging is <b>condensation of water vapour</b> on a cold surface &mdash; a phase change, not two bodies coming to a common temperature. Thermometers, thermostats and the wet towel all rely on heat flowing until temperatures balance.</p>
+  </div>
+</article>
+<article class="card" id="q21">
+  <div class="qhead"><span class="qnum">21</span>
+    <span class="chip">4.2 Muatan Haba Tentu</span></div>
+  <div class="qtext"><p class="bm">Apakah yang dimaksudkan dengan muatan haba tentu?</p><p class="en">What is meant by specific heat capacity?</p></div>
+  
+  <div class="opts"><button class="opt" data-q="21" data-o="A"><span class="ltr">A</span><span class="otxt"><span class="bm">Kuantiti haba yang diperlukan untuk menaikkan suhu suatu bahan sebanyak 1 &#176;C</span><span class="en">The heat required to raise the temperature of a substance by 1 &#176;C</span></span></button><button class="opt" data-q="21" data-o="B"><span class="ltr">B</span><span class="otxt"><span class="bm">Kuantiti haba yang diperlukan untuk menaikkan suhu 1 kg bahan sebanyak 1 &#176;C</span><span class="en">The heat required to raise the temperature of 1 kg of a substance by 1 &#176;C</span></span></button><button class="opt" data-q="21" data-o="C"><span class="ltr">C</span><span class="otxt"><span class="bm">Kuantiti haba yang diperlukan untuk menukar 1 kg bahan daripada pepejal kepada cecair</span><span class="en">The heat required to change 1 kg of a substance from solid to liquid</span></span></button><button class="opt" data-q="21" data-o="D"><span class="ltr">D</span><span class="otxt"><span class="bm">Kuantiti haba yang dibebaskan apabila 1 kg bahan menyejuk</span><span class="en">The heat released when 1 kg of a substance cools down</span></span></button></div>
+  <div class="exp" id="e21">
+    <div class="expans">Jawapan / Answer: <b>B</b></div>
+    <p class="bm">Muatan haba tentu, c = Q/(m&theta;), iaitu haba untuk menaikkan suhu <b>1 kg</b> bahan sebanyak <b>1 &#176;C</b>; unit J kg<sup>-1</sup> &#176;C<sup>-1</sup>. Pilihan A ialah takrif <b>muatan haba</b> (tanpa jisim), manakala C ialah haba pendam tentu pelakuran.</p><p class="en">Specific heat capacity, c = Q/(m&theta;) &mdash; the heat needed to raise <b>1 kg</b> of a substance by <b>1 &#176;C</b>, in J kg<sup>-1</sup> &#176;C<sup>-1</sup>. Option A defines <b>heat capacity</b> (no mass), and C defines specific latent heat of fusion.</p>
+  </div>
+</article>
+<article class="card" id="q22">
+  <div class="qhead"><span class="qnum">22</span>
+    <span class="chip">4.2 Muatan Haba Tentu</span></div>
+  <div class="qtext"><p class="bm">Berapakah tenaga haba yang diperlukan untuk memanaskan 2 kg air daripada 25 &#176;C kepada 75 &#176;C? (Muatan haba tentu air = 4 200 J kg<sup>-1</sup> &#176;C<sup>-1</sup>)</p><p class="en">How much heat energy is needed to heat 2 kg of water from 25 &#176;C to 75 &#176;C? (Specific heat capacity of water = 4 200 J kg<sup>-1</sup> &#176;C<sup>-1</sup>)</p></div>
+  
+  <div class="opts"><button class="opt" data-q="22" data-o="A"><span class="ltr">A</span><span class="otxt"><span class="bm">42 kJ</span></span></button><button class="opt" data-q="22" data-o="B"><span class="ltr">B</span><span class="otxt"><span class="bm">210 kJ</span></span></button><button class="opt" data-q="22" data-o="C"><span class="ltr">C</span><span class="otxt"><span class="bm">420 kJ</span></span></button><button class="opt" data-q="22" data-o="D"><span class="ltr">D</span><span class="otxt"><span class="bm">630 kJ</span></span></button></div>
+  <div class="exp" id="e22">
+    <div class="expans">Jawapan / Answer: <b>C</b></div>
+    <p class="bm">Q = mc&theta; = 2 &times; 4 200 &times; (75 &minus; 25) = 2 &times; 4 200 &times; 50 = 420 000 J = <b>420 kJ</b>. Gunakan <b>perubahan</b> suhu (50 &#176;C), bukan suhu akhir (75 &#176;C).</p><p class="en">Q = mc&theta; = 2 &times; 4 200 &times; 50 = 420 000 J = <b>420 kJ</b>. Use the temperature <b>change</b> (50 &#176;C), not the final temperature.</p>
+  </div>
+</article>
+<article class="card" id="q23">
+  <div class="qhead"><span class="qnum">23</span>
+    <span class="chip">4.2 Muatan Haba Tentu</span><span class="kbat">KBAT Menganalisis</span></div>
+  <div class="qtext"><p class="bm">Sebuah pemanas 500 W digunakan untuk memanaskan 0.5 kg cecair. Suhu cecair naik sebanyak 20 &#176;C dalam masa 100 s. Berapakah muatan haba tentu cecair itu? (Anggap tiada haba hilang)</p><p class="en">A 500 W heater heats 0.5 kg of a liquid. The temperature rises by 20 &#176;C in 100 s. What is the specific heat capacity of the liquid? (Assume no heat loss)</p></div>
+  
+  <div class="opts"><button class="opt" data-q="23" data-o="A"><span class="ltr">A</span><span class="otxt"><span class="bm">500 J kg<sup>-1</sup> &#176;C<sup>-1</sup></span></span></button><button class="opt" data-q="23" data-o="B"><span class="ltr">B</span><span class="otxt"><span class="bm">2 500 J kg<sup>-1</sup> &#176;C<sup>-1</sup></span></span></button><button class="opt" data-q="23" data-o="C"><span class="ltr">C</span><span class="otxt"><span class="bm">5 000 J kg<sup>-1</sup> &#176;C<sup>-1</sup></span></span></button><button class="opt" data-q="23" data-o="D"><span class="ltr">D</span><span class="otxt"><span class="bm">10 000 J kg<sup>-1</sup> &#176;C<sup>-1</sup></span></span></button></div>
+  <div class="exp" id="e23">
+    <div class="expans">Jawapan / Answer: <b>C</b></div>
+    <p class="bm">Tenaga dibekalkan, Q = Pt = 500 &times; 100 = 50 000 J.<br>c = Q/(m&theta;) = 50 000 &divide; (0.5 &times; 20) = 50 000 &divide; 10 = <b>5 000 J kg<sup>-1</sup> &#176;C<sup>-1</sup></b>.</p><p class="en">Energy supplied, Q = Pt = 500 &times; 100 = 50 000 J.<br>c = Q/(m&theta;) = 50 000 &divide; 10 = <b>5 000 J kg<sup>-1</sup> &#176;C<sup>-1</sup></b>.</p>
+  </div>
+</article>
+<article class="card" id="q24">
+  <div class="qhead"><span class="qnum">24</span>
+    <span class="chip">4.2 Muatan Haba Tentu</span><span class="kbat">KBAT Mengaplikasi</span></div>
+  <div class="qtext"><p class="bm">Mengapakah air digunakan sebagai agen penyejuk di dalam radiator kereta?</p><p class="en">Why is water used as a cooling agent in a car radiator?</p></div>
+  
+  <div class="opts"><button class="opt" data-q="24" data-o="A"><span class="ltr">A</span><span class="otxt"><span class="bm">Air mempunyai muatan haba tentu yang tinggi</span><span class="en">Water has a high specific heat capacity</span></span></button><button class="opt" data-q="24" data-o="B"><span class="ltr">B</span><span class="otxt"><span class="bm">Air mempunyai muatan haba tentu yang rendah</span><span class="en">Water has a low specific heat capacity</span></span></button><button class="opt" data-q="24" data-o="C"><span class="ltr">C</span><span class="otxt"><span class="bm">Air mempunyai takat didih yang rendah</span><span class="en">Water has a low boiling point</span></span></button><button class="opt" data-q="24" data-o="D"><span class="ltr">D</span><span class="otxt"><span class="bm">Air mempunyai ketumpatan yang rendah</span><span class="en">Water has a low density</span></span></button></div>
+  <div class="exp" id="e24">
+    <div class="expans">Jawapan / Answer: <b>A</b></div>
+    <p class="bm">Muatan haba tentu air yang <b>tinggi</b> (4 200 J kg<sup>-1</sup> &#176;C<sup>-1</sup>) bermakna air boleh <b>menyerap banyak haba dengan kenaikan suhu yang kecil</b>, jadi ia mengeluarkan haba enjin dengan berkesan tanpa mendidih. Sebab yang sama menjelaskan mengapa air laut memanas lebih perlahan daripada daratan (bayu laut dan bayu darat).</p><p class="en">Water's <b>high</b> specific heat capacity (4 200 J kg<sup>-1</sup> &#176;C<sup>-1</sup>) lets it <b>absorb a lot of heat for a small temperature rise</b>, carrying engine heat away efficiently without boiling. The same property explains why the sea warms more slowly than land (land and sea breezes).</p>
+  </div>
+</article>
+<article class="card" id="q25">
+  <div class="qhead"><span class="qnum">25</span>
+    <span class="chip">4.2 Muatan Haba Tentu</span><span class="kbat">KBAT Menilai</span></div>
+  <div class="qtext"><p class="bm">Graf menunjukkan suhu melawan masa bagi dua cecair P dan Q yang mempunyai jisim yang sama dan dipanaskan dengan pemanas yang serupa. Apakah yang boleh disimpulkan?</p><p class="en">The graph shows temperature against time for two liquids P and Q of equal mass heated by identical heaters. What can be concluded?</p></div>
+  <div class="dgwrap"><svg class="dg" viewBox="0 0 355 155" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="currentColor"/></marker></defs><line class="ax" x1="45" y1="125" x2="273" y2="125" marker-end="url(#ar)"/><line class="ax" x1="45" y1="220" x2="45" y2="16" marker-end="url(#ar)"/><text class="lbl" x="277" y="119">Masa/Time</text><text class="lbl" x="41" y="10">Suhu/Temp (&#176;C)</text><line class="wv" x1="45" y1="118" x2="230" y2="32"/><text class="lbl" x="234" y="36">P</text><line class="wv2b" x1="45" y1="118" x2="230" y2="78"/><text class="lbl" x="234" y="82">Q</text></svg></div>
+  <div class="opts"><button class="opt" data-q="25" data-o="A"><span class="ltr">A</span><span class="otxt"><span class="bm">P mempunyai muatan haba tentu yang lebih tinggi daripada Q</span><span class="en">P has a higher specific heat capacity than Q</span></span></button><button class="opt" data-q="25" data-o="B"><span class="ltr">B</span><span class="otxt"><span class="bm">P dan Q mempunyai muatan haba tentu yang sama</span><span class="en">P and Q have the same specific heat capacity</span></span></button><button class="opt" data-q="25" data-o="C"><span class="ltr">C</span><span class="otxt"><span class="bm">Q mempunyai muatan haba tentu yang lebih tinggi daripada P</span><span class="en">Q has a higher specific heat capacity than P</span></span></button><button class="opt" data-q="25" data-o="D"><span class="ltr">D</span><span class="otxt"><span class="bm">Q menyerap lebih banyak haba daripada P</span><span class="en">Q absorbs more heat than P</span></span></button></div>
+  <div class="exp" id="e25">
+    <div class="expans">Jawapan / Answer: <b>C</b></div>
+    <p class="bm">Kedua-duanya menerima kuasa yang sama, jadi haba yang diserap sama pada bila-bila masa. Cecair Q menunjukkan <b>kecerunan yang lebih kecil</b> (kenaikan suhu lebih perlahan), maka daripada c = Q/(m&theta;), &theta; yang kecil bermakna <b>c yang besar</b>. Jadi Q mempunyai muatan haba tentu yang lebih tinggi.</p><p class="en">Both receive the same power, so both absorb the same heat at any moment. Liquid Q has the <b>smaller gradient</b> (slower temperature rise), and from c = Q/(m&theta;) a smaller &theta; means a <b>larger c</b>. So Q has the higher specific heat capacity.</p>
+  </div>
+</article>
+<article class="card" id="q26">
+  <div class="qhead"><span class="qnum">26</span>
+    <span class="chip">4.2 Muatan Haba Tentu</span><span class="kbat">KBAT Menganalisis</span></div>
+  <div class="qtext"><p class="bm">Sebuah blok logam berjisim 0.2 kg pada suhu 100 &#176;C dimasukkan ke dalam 0.5 kg air pada suhu 20 &#176;C. Suhu akhir campuran ialah 25 &#176;C. Berapakah muatan haba tentu logam itu? (c air = 4 200 J kg<sup>-1</sup> &#176;C<sup>-1</sup>)</p><p class="en">A 0.2 kg metal block at 100 &#176;C is placed into 0.5 kg of water at 20 &#176;C. The final temperature of the mixture is 25 &#176;C. What is the specific heat capacity of the metal? (c of water = 4 200 J kg<sup>-1</sup> &#176;C<sup>-1</sup>)</p></div>
+  
+  <div class="opts"><button class="opt" data-q="26" data-o="A"><span class="ltr">A</span><span class="otxt"><span class="bm">350 J kg<sup>-1</sup> &#176;C<sup>-1</sup></span></span></button><button class="opt" data-q="26" data-o="B"><span class="ltr">B</span><span class="otxt"><span class="bm">700 J kg<sup>-1</sup> &#176;C<sup>-1</sup></span></span></button><button class="opt" data-q="26" data-o="C"><span class="ltr">C</span><span class="otxt"><span class="bm">1 400 J kg<sup>-1</sup> &#176;C<sup>-1</sup></span></span></button><button class="opt" data-q="26" data-o="D"><span class="ltr">D</span><span class="otxt"><span class="bm">2 100 J kg<sup>-1</sup> &#176;C<sup>-1</sup></span></span></button></div>
+  <div class="exp" id="e26">
+    <div class="expans">Jawapan / Answer: <b>B</b></div>
+    <p class="bm">Haba dibebaskan logam = haba diserap air.<br>Haba diserap air = 0.5 &times; 4 200 &times; (25 &minus; 20) = 10 500 J.<br>Penurunan suhu logam = 100 &minus; 25 = <b>75 &#176;C</b>.<br>c = 10 500 &divide; (0.2 &times; 75) = <b>700 J kg<sup>-1</sup> &#176;C<sup>-1</sup></b>.</p><p class="en">Heat released by metal = heat absorbed by water.<br>Water: 0.5 &times; 4 200 &times; 5 = 10 500 J.<br>The metal's temperature falls by <b>75 &#176;C</b>, so c = 10 500 &divide; (0.2 &times; 75) = <b>700 J kg<sup>-1</sup> &#176;C<sup>-1</sup></b>.</p>
+  </div>
+</article>
+<article class="card" id="q27">
+  <div class="qhead"><span class="qnum">27</span>
+    <span class="chip">4.3 Haba Pendam Tentu</span></div>
+  <div class="qtext"><p class="bm">Apakah yang dimaksudkan dengan haba pendam tentu pelakuran?</p><p class="en">What is meant by specific latent heat of fusion?</p></div>
+  
+  <div class="opts"><button class="opt" data-q="27" data-o="A"><span class="ltr">A</span><span class="otxt"><span class="bm">Haba yang diperlukan untuk menaikkan suhu 1 kg pepejal sebanyak 1 &#176;C</span><span class="en">The heat needed to raise the temperature of 1 kg of a solid by 1 &#176;C</span></span></button><button class="opt" data-q="27" data-o="B"><span class="ltr">B</span><span class="otxt"><span class="bm">Haba yang diperlukan untuk menukarkan 1 kg pepejal kepada cecair pada suhu tetap</span><span class="en">The heat needed to change 1 kg of a solid into liquid at constant temperature</span></span></button><button class="opt" data-q="27" data-o="C"><span class="ltr">C</span><span class="otxt"><span class="bm">Haba yang diperlukan untuk menukarkan 1 kg cecair kepada gas pada suhu tetap</span><span class="en">The heat needed to change 1 kg of a liquid into gas at constant temperature</span></span></button><button class="opt" data-q="27" data-o="D"><span class="ltr">D</span><span class="otxt"><span class="bm">Haba yang dibebaskan apabila 1 kg gas menjadi cecair</span><span class="en">The heat released when 1 kg of gas becomes liquid</span></span></button></div>
+  <div class="exp" id="e27">
+    <div class="expans">Jawapan / Answer: <b>B</b></div>
+    <p class="bm">Haba pendam tentu <b>pelakuran</b>, l = Q/m, ialah haba untuk menukar <b>1 kg pepejal kepada cecair tanpa perubahan suhu</b>. Pilihan C ialah haba pendam tentu <b>pengewapan</b>. Haba ini digunakan untuk memutuskan ikatan antara molekul, bukan menambah tenaga kinetik.</p><p class="en">Specific latent heat of <b>fusion</b>, l = Q/m, is the heat needed to change <b>1 kg of solid into liquid with no temperature change</b>. Option C is the latent heat of <b>vaporisation</b>. The energy breaks the bonds between molecules rather than increasing their kinetic energy.</p>
+  </div>
+</article>
+<article class="card" id="q28">
+  <div class="qhead"><span class="qnum">28</span>
+    <span class="chip">4.3 Haba Pendam Tentu</span></div>
+  <div class="qtext"><p class="bm">Berapakah haba yang diperlukan untuk melebur sepenuhnya 0.5 kg ais pada 0 &#176;C? (Haba pendam tentu pelakuran ais = 3.34 &times; 10<sup>5</sup> J kg<sup>-1</sup>)</p><p class="en">How much heat is needed to completely melt 0.5 kg of ice at 0 &#176;C? (Specific latent heat of fusion of ice = 3.34 &times; 10<sup>5</sup> J kg<sup>-1</sup>)</p></div>
+  
+  <div class="opts"><button class="opt" data-q="28" data-o="A"><span class="ltr">A</span><span class="otxt"><span class="bm">6.68 &times; 10<sup>4</sup> J</span></span></button><button class="opt" data-q="28" data-o="B"><span class="ltr">B</span><span class="otxt"><span class="bm">1.67 &times; 10<sup>5</sup> J</span></span></button><button class="opt" data-q="28" data-o="C"><span class="ltr">C</span><span class="otxt"><span class="bm">3.34 &times; 10<sup>5</sup> J</span></span></button><button class="opt" data-q="28" data-o="D"><span class="ltr">D</span><span class="otxt"><span class="bm">6.68 &times; 10<sup>5</sup> J</span></span></button></div>
+  <div class="exp" id="e28">
+    <div class="expans">Jawapan / Answer: <b>B</b></div>
+    <p class="bm">Q = ml = 0.5 &times; 3.34 &times; 10<sup>5</sup> = <b>1.67 &times; 10<sup>5</sup> J</b>. Tiada sebutan mc&theta; kerana <b>suhu tidak berubah</b> semasa peleburan &mdash; semua haba digunakan untuk memutuskan ikatan.</p><p class="en">Q = ml = 0.5 &times; 3.34 &times; 10<sup>5</sup> = <b>1.67 &times; 10<sup>5</sup> J</b>. There is no mc&theta; term because the <b>temperature does not change</b> during melting &mdash; all the heat goes into breaking bonds.</p>
+  </div>
+</article>
+<article class="card" id="q29">
+  <div class="qhead"><span class="qnum">29</span>
+    <span class="chip">4.3 Haba Pendam Tentu</span><span class="kbat">KBAT Menganalisis</span></div>
+  <div class="qtext"><p class="bm">Graf menunjukkan lengkung pemanasan suatu bahan. Apakah yang berlaku kepada molekul bahan itu pada bahagian mendatar R?</p><p class="en">The graph shows the heating curve of a substance. What happens to the molecules of the substance along the horizontal section R?</p></div>
+  <div class="dgwrap"><svg class="dg" viewBox="0 0 355 158" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="currentColor"/></marker></defs><line class="ax" x1="45" y1="128" x2="273" y2="128" marker-end="url(#ar)"/><line class="ax" x1="45" y1="228" x2="45" y2="14" marker-end="url(#ar)"/><text class="lbl" x="277" y="122">Masa/Time</text><text class="lbl" x="41" y="8">Suhu/Temp (&#176;C)</text><path class="wv" d="M45,118 L80,86 L140,86 L175,48 L230,48"/><text class="lbl" x="104" y="80">R</text><text class="lbl" x="198" y="42">S</text><circle class="dot" cx="110" cy="86" r="3.5"/><circle class="dot" cx="203" cy="48" r="3.5"/></svg></div>
+  <div class="opts"><button class="opt" data-q="29" data-o="A"><span class="ltr">A</span><span class="otxt"><span class="bm">Tenaga kinetik molekul bertambah</span><span class="en">The kinetic energy of the molecules increases</span></span></button><button class="opt" data-q="29" data-o="B"><span class="ltr">B</span><span class="otxt"><span class="bm">Bahan tidak menyerap sebarang haba</span><span class="en">The substance does not absorb any heat</span></span></button><button class="opt" data-q="29" data-o="C"><span class="ltr">C</span><span class="otxt"><span class="bm">Molekul berhenti bergerak sepenuhnya</span><span class="en">The molecules stop moving completely</span></span></button><button class="opt" data-q="29" data-o="D"><span class="ltr">D</span><span class="otxt"><span class="bm">Tenaga keupayaan molekul bertambah untuk memutuskan ikatan</span><span class="en">The potential energy of the molecules increases to break the bonds</span></span></button></div>
+  <div class="exp" id="e29">
+    <div class="expans">Jawapan / Answer: <b>D</b></div>
+    <p class="bm">Pada bahagian mendatar, suhu <b>tetap</b> walaupun haba terus dibekalkan &mdash; jadi tenaga kinetik purata <b>tidak berubah</b>. Semua haba yang diserap menambah <b>tenaga keupayaan</b> untuk <b>memutuskan ikatan</b> antara molekul semasa perubahan fasa (peleburan di R, pendidihan di S).</p><p class="en">Along a plateau the temperature is <b>constant</b> even though heat is still supplied, so the average kinetic energy is <b>unchanged</b>. All the absorbed heat increases the <b>potential energy</b>, <b>breaking the bonds</b> between molecules during the phase change (melting at R, boiling at S).</p>
+  </div>
+</article>
+<article class="card" id="q30">
+  <div class="qhead"><span class="qnum">30</span>
+    <span class="chip">4.3 Haba Pendam Tentu</span><span class="kbat">KBAT Menilai</span></div>
+  <div class="qtext"><p class="bm">Mengapakah melecur akibat stim pada 100 &#176;C lebih teruk berbanding melecur akibat air mendidih pada 100 &#176;C?</p><p class="en">Why is a scald from steam at 100 &#176;C more severe than a scald from boiling water at 100 &#176;C?</p></div>
+  
+  <div class="opts"><button class="opt" data-q="30" data-o="A"><span class="ltr">A</span><span class="otxt"><span class="bm">Stim mempunyai suhu yang lebih tinggi daripada air mendidih</span><span class="en">Steam has a higher temperature than boiling water</span></span></button><button class="opt" data-q="30" data-o="B"><span class="ltr">B</span><span class="otxt"><span class="bm">Stim mempunyai muatan haba tentu yang lebih tinggi</span><span class="en">Steam has a higher specific heat capacity</span></span></button><button class="opt" data-q="30" data-o="C"><span class="ltr">C</span><span class="otxt"><span class="bm">Stim membebaskan haba pendam tentu pengewapan yang tambahan apabila terkondensasi pada kulit</span><span class="en">Steam releases the additional latent heat of vaporisation when it condenses on the skin</span></span></button><button class="opt" data-q="30" data-o="D"><span class="ltr">D</span><span class="otxt"><span class="bm">Stim bergerak lebih laju daripada air</span><span class="en">Steam moves faster than water</span></span></button></div>
+  <div class="exp" id="e30">
+    <div class="expans">Jawapan / Answer: <b>C</b></div>
+    <p class="bm">Kedua-duanya pada 100 &#176;C. Namun apabila stim menyentuh kulit, ia <b>terkondensasi</b> dan membebaskan haba pendam tentu pengewapan (2.26 &times; 10<sup>6</sup> J kg<sup>-1</sup>) <b>sebelum</b> air panas itu menyejuk. Jumlah haba yang dipindahkan jauh lebih besar, jadi kecederaan lebih teruk.</p><p class="en">Both are at 100 &#176;C. But when steam touches skin it <b>condenses</b>, releasing the latent heat of vaporisation (2.26 &times; 10<sup>6</sup> J kg<sup>-1</sup>) <b>before</b> the resulting hot water cools. Far more heat is transferred, so the injury is worse.</p>
+  </div>
+</article>
+<article class="card" id="q31">
+  <div class="qhead"><span class="qnum">31</span>
+    <span class="chip">4.3 Haba Pendam Tentu</span><span class="kbat">KBAT Menganalisis</span></div>
+  <div class="qtext"><p class="bm">Sebuah pemanas rendam 1 000 W mendidihkan air. Dalam masa 113 s, jisim air berkurang sebanyak 0.05 kg. Berapakah haba pendam tentu pengewapan air itu?</p><p class="en">A 1 000 W immersion heater boils water. In 113 s the mass of water decreases by 0.05 kg. What is the specific latent heat of vaporisation of the water?</p></div>
+  
+  <div class="opts"><button class="opt" data-q="31" data-o="A"><span class="ltr">A</span><span class="otxt"><span class="bm">2.26 &times; 10<sup>4</sup> J kg<sup>-1</sup></span></span></button><button class="opt" data-q="31" data-o="B"><span class="ltr">B</span><span class="otxt"><span class="bm">2.26 &times; 10<sup>5</sup> J kg<sup>-1</sup></span></span></button><button class="opt" data-q="31" data-o="C"><span class="ltr">C</span><span class="otxt"><span class="bm">2.26 &times; 10<sup>6</sup> J kg<sup>-1</sup></span></span></button><button class="opt" data-q="31" data-o="D"><span class="ltr">D</span><span class="otxt"><span class="bm">5.65 &times; 10<sup>4</sup> J kg<sup>-1</sup></span></span></button></div>
+  <div class="exp" id="e31">
+    <div class="expans">Jawapan / Answer: <b>C</b></div>
+    <p class="bm">Q = Pt = 1 000 &times; 113 = 113 000 J.<br>l = Q/m = 113 000 &divide; 0.05 = <b>2.26 &times; 10<sup>6</sup> J kg<sup>-1</sup></b>. Nilai ini jauh lebih besar daripada haba pendam pelakuran (3.34 &times; 10<sup>5</sup>) kerana semua ikatan antara molekul perlu diputuskan sepenuhnya.</p><p class="en">Q = Pt = 1 000 &times; 113 = 113 000 J, so l = 113 000 &divide; 0.05 = <b>2.26 &times; 10<sup>6</sup> J kg<sup>-1</sup></b>. This is far larger than the latent heat of fusion (3.34 &times; 10<sup>5</sup>) because the intermolecular bonds must be broken completely.</p>
+  </div>
+</article>
+<article class="card" id="q32">
+  <div class="qhead"><span class="qnum">32</span>
+    <span class="chip">4.3 Haba Pendam Tentu</span><span class="kbat">KBAT Mengaplikasi</span></div>
+  <div class="qtext"><p class="bm">Mengapakah kita berasa sejuk apabila peluh tersejat dari kulit?</p><p class="en">Why do we feel cool when sweat evaporates from our skin?</p></div>
+  
+  <div class="opts"><button class="opt" data-q="32" data-o="A"><span class="ltr">A</span><span class="otxt"><span class="bm">Peluh menyerap haba pendam pengewapan dari badan</span><span class="en">The sweat absorbs latent heat of vaporisation from the body</span></span></button><button class="opt" data-q="32" data-o="B"><span class="ltr">B</span><span class="otxt"><span class="bm">Peluh membebaskan haba ke dalam badan</span><span class="en">The sweat releases heat into the body</span></span></button><button class="opt" data-q="32" data-o="C"><span class="ltr">C</span><span class="otxt"><span class="bm">Suhu peluh lebih rendah daripada suhu badan</span><span class="en">The temperature of the sweat is lower than the body temperature</span></span></button><button class="opt" data-q="32" data-o="D"><span class="ltr">D</span><span class="otxt"><span class="bm">Pengewapan menaikkan muatan haba tentu kulit</span><span class="en">Evaporation raises the specific heat capacity of the skin</span></span></button></div>
+  <div class="exp" id="e32">
+    <div class="expans">Jawapan / Answer: <b>A</b></div>
+    <p class="bm">Untuk tersejat, peluh perlu <b>menyerap haba pendam pengewapan</b>, dan haba itu diambil dari <b>badan</b>. Kehilangan tenaga ini menurunkan suhu kulit, jadi kita berasa sejuk. Prinsip yang sama digunakan dalam peti sejuk dan penghawa dingin.</p><p class="en">To evaporate, sweat must <b>absorb latent heat of vaporisation</b>, and that heat is taken from the <b>body</b>. Losing this energy lowers the skin's temperature, so we feel cool. Refrigerators and air conditioners use the same principle.</p>
+  </div>
+</article>
+<article class="card" id="q33">
+  <div class="qhead"><span class="qnum">33</span>
+    <span class="chip">4.4 Hukum Gas</span></div>
+  <div class="qtext"><p class="bm">Graf menunjukkan tekanan, P melawan 1/V bagi suatu jisim gas tetap pada suhu tetap. Apakah yang ditunjukkan oleh graf garis lurus melalui asalan itu?</p><p class="en">The graph shows pressure, P against 1/V for a fixed mass of gas at constant temperature. What does the straight line through the origin show?</p></div>
+  <div class="dgwrap"><svg class="dg" viewBox="0 0 300 150" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="currentColor"/></marker></defs><line class="ax" x1="45" y1="120" x2="263" y2="120" marker-end="url(#ar)"/><line class="ax" x1="45" y1="215" x2="45" y2="11" marker-end="url(#ar)"/><text class="lbl" x="267" y="114">1/V</text><text class="lbl" x="41" y="5">P</text><line class="wv" x1="45" y1="120" x2="225" y2="35"/></svg></div>
+  <div class="opts"><button class="opt" data-q="33" data-o="A"><span class="ltr">A</span><span class="otxt"><span class="bm">P berkadar songsang dengan V</span><span class="en">P is inversely proportional to V</span></span></button><button class="opt" data-q="33" data-o="B"><span class="ltr">B</span><span class="otxt"><span class="bm">P berkadar terus dengan V</span><span class="en">P is directly proportional to V</span></span></button><button class="opt" data-q="33" data-o="C"><span class="ltr">C</span><span class="otxt"><span class="bm">P berkadar terus dengan suhu</span><span class="en">P is directly proportional to temperature</span></span></button><button class="opt" data-q="33" data-o="D"><span class="ltr">D</span><span class="otxt"><span class="bm">P tidak bergantung kepada V</span><span class="en">P does not depend on V</span></span></button></div>
+  <div class="exp" id="e33">
+    <div class="expans">Jawapan / Answer: <b>A</b></div>
+    <p class="bm">Garis lurus melalui asalan bermakna <b>P &prop; 1/V</b>, iaitu P berkadar <b>songsang</b> dengan V &mdash; inilah Hukum Boyle, PV = pemalar. Graf P melawan V pula berbentuk lengkung hiperbola.</p><p class="en">A straight line through the origin means <b>P &prop; 1/V</b>, i.e. P is <b>inversely</b> proportional to V &mdash; Boyle's law, PV = constant. A graph of P against V would instead be a hyperbolic curve.</p>
+  </div>
+</article>
+<article class="card" id="q34">
+  <div class="qhead"><span class="qnum">34</span>
+    <span class="chip">4.4 Hukum Gas</span></div>
+  <div class="qtext"><p class="bm">Suatu gas mempunyai isi padu 200 cm<sup>3</sup> pada tekanan 100 kPa. Jika gas itu dimampatkan kepada 50 cm<sup>3</sup> pada suhu tetap, berapakah tekanan barunya?</p><p class="en">A gas has a volume of 200 cm<sup>3</sup> at a pressure of 100 kPa. If it is compressed to 50 cm<sup>3</sup> at constant temperature, what is its new pressure?</p></div>
+  
+  <div class="opts"><button class="opt" data-q="34" data-o="A"><span class="ltr">A</span><span class="otxt"><span class="bm">25 kPa</span></span></button><button class="opt" data-q="34" data-o="B"><span class="ltr">B</span><span class="otxt"><span class="bm">200 kPa</span></span></button><button class="opt" data-q="34" data-o="C"><span class="ltr">C</span><span class="otxt"><span class="bm">300 kPa</span></span></button><button class="opt" data-q="34" data-o="D"><span class="ltr">D</span><span class="otxt"><span class="bm">400 kPa</span></span></button></div>
+  <div class="exp" id="e34">
+    <div class="expans">Jawapan / Answer: <b>D</b></div>
+    <p class="bm">Hukum Boyle: P<sub>1</sub>V<sub>1</sub> = P<sub>2</sub>V<sub>2</sub><br>100 &times; 200 = P<sub>2</sub> &times; 50 &rarr; P<sub>2</sub> = 20 000 &divide; 50 = <b>400 kPa</b>. Isi padu menjadi &frac14;, jadi tekanan menjadi <b>4 kali ganda</b>.</p><p class="en">Boyle's law: P<sub>1</sub>V<sub>1</sub> = P<sub>2</sub>V<sub>2</sub> &rarr; P<sub>2</sub> = (100 &times; 200)/50 = <b>400 kPa</b>. The volume becomes &frac14;, so the pressure becomes <b>4 times</b> larger.</p>
+  </div>
+</article>
+<article class="card" id="q35">
+  <div class="qhead"><span class="qnum">35</span>
+    <span class="chip">4.4 Hukum Gas</span><span class="kbat">KBAT Menganalisis</span></div>
+  <div class="qtext"><p class="bm">Isi padu suatu jisim gas tetap ialah 300 cm<sup>3</sup> pada suhu 27 &#176;C. Berapakah isi padunya pada suhu 127 &#176;C jika tekanan dimalarkan?</p><p class="en">A fixed mass of gas has a volume of 300 cm<sup>3</sup> at 27 &#176;C. What is its volume at 127 &#176;C if the pressure is kept constant?</p></div>
+  
+  <div class="opts"><button class="opt" data-q="35" data-o="A"><span class="ltr">A</span><span class="otxt"><span class="bm">225 cm<sup>3</sup></span></span></button><button class="opt" data-q="35" data-o="B"><span class="ltr">B</span><span class="otxt"><span class="bm">400 cm<sup>3</sup></span></span></button><button class="opt" data-q="35" data-o="C"><span class="ltr">C</span><span class="otxt"><span class="bm">1 411 cm<sup>3</sup></span></span></button><button class="opt" data-q="35" data-o="D"><span class="ltr">D</span><span class="otxt"><span class="bm">300 cm<sup>3</sup></span></span></button></div>
+  <div class="exp" id="e35">
+    <div class="expans">Jawapan / Answer: <b>B</b></div>
+    <p class="bm">Tukar kepada Kelvin: T<sub>1</sub> = 27 + 273 = 300 K, T<sub>2</sub> = 127 + 273 = 400 K.<br>Hukum Charles: V<sub>1</sub>/T<sub>1</sub> = V<sub>2</sub>/T<sub>2</sub> &rarr; V<sub>2</sub> = 300 &times; 400/300 = <b>400 cm<sup>3</sup></b>. Menggunakan &#176;C (300 &times; 127/27) memberi jawapan C yang salah.</p><p class="en">Convert to Kelvin: T<sub>1</sub> = 300 K, T<sub>2</sub> = 400 K.<br>Charles's law: V<sub>2</sub> = 300 &times; 400/300 = <b>400 cm<sup>3</sup></b>. Using &#176;C (300 &times; 127/27) gives the wrong answer C.</p>
+  </div>
+</article>
+<article class="card" id="q36">
+  <div class="qhead"><span class="qnum">36</span>
+    <span class="chip">4.4 Hukum Gas</span></div>
+  <div class="qtext"><p class="bm">Berdasarkan teori kinetik gas, mengapakah tekanan gas meningkat apabila suhunya dinaikkan pada isi padu tetap?</p><p class="en">Based on the kinetic theory of gases, why does the pressure of a gas increase when its temperature is raised at constant volume?</p></div>
+  
+  <div class="opts"><button class="opt" data-q="36" data-o="A"><span class="ltr">A</span><span class="otxt"><span class="bm">Bilangan molekul gas bertambah</span><span class="en">The number of gas molecules increases</span></span></button><button class="opt" data-q="36" data-o="B"><span class="ltr">B</span><span class="otxt"><span class="bm">Molekul bergerak lebih perlahan dan berkumpul di dinding</span><span class="en">The molecules move more slowly and gather at the walls</span></span></button><button class="opt" data-q="36" data-o="C"><span class="ltr">C</span><span class="otxt"><span class="bm">Saiz setiap molekul gas bertambah</span><span class="en">The size of each gas molecule increases</span></span></button><button class="opt" data-q="36" data-o="D"><span class="ltr">D</span><span class="otxt"><span class="bm">Molekul bergerak lebih laju, jadi perlanggaran dengan dinding menjadi lebih kerap dan lebih kuat</span><span class="en">The molecules move faster, so collisions with the walls are more frequent and more forceful</span></span></button></div>
+  <div class="exp" id="e36">
+    <div class="expans">Jawapan / Answer: <b>D</b></div>
+    <p class="bm">Kenaikan suhu menambah <b>tenaga kinetik purata</b> molekul, jadi molekul bergerak lebih laju. Perlanggaran dengan dinding bekas menjadi lebih <b>kerap</b> dan menghasilkan <b>daya yang lebih besar</b>. Daya per unit luas meningkat &rarr; tekanan meningkat. Bilangan dan saiz molekul tidak berubah.</p><p class="en">Raising the temperature increases the <b>average kinetic energy</b>, so the molecules move faster. Collisions with the container walls become more <b>frequent</b> and exert a <b>greater force</b>. Force per unit area rises &rarr; pressure rises. The number and size of the molecules do not change.</p>
+  </div>
+</article>
+<article class="card" id="q37">
+  <div class="qhead"><span class="qnum">37</span>
+    <span class="chip">4.4 Hukum Gas</span></div>
+  <div class="qtext"><p class="bm">Berapakah suhu 27 &#176;C dalam unit Kelvin, dan apakah yang berlaku kepada molekul gas pada sifar mutlak?</p><p class="en">What is 27 &#176;C in kelvin, and what happens to gas molecules at absolute zero?</p></div>
+  
+  <div class="opts"><button class="opt" data-q="37" data-o="A"><span class="ltr">A</span><span class="otxt"><span class="bm">300 K; molekul mempunyai tenaga kinetik minimum</span><span class="en">300 K; the molecules have minimum kinetic energy</span></span></button><button class="opt" data-q="37" data-o="B"><span class="ltr">B</span><span class="otxt"><span class="bm">246 K; molekul bergerak paling laju</span><span class="en">246 K; the molecules move fastest</span></span></button><button class="opt" data-q="37" data-o="C"><span class="ltr">C</span><span class="otxt"><span class="bm">300 K; molekul mempunyai tenaga kinetik maksimum</span><span class="en">300 K; the molecules have maximum kinetic energy</span></span></button><button class="opt" data-q="37" data-o="D"><span class="ltr">D</span><span class="otxt"><span class="bm">273 K; molekul terus bergerak seperti biasa</span><span class="en">273 K; the molecules keep moving as usual</span></span></button></div>
+  <div class="exp" id="e37">
+    <div class="expans">Jawapan / Answer: <b>A</b></div>
+    <p class="bm">T(K) = &theta;(&#176;C) + 273 &rarr; 27 + 273 = <b>300 K</b>. Sifar mutlak (0 K atau &minus;273 &#176;C) ialah suhu terendah yang mungkin, di mana molekul mempunyai <b>tenaga kinetik minimum</b> dan tekanan gas unggul menjadi sifar.</p><p class="en">T(K) = &theta;(&#176;C) + 273 = <b>300 K</b>. Absolute zero (0 K or &minus;273 &#176;C) is the lowest possible temperature, where molecules have <b>minimum kinetic energy</b> and the pressure of an ideal gas would be zero.</p>
+  </div>
+</article>
+<article class="card" id="q38">
+  <div class="qhead"><span class="qnum">38</span>
+    <span class="chip">4.4 Hukum Gas</span><span class="kbat">KBAT Mengaplikasi</span></div>
+  <div class="qtext"><p class="bm">Tekanan tayar kereta didapati meningkat selepas perjalanan yang jauh. Hukum manakah menerangkan situasi ini?</p><p class="en">The pressure in a car tyre is found to increase after a long journey. Which law explains this?</p></div>
+  
+  <div class="opts"><button class="opt" data-q="38" data-o="A"><span class="ltr">A</span><span class="otxt"><span class="bm">Hukum Boyle, kerana isi padu tayar berkurang</span><span class="en">Boyle's law, because the volume of the tyre decreases</span></span></button><button class="opt" data-q="38" data-o="B"><span class="ltr">B</span><span class="otxt"><span class="bm">Hukum Charles, kerana isi padu tayar bertambah</span><span class="en">Charles's law, because the volume of the tyre increases</span></span></button><button class="opt" data-q="38" data-o="C"><span class="ltr">C</span><span class="otxt"><span class="bm">Hukum Tekanan, kerana suhu udara dalam tayar meningkat pada isi padu tetap</span><span class="en">The pressure law, because the temperature of the air in the tyre rises at constant volume</span></span></button><button class="opt" data-q="38" data-o="D"><span class="ltr">D</span><span class="otxt"><span class="bm">Tiada hukum gas terlibat</span><span class="en">No gas law is involved</span></span></button></div>
+  <div class="exp" id="e38">
+    <div class="expans">Jawapan / Answer: <b>C</b></div>
+    <p class="bm">Geseran antara tayar dan jalan raya <b>memanaskan udara</b> di dalam tayar. Isi padu tayar hampir tetap, jadi P/T = pemalar &mdash; <b>Hukum Tekanan</b>. Sebab itu tekanan tayar sepatutnya diperiksa semasa tayar masih sejuk.</p><p class="en">Friction between the tyre and the road <b>heats the air</b> inside. The tyre's volume is essentially fixed, so P/T = constant &mdash; the <b>pressure law</b>. This is why tyre pressure should be checked when the tyres are cold.</p>
+  </div>
+</article>
+<article class="card" id="q39">
+  <div class="qhead"><span class="qnum">39</span>
+    <span class="chip">4.4 Hukum Gas</span><span class="kbat">KBAT Menilai</span></div>
+  <div class="qtext"><p class="bm">Mengapakah tin aerosol tidak boleh dibakar atau terdedah kepada suhu yang tinggi walaupun ia kosong?</p><p class="en">Why must an aerosol can never be burned or exposed to high temperature, even when it is empty?</p></div>
+  
+  <div class="opts"><button class="opt" data-q="39" data-o="A"><span class="ltr">A</span><span class="otxt"><span class="bm">Suhu tinggi menaikkan tekanan gas terperangkap pada isi padu tetap sehingga tin boleh meletup</span><span class="en">High temperature raises the pressure of the trapped gas at constant volume until the can explodes</span></span></button><button class="opt" data-q="39" data-o="B"><span class="ltr">B</span><span class="otxt"><span class="bm">Isi padu tin akan mengecil dengan cepat</span><span class="en">The volume of the can will shrink rapidly</span></span></button><button class="opt" data-q="39" data-o="C"><span class="ltr">C</span><span class="otxt"><span class="bm">Gas di dalam tin akan menjadi cecair</span><span class="en">The gas inside the can will turn into a liquid</span></span></button><button class="opt" data-q="39" data-o="D"><span class="ltr">D</span><span class="otxt"><span class="bm">Jisim gas di dalam tin akan bertambah</span><span class="en">The mass of gas inside the can will increase</span></span></button></div>
+  <div class="exp" id="e39">
+    <div class="expans">Jawapan / Answer: <b>A</b></div>
+    <p class="bm">Tin aerosol ialah bekas <b>isi padu tetap</b> yang masih mengandungi gas walaupun 'kosong'. Apabila dipanaskan, tenaga kinetik molekul bertambah, perlanggaran dengan dinding menjadi lebih kerap dan kuat, jadi <b>tekanan meningkat</b> (Hukum Tekanan) sehingga melebihi kekuatan dinding tin &mdash; tin meletup.</p><p class="en">An aerosol can is a <b>fixed-volume</b> container that still holds gas even when 'empty'. Heating increases the molecules' kinetic energy, so collisions with the walls become more frequent and forceful and the <b>pressure rises</b> (pressure law) until it exceeds the strength of the can &mdash; it explodes.</p>
+  </div>
+</article>
+<article class="card" id="q40">
+  <div class="qhead"><span class="qnum">40</span>
+    <span class="chip">4.4 Hukum Gas</span><span class="kbat">KBAT Menganalisis</span></div>
+  <div class="qtext"><p class="bm">Suatu gelembung udara berisi padu 5 cm<sup>3</sup> di dasar tasik di mana tekanan ialah 300 kPa. Berapakah isi padu gelembung itu apabila sampai ke permukaan di mana tekanan ialah 100 kPa? (Suhu dianggap tetap)</p><p class="en">An air bubble of volume 5 cm<sup>3</sup> is at the bottom of a lake where the pressure is 300 kPa. What is its volume when it reaches the surface where the pressure is 100 kPa? (Temperature is assumed constant)</p></div>
+  
+  <div class="opts"><button class="opt" data-q="40" data-o="A"><span class="ltr">A</span><span class="otxt"><span class="bm">1.7 cm<sup>3</sup></span></span></button><button class="opt" data-q="40" data-o="B"><span class="ltr">B</span><span class="otxt"><span class="bm">5 cm<sup>3</sup></span></span></button><button class="opt" data-q="40" data-o="C"><span class="ltr">C</span><span class="otxt"><span class="bm">15 cm<sup>3</sup></span></span></button><button class="opt" data-q="40" data-o="D"><span class="ltr">D</span><span class="otxt"><span class="bm">30 cm<sup>3</sup></span></span></button></div>
+  <div class="exp" id="e40">
+    <div class="expans">Jawapan / Answer: <b>C</b></div>
+    <p class="bm">Hukum Boyle: P<sub>1</sub>V<sub>1</sub> = P<sub>2</sub>V<sub>2</sub><br>300 &times; 5 = 100 &times; V<sub>2</sub> &rarr; V<sub>2</sub> = <b>15 cm<sup>3</sup></b>. Tekanan berkurang tiga kali ganda, jadi isi padu bertambah tiga kali ganda &mdash; sebab itu gelembung membesar semasa naik ke permukaan.</p><p class="en">Boyle's law: 300 &times; 5 = 100 &times; V<sub>2</sub> &rarr; V<sub>2</sub> = <b>15 cm<sup>3</sup></b>. The pressure falls to one third, so the volume triples &mdash; which is why bubbles grow as they rise.</p>
+  </div>
+</article>
+</main>
+
+<script>/*qz-guard*/function _qz(s){var k="qzivrh1a47",b=atob(s),o="";for(var i=0;i<b.length;i++)o+=String.fromCharCode(b.charCodeAt(i)^k.charCodeAt(i%k.length));return JSON.parse(decodeURIComponent(escape(o)))}</script>
+<script>
+const KEY=_qz("ClhYVEhKdUMYFUNYU1QxSh1DBxVLWCpUXkoFQw4VM1hFVEdKC0N2FV1YX1RISnNDGBVGWFNUMUodQwwVS1grVF5KCEMOFTVYRVRDWBNbFnVTVktHQ0oLQ3AVXVhYRFBSEyIWG1NLWlRISnNDGBVATktMUCkTTRYGRFhTVDZKHUMFAVNASzJQRBNQAxVLWChUXkoAWRYNUzhLWlBZCEMOFTBYRVRAWBNbFnNTVktEQ0oLQ3YVXVhbRFBSEyIWG1NIWlRISnJDGBVDTktMUCkTTRYFRFhTVDFKHUMGAVNASzRQRBNTAxVLWCtUXkoDWRYNUzhLWlBaCEMOFTVYRVRBWBNbFnRTVktFQ0oLQ3cVXVhaRFBSEyAWG1NJWlRISnBDGBVCTktMUCwTTRYERFhTVDBKHUMHAVNASzJQRBNSAxVLWChUXkoCWRYNUzlLWlBbCEMOFTBYRVRGWBNbFnRTBw=="); let done={}, score=0;
+const el=s=>document.querySelector(s);
+document.querySelectorAll('.opt').forEach(b=>{
+ b.onclick=()=>{
+  const q=b.dataset.q; if(done[q])return;
+  done[q]=b.dataset.o;
+  const ok=b.dataset.o===KEY[q]; if(ok)score++;
+  document.querySelectorAll(`.opt[data-q="${q}"]`).forEach(o=>{
+   o.classList.add('locked');
+   if(o.dataset.o===KEY[q])o.classList.add('correct');
+   else if(o===b)o.classList.add('wrong');
+  });
+  el('#e'+q).classList.add('show');
+  upd();
+ };
+});
+function upd(){const n=Object.keys(done).length;
+ el('#sc').innerHTML=`Skor / Score: <b>${score} / ${n}</b> <span style="color:var(--mut);font-weight:400">(dijawab/answered ${n} of 40)</span>`;}
+function showAll(){for(const q in KEY){if(!done[q]){done[q]='-';
+ document.querySelectorAll(`.opt[data-q="${q}"]`).forEach(o=>{o.classList.add('locked');
+  if(o.dataset.o===KEY[q])o.classList.add('correct');});
+ el('#e'+q).classList.add('show');}}upd();}
+function reset(){done={};score=0;
+ document.querySelectorAll('.opt').forEach(o=>o.classList.remove('locked','correct','wrong'));
+ document.querySelectorAll('.exp').forEach(e=>e.classList.remove('show'));
+ upd();window.scrollTo({top:0,behavior:'smooth'});}
+let lang=0;const modes=['','hideen','hidebm'],names=['BM + English','Bahasa Melayu','English'];
+function toggleLang(){lang=(lang+1)%3;document.body.className=modes[lang];
+ el('#lg').textContent='Bahasa: '+names[lang];}
+upd();
+</script>
+</body></html>

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Form 4 Physics - Chapter 6: Light and Optics Post-Test</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #f2effa; color: #222; padding: 20px; }
+  .container { max-width: 850px; margin: 0 auto; }
+  header { background: linear-gradient(135deg, #4527a0, #7e57c2); color: #fff; padding: 25px; border-radius: 12px; text-align: center; margin-bottom: 20px; }
+  header h1 { font-size: 1.5em; margin-bottom: 6px; }
+  header p { opacity: 0.9; font-size: 0.95em; }
+  .score-bar { position: sticky; top: 0; z-index: 10; background: #fff; border-radius: 10px; padding: 12px 18px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); display: flex; justify-content: space-between; align-items: center; font-weight: bold; }
+  .score-bar span { color: #4527a0; }
+  .question-card { background: #fff; border-radius: 12px; padding: 20px; margin-bottom: 18px; box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+  .q-number { display: inline-block; background: #4527a0; color: #fff; border-radius: 20px; padding: 3px 14px; font-size: 0.85em; font-weight: bold; margin-bottom: 10px; }
+  .q-text { font-size: 1.05em; font-weight: 600; margin-bottom: 14px; line-height: 1.5; }
+  .option { display: block; width: 100%; text-align: left; background: #f7f5fc; border: 2px solid #e2dcf2; border-radius: 8px; padding: 12px 15px; margin-bottom: 8px; font-size: 0.98em; cursor: pointer; transition: 0.2s; line-height: 1.4; }
+  .option:hover:not(:disabled) { background: #ede7f6; border-color: #9575cd; }
+  .option:disabled { cursor: default; }
+  .option.correct { background: #e6f6e6; border-color: #2e7d32; color: #1b5e20; font-weight: bold; }
+  .option.wrong { background: #fdecea; border-color: #c62828; color: #b71c1c; }
+  .option .letter { font-weight: bold; margin-right: 8px; }
+  .explanation { display: none; margin-top: 12px; padding: 14px; border-radius: 8px; font-size: 0.95em; line-height: 1.55; }
+  .explanation.show { display: block; }
+  .explanation.right { background: #e6f6e6; border-left: 5px solid #2e7d32; }
+  .explanation.incorrect { background: #fff3e0; border-left: 5px solid #ef6c00; }
+  .explanation strong { display: block; margin-bottom: 4px; }
+  .result-box { display: none; background: #fff; border-radius: 12px; padding: 30px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.1); margin-bottom: 30px; }
+  .result-box.show { display: block; }
+  .result-box h2 { color: #4527a0; margin-bottom: 10px; }
+  .result-box .big-score { font-size: 3em; font-weight: bold; color: #2e7d32; margin: 10px 0; }
+  .btn { background: #4527a0; color: #fff; border: none; border-radius: 8px; padding: 12px 30px; font-size: 1em; font-weight: bold; cursor: pointer; margin-top: 10px; }
+  .btn:hover { background: #311b92; }
+  .topic-tag { font-size: 0.75em; color: #78909c; float: right; margin-top: 5px; }
+</style>
+</head>
+<body>
+<!-- quizhub-back: added by Quiz Hub -->
+<style>
+#quizhub-back-bar{
+  box-sizing:border-box;width:100%;padding:12px 16px 0;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+}
+#quizhub-back-bar a{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:8px 15px 8px 12px;border-radius:999px;
+  background:linear-gradient(135deg,#4f46e5,#7c3aed);
+  color:#fff!important;text-decoration:none!important;
+  font-size:13px;font-weight:700;line-height:1;letter-spacing:-.01em;
+  box-shadow:0 6px 16px -8px rgba(79,70,229,.9);
+  border:none;transition:transform .18s ease,box-shadow .18s ease;
+}
+#quizhub-back-bar a:hover{transform:translateY(-1px);box-shadow:0 10px 22px -8px rgba(79,70,229,.95)}
+#quizhub-back-bar svg{width:15px;height:15px;flex:none}
+@media print{#quizhub-back-bar{display:none}}
+</style>
+<div id="quizhub-back-bar">
+  <a href="../../index.html">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H6M12 5l-7 7 7 7"/></svg>
+    Quiz Hub
+  </a>
+</div>
+<!-- /quizhub-back -->
+
+<div class="container">
+  <header>
+    <h1>Form 4 Physics &mdash; Chapter 6: Light and Optics</h1>
+    <p>POST-TEST &bull; 10 Questions &bull; Show what you have learned in this chapter!</p>
+  </header>
+
+  <div class="score-bar">
+    <div>Answered: <span id="answered">0</span>/10</div>
+    <div>Score: <span id="score">0</span></div>
+  </div>
+
+  <div id="quiz"></div>
+
+  <div class="result-box" id="resultBox">
+    <h2>Post-Test Complete!</h2>
+    <div class="big-score" id="finalScore"></div>
+    <p id="finalMessage"></p>
+    <button class="btn" onclick="location.reload()">Try Again</button>
+  </div>
+</div>
+
+<script>
+const questions = [
+ {t:"Refraction", q:"Light bends when it passes from air into glass. The fundamental cause of this bending is ______.",
+  o:["the change in the velocity of light between the two media","the change in the colour of light","the absorption of light by the glass","the reflection of light at the boundary"],
+  a:0, e:"Refraction happens because light changes velocity when it moves between media of different optical densities. Light slows down entering a denser medium (bends towards the normal) and speeds up entering a less dense medium (bends away from the normal)."},
+ {t:"Snell's Law", q:"A light ray travels from air into a glass block with an angle of incidence of 60° and an angle of refraction of 35°. What is the refractive index of the glass?",
+  o:["1.71","0.66","1.51","2.42"],
+  a:2, e:"Using Snell's law, n = sin i ÷ sin r = sin 60° ÷ sin 35° = 0.866 ÷ 0.574 = 1.51."},
+ {t:"Refractive Index", q:"The refractive index of a type of glass is 1.5. Given the speed of light in air is 3.0 × 10⁸ m s⁻¹, what is the speed of light in the glass?",
+  o:["4.5 × 10⁸ m s⁻¹","2.0 × 10⁸ m s⁻¹","1.5 × 10⁸ m s⁻¹","3.0 × 10⁸ m s⁻¹"],
+  a:1, e:"From n = c/v: v = c ÷ n = (3.0 × 10⁸) ÷ 1.5 = 2.0 × 10⁸ m s⁻¹. Light always travels more slowly in a denser medium than in air."},
+ {t:"Apparent Depth", q:"A fish in a lake appears to be at a depth of 3.0 m. If the refractive index of water is 1.33, what is the real depth of the fish?",
+  o:["2.26 m","3.0 m","4.0 m","1.33 m"],
+  a:2, e:"n = real depth ÷ apparent depth, so real depth H = n × h = 1.33 × 3.0 = 3.99 ≈ 4.0 m. The fish is actually deeper than it appears — important to remember when spearing fish!"},
+ {t:"Critical Angle", q:"The refractive index of diamond is 2.42. Calculate its critical angle.",
+  o:["24.4°","41.1°","48.8°","65.6°"],
+  a:0, e:"sin c = 1/n = 1 ÷ 2.42 = 0.413, so c = 24.4°. This very small critical angle means most light inside a diamond undergoes total internal reflection repeatedly, which makes the diamond sparkle."},
+ {t:"Total Internal Reflection", q:"A light ray inside a glass block (critical angle 42°) hits the glass–air boundary at an angle of incidence of 50°. What happens to the ray?",
+  o:["It refracts out of the glass, bending away from the normal","It refracts out of the glass, bending towards the normal","It undergoes total internal reflection back into the glass","It stops at the boundary"],
+  a:2, e:"The ray travels from a denser medium (glass) towards a less dense medium (air), and the angle of incidence (50°) is greater than the critical angle (42°). Both conditions for total internal reflection are met, so the ray is completely reflected back into the glass."},
+ {t:"Lenses", q:"In a projector, an object (film slide) is placed between f and 2f of a convex lens. The image formed on the screen is ______.",
+  o:["virtual, upright and magnified","real, inverted and magnified, formed beyond 2F","real, inverted and diminished, formed between F and 2F","virtual, upright and diminished"],
+  a:1, e:"When f < u < 2f, a convex lens forms a real, inverted and magnified image beyond 2F (v > 2f). That is why the slide in a projector is inserted upside down — so the image on the screen appears upright."},
+ {t:"Lens Formula", q:"An object is placed 30 cm from a convex lens of focal length 10 cm. What are the image distance and the magnification?",
+  o:["v = 15 cm, m = 0.5","v = 7.5 cm, m = 0.25","v = 20 cm, m = 1.5","v = 15 cm, m = 2.0"],
+  a:0, e:"1/f = 1/u + 1/v → 1/10 = 1/30 + 1/v → 1/v = 1/10 − 1/30 = 2/30, so v = 15 cm. Magnification m = v/u = 15 ÷ 30 = 0.5. Since m < 1, the image is real, inverted and diminished (u > 2f)."},
+ {t:"Optical Instruments", q:"An astronomical telescope at normal adjustment uses an objective lens of focal length 60 cm and an eyepiece of focal length 5 cm. What are the magnifying power and the distance between the lenses?",
+  o:["m = 12, distance = 65 cm","m = 12, distance = 55 cm","m = 300, distance = 65 cm","m = 5, distance = 60 cm"],
+  a:0, e:"At normal adjustment: magnifying power m = fₒ/fₘ = 60 ÷ 5 = 12, and the distance between lenses = fₒ + fₘ = 60 + 5 = 65 cm. Note the objective lens has the longer focal length in a telescope."},
+ {t:"Mirrors", q:"An object is placed beyond the centre of curvature C of a concave mirror (u > 2f). The image formed is ______.",
+  o:["virtual, upright and magnified","real, inverted and diminished, formed between F and C","real, inverted and magnified, formed beyond C","virtual, upright and diminished"],
+  a:1, e:"For a concave mirror with u > 2f, the image is real, inverted and diminished, and forms between F and C. Compare this with u < f, where the image becomes virtual, upright and magnified (as used by dentists)."},
+];
+
+const quizDiv = document.getElementById('quiz');
+let answered = 0, score = 0;
+const letters = ['A','B','C','D'];
+
+questions.forEach((item, i) => {
+  const card = document.createElement('div');
+  card.className = 'question-card';
+  let optionsHtml = item.o.map((opt, j) =>
+    `<button class="option" data-q="${i}" data-o="${j}"><span class="letter">${letters[j]}.</span>${opt}</button>`
+  ).join('');
+  card.innerHTML = `
+    <span class="q-number">Question ${i+1}</span><span class="topic-tag">${item.t}</span>
+    <div class="q-text">${item.q}</div>
+    ${optionsHtml}
+    <div class="explanation" id="exp-${i}"></div>`;
+  quizDiv.appendChild(card);
+});
+
+quizDiv.addEventListener('click', function(ev) {
+  const btn = ev.target.closest('.option');
+  if (!btn || btn.disabled) return;
+  const qi = parseInt(btn.dataset.q), oi = parseInt(btn.dataset.o);
+  const item = questions[qi];
+  const card = btn.parentElement;
+  const opts = card.querySelectorAll('.option');
+  opts.forEach(o => o.disabled = true);
+  opts[item.a].classList.add('correct');
+  const exp = document.getElementById('exp-' + qi);
+  answered++;
+  if (oi === item.a) {
+    score++;
+    exp.className = 'explanation show right';
+    exp.innerHTML = `<strong>✔ Correct!</strong>${item.e}`;
+  } else {
+    btn.classList.add('wrong');
+    exp.className = 'explanation show incorrect';
+    exp.innerHTML = `<strong>✘ Incorrect. The correct answer is ${letters[item.a]}.</strong>${item.e}`;
+  }
+  document.getElementById('answered').textContent = answered;
+  document.getElementById('score').textContent = score;
+  if (answered === questions.length) showResult();
+});
+
+function showResult() {
+  const box = document.getElementById('resultBox');
+  document.getElementById('finalScore').textContent = score + ' / 10';
+  const pct = Math.round(score / 10 * 100);
+  let msg;
+  if (pct >= 80) msg = 'Outstanding! You have truly mastered Light and Optics. Compare this with your pre-test score to see how far you have come!';
+  else if (pct >= 60) msg = 'Well done! You have made good progress. Revise the questions you missed before the exam.';
+  else if (pct >= 40) msg = 'You are getting there. Go back to the chapter notes on the topics you missed and try again.';
+  else msg = 'This chapter needs more revision. Review the notes and the practice quiz, then retake this post-test.';
+  document.getElementById('finalMessage').textContent = 'You scored ' + pct + '%. ' + msg;
+  box.classList.add('show');
+  box.scrollIntoView({behavior:'smooth'});
+}
+</script>
+</body>
+</html>

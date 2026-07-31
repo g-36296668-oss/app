@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Form 4 Physics - Chapter 6: Light and Optics Pre-Test</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #f5f1ea; color: #222; padding: 20px; }
+  .container { max-width: 850px; margin: 0 auto; }
+  header { background: linear-gradient(135deg, #e65100, #ffa726); color: #fff; padding: 25px; border-radius: 12px; text-align: center; margin-bottom: 20px; }
+  header h1 { font-size: 1.5em; margin-bottom: 6px; }
+  header p { opacity: 0.9; font-size: 0.95em; }
+  .score-bar { position: sticky; top: 0; z-index: 10; background: #fff; border-radius: 10px; padding: 12px 18px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); display: flex; justify-content: space-between; align-items: center; font-weight: bold; }
+  .score-bar span { color: #e65100; }
+  .question-card { background: #fff; border-radius: 12px; padding: 20px; margin-bottom: 18px; box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+  .q-number { display: inline-block; background: #e65100; color: #fff; border-radius: 20px; padding: 3px 14px; font-size: 0.85em; font-weight: bold; margin-bottom: 10px; }
+  .q-text { font-size: 1.05em; font-weight: 600; margin-bottom: 14px; line-height: 1.5; }
+  .option { display: block; width: 100%; text-align: left; background: #faf6f0; border: 2px solid #eadfd0; border-radius: 8px; padding: 12px 15px; margin-bottom: 8px; font-size: 0.98em; cursor: pointer; transition: 0.2s; line-height: 1.4; }
+  .option:hover:not(:disabled) { background: #fff3e0; border-color: #ffb74d; }
+  .option:disabled { cursor: default; }
+  .option.correct { background: #e6f6e6; border-color: #2e7d32; color: #1b5e20; font-weight: bold; }
+  .option.wrong { background: #fdecea; border-color: #c62828; color: #b71c1c; }
+  .option .letter { font-weight: bold; margin-right: 8px; }
+  .explanation { display: none; margin-top: 12px; padding: 14px; border-radius: 8px; font-size: 0.95em; line-height: 1.55; }
+  .explanation.show { display: block; }
+  .explanation.right { background: #e6f6e6; border-left: 5px solid #2e7d32; }
+  .explanation.incorrect { background: #fff3e0; border-left: 5px solid #ef6c00; }
+  .explanation strong { display: block; margin-bottom: 4px; }
+  .result-box { display: none; background: #fff; border-radius: 12px; padding: 30px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.1); margin-bottom: 30px; }
+  .result-box.show { display: block; }
+  .result-box h2 { color: #e65100; margin-bottom: 10px; }
+  .result-box .big-score { font-size: 3em; font-weight: bold; color: #2e7d32; margin: 10px 0; }
+  .btn { background: #e65100; color: #fff; border: none; border-radius: 8px; padding: 12px 30px; font-size: 1em; font-weight: bold; cursor: pointer; margin-top: 10px; }
+  .btn:hover { background: #bf360c; }
+  .topic-tag { font-size: 0.75em; color: #78909c; float: right; margin-top: 5px; }
+</style>
+</head>
+<body>
+<!-- quizhub-back: added by Quiz Hub -->
+<style>
+#quizhub-back-bar{
+  box-sizing:border-box;width:100%;padding:12px 16px 0;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+}
+#quizhub-back-bar a{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:8px 15px 8px 12px;border-radius:999px;
+  background:linear-gradient(135deg,#4f46e5,#7c3aed);
+  color:#fff!important;text-decoration:none!important;
+  font-size:13px;font-weight:700;line-height:1;letter-spacing:-.01em;
+  box-shadow:0 6px 16px -8px rgba(79,70,229,.9);
+  border:none;transition:transform .18s ease,box-shadow .18s ease;
+}
+#quizhub-back-bar a:hover{transform:translateY(-1px);box-shadow:0 10px 22px -8px rgba(79,70,229,.95)}
+#quizhub-back-bar svg{width:15px;height:15px;flex:none}
+@media print{#quizhub-back-bar{display:none}}
+</style>
+<div id="quizhub-back-bar">
+  <a href="../../index.html">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H6M12 5l-7 7 7 7"/></svg>
+    Quiz Hub
+  </a>
+</div>
+<!-- /quizhub-back -->
+
+<div class="container">
+  <header>
+    <h1>Form 4 Physics &mdash; Chapter 6: Light and Optics</h1>
+    <p>PRE-TEST &bull; 10 Questions &bull; Let's see what you already know before we start!</p>
+  </header>
+
+  <div class="score-bar">
+    <div>Answered: <span id="answered">0</span>/10</div>
+    <div>Score: <span id="score">0</span></div>
+  </div>
+
+  <div id="quiz"></div>
+
+  <div class="result-box" id="resultBox">
+    <h2>Pre-Test Complete!</h2>
+    <div class="big-score" id="finalScore"></div>
+    <p id="finalMessage"></p>
+    <button class="btn" onclick="location.reload()">Try Again</button>
+  </div>
+</div>
+
+<script>
+const questions = [
+ {t:"Refraction", q:"A pencil placed in a glass of water looks bent at the water surface. Which light phenomenon causes this?",
+  o:["Reflection","Refraction","Dispersion","Diffraction"],
+  a:1, e:"This is refraction — the bending of light as it travels between media of different optical densities (water and air). Light changes speed at the boundary, which makes the pencil appear bent."},
+ {t:"Refraction", q:"What happens to the speed of light when it travels from air into a glass block?",
+  o:["It increases","It decreases","It stays the same","It becomes zero"],
+  a:1, e:"Glass is optically denser than air, so light slows down when it enters the glass. This change in speed is what causes the light ray to bend towards the normal."},
+ {t:"Refraction", q:"A light ray travels from air into water. The ray bends ______.",
+  o:["towards the normal","away from the normal","along the water surface","backwards into the air"],
+  a:0, e:"When light travels from a less dense medium (air) into a denser medium (water), it bends towards the normal, and the angle of incidence is greater than the angle of refraction (i > r)."},
+ {t:"Refraction", q:"A swimming pool looks shallower than it really is. This is because ______.",
+  o:["the water magnifies the pool floor","light from the pool floor is refracted, so the apparent depth is less than the real depth","the water reflects the sky","the pool floor absorbs light"],
+  a:1, e:"Light from the pool floor bends away from the normal when it leaves the water. Our eyes trace the rays back to a shallower point, so the apparent depth is less than the real depth."},
+ {t:"Refractive Index", q:"The refractive index of glass is 1.5 and the refractive index of diamond is 2.4. Which statement is correct?",
+  o:["Light travels faster in diamond than in glass","Diamond bends light more strongly than glass","Glass bends light more strongly than diamond","Light does not bend in either material"],
+  a:1, e:"A larger refractive index means a greater ability to bend light and a slower speed of light inside the material. Diamond (n = 2.4) bends light more strongly than glass (n = 1.5) — this is one reason diamonds sparkle."},
+ {t:"Total Internal Reflection", q:"Total internal reflection can only happen when light travels ______.",
+  o:["from a less dense medium to a denser medium","from a denser medium to a less dense medium","along the normal line","through a vacuum"],
+  a:1, e:"Total internal reflection occurs only when light travels from a denser medium to a less dense medium (e.g. glass to air) AND the angle of incidence is greater than the critical angle."},
+ {t:"Total Internal Reflection", q:"Which device uses total internal reflection to carry information as light signals over long distances?",
+  o:["Optical fibre","Plane mirror","Magnifying glass","Spectacles"],
+  a:0, e:"Optical fibres carry light signals by total internal reflection between the denser inner core and the less dense outer cladding. They are widely used in telecommunications and medical devices."},
+ {t:"Lenses", q:"Which lens is thicker at the middle than at the edges and converges parallel light rays to a point?",
+  o:["Concave lens","Convex lens","Plane mirror","Prism"],
+  a:1, e:"A convex (converging) lens is thicker at the centre. Parallel rays passing through it converge at the focal point. A concave lens is thinner at the centre and diverges light."},
+ {t:"Lenses", q:"A student uses a magnifying glass to read tiny words on a map. The image seen is ______.",
+  o:["real, inverted and smaller","virtual, upright and magnified","real, upright and same size","virtual, inverted and magnified"],
+  a:1, e:"A magnifying glass is a convex lens with the object placed closer than the focal length (u < f). It produces a virtual, upright and magnified image — that is why the words look bigger."},
+ {t:"Mirrors", q:"A curved mirror is placed at a sharp corner of a road so drivers can see cars coming from the other side. Which mirror is used and why?",
+  o:["Concave mirror, because it magnifies the cars","Convex mirror, because it gives a wider field of view","Plane mirror, because it shows the same size image","Concave mirror, because it produces parallel rays"],
+  a:1, e:"A convex mirror is used because it produces a virtual, upright, diminished image and gives a much wider field of view than a plane or concave mirror. The same mirror is used in shops for security and as car side mirrors."},
+];
+
+const quizDiv = document.getElementById('quiz');
+let answered = 0, score = 0;
+const letters = ['A','B','C','D'];
+
+questions.forEach((item, i) => {
+  const card = document.createElement('div');
+  card.className = 'question-card';
+  let optionsHtml = item.o.map((opt, j) =>
+    `<button class="option" data-q="${i}" data-o="${j}"><span class="letter">${letters[j]}.</span>${opt}</button>`
+  ).join('');
+  card.innerHTML = `
+    <span class="q-number">Question ${i+1}</span><span class="topic-tag">${item.t}</span>
+    <div class="q-text">${item.q}</div>
+    ${optionsHtml}
+    <div class="explanation" id="exp-${i}"></div>`;
+  quizDiv.appendChild(card);
+});
+
+quizDiv.addEventListener('click', function(ev) {
+  const btn = ev.target.closest('.option');
+  if (!btn || btn.disabled) return;
+  const qi = parseInt(btn.dataset.q), oi = parseInt(btn.dataset.o);
+  const item = questions[qi];
+  const card = btn.parentElement;
+  const opts = card.querySelectorAll('.option');
+  opts.forEach(o => o.disabled = true);
+  opts[item.a].classList.add('correct');
+  const exp = document.getElementById('exp-' + qi);
+  answered++;
+  if (oi === item.a) {
+    score++;
+    exp.className = 'explanation show right';
+    exp.innerHTML = `<strong>✔ Correct!</strong>${item.e}`;
+  } else {
+    btn.classList.add('wrong');
+    exp.className = 'explanation show incorrect';
+    exp.innerHTML = `<strong>✘ Incorrect. The correct answer is ${letters[item.a]}.</strong>${item.e}`;
+  }
+  document.getElementById('answered').textContent = answered;
+  document.getElementById('score').textContent = score;
+  if (answered === questions.length) showResult();
+});
+
+function showResult() {
+  const box = document.getElementById('resultBox');
+  document.getElementById('finalScore').textContent = score + ' / 10';
+  const pct = Math.round(score / 10 * 100);
+  let msg;
+  if (pct >= 80) msg = 'Great! You already have a strong foundation for this chapter.';
+  else if (pct >= 60) msg = 'Not bad! You know some basics — pay attention to the topics you missed.';
+  else if (pct >= 40) msg = 'You have some ideas about light. This chapter will make things much clearer!';
+  else msg = 'No worries — this is just a pre-test. You will learn all of this in Chapter 6!';
+  document.getElementById('finalMessage').textContent = 'You scored ' + pct + '%. ' + msg;
+  box.classList.add('show');
+  box.scrollIntoView({behavior:'smooth'});
+}
+</script>
+</body>
+</html>
