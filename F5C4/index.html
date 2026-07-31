@@ -226,5 +226,49 @@ function resetQuiz(){
 
 render();
 </script>
+<script>/*qz-progress*/(function(){
+var ID="F5C4",TOTAL=40,KEY="quizhub-progress";
+function save(g,t){try{var s=JSON.parse(localStorage.getItem(KEY)||"{}"),c=s[ID];
+if(!c||(g/t)>(c.got/c.total)+1e-9){s[ID]={got:g,total:t,at:Date.now()};localStorage.setItem(KEY,JSON.stringify(s));}}catch(e){}}
+var SKIP=/dijawab|answered|attempted|remaining|baki|belum|left|unanswered|of *\d/i;
+var HINT=/skor|score|markah|keputusan|result|betul|correct|jumlah|gred|grade|final/i;
+function strip(t){return t.replace(/[\(\[][^\)\]]{0,60}[\)\]]/g,function(m){return SKIP.test(m)?" ":m;});}
+function scan(){
+ if(!document.body)return;
+ var best=null,els=document.body.querySelectorAll("*");
+ for(var i=0;i<els.length;i++){
+  var el=els[i]; if(el.children.length>4)continue;
+  var raw=el.textContent||""; if(!raw||raw.length>260)continue;
+  var t=strip(raw);
+  var par=el.parentElement,ptxt=par?strip((par.textContent||"").slice(0,300)):"";
+  var idc=((el.id||"")+" "+String(el.className||"")+" "+(par?(par.id||"")+" "+String(par.className||""):""));
+  var idHint=HINT.test(idc);
+  var re=/(\d{1,3})\s*\/\s*(\d{1,3})/g,m;
+  while((m=re.exec(t))!==null){
+   var g=+m[1],tt=+m[2];
+   if(tt<3||g>tt)continue;
+   if(TOTAL!==null&&tt!==TOTAL)continue;
+   var win=t.slice(Math.max(0,m.index-45),m.index+m[0].length+45);
+   if(SKIP.test(win))continue;
+   if(!(/%/.test(win)||HINT.test(win)||HINT.test(ptxt)||idHint))continue;
+   if(!best||g/tt>best.g/best.t)best={g:g,t:tt};
+  }
+  if(TOTAL!==null){
+   var pm=t.match(/(\d{1,3})(?:\.\d+)?\s*%/);
+   if(pm&&(HINT.test(t)||HINT.test(ptxt)||idHint)){
+    var pc=+pm[1];
+    if(pc>=0&&pc<=100){var gg=Math.round(pc*TOTAL/100);
+     if(!best||gg/TOTAL>best.g/best.t)best={g:gg,t:TOTAL};}
+   }
+  }
+ }
+ if(best)save(best.g,best.t);
+}
+var tm;function ping(){clearTimeout(tm);tm=setTimeout(scan,350);}
+document.addEventListener("click",ping,true);
+document.addEventListener("change",ping,true);
+if(window.MutationObserver)new MutationObserver(ping).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
+window.addEventListener("beforeunload",scan);
+})();</script>
 </body>
 </html>

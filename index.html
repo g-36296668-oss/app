@@ -4,9 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CG Huong Quiz Hub — Physics &amp; Science</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#4f46e5">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Quiz Hub">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#ffffff;
@@ -75,15 +81,41 @@ nav{
   box-shadow:var(--shadow-sm);
   position:sticky;top:14px;z-index:40;
 }
-.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand{display:flex;align-items:center;gap:13px;min-width:0}
 .logo{
-  width:40px;height:40px;border-radius:13px;flex:none;display:grid;place-items:center;
+  width:50px;height:50px;border-radius:16px;flex:none;display:grid;place-items:center;
   background:linear-gradient(140deg,var(--accent),var(--accent-2));
-  box-shadow:0 6px 18px -6px var(--ring);
+  box-shadow:0 8px 22px -8px var(--ring);
+  animation:bob 3.8s ease-in-out infinite;
 }
-.logo svg{width:21px;height:21px;color:#fff}
-.brand b{display:block;font-size:15.5px;font-weight:800;letter-spacing:-.03em;line-height:1.2}
-.brand span{display:block;font-size:11.5px;color:var(--muted);font-weight:500}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-4px) rotate(-3deg)}}
+.logo svg{width:30px;height:30px;color:#fff;overflow:visible}
+.logo .orbit{transform-origin:12px 12px;animation:spin 7s linear infinite}
+.logo .orbit-2{animation-duration:9s;animation-direction:reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.logo .nucleus{animation:throb 2.2s ease-in-out infinite}
+@keyframes throb{0%,100%{r:2.4}50%{r:3.2}}
+.logo .e1{transform-origin:12px 12px;animation:spin 3.2s linear infinite}
+.logo .e2{transform-origin:12px 12px;animation:spin 4.6s linear infinite reverse}
+
+.brand b{
+  display:block;font-family:"Outfit",inherit;
+  font-size:24px;font-weight:800;letter-spacing:-.035em;line-height:1.12;
+  background:linear-gradient(100deg,var(--accent),var(--accent-2) 42%,#0ea5e9 70%,var(--accent));
+  background-size:260% 100%;
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  animation:sheen 7s ease-in-out infinite;
+}
+@keyframes sheen{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.brand span{
+  display:block;font-size:11.5px;color:var(--muted);font-weight:600;
+  letter-spacing:.06em;text-transform:uppercase;
+}
+@media (max-width:560px){
+  .brand b{font-size:19px}
+  .logo{width:44px;height:44px}
+  .logo svg{width:26px;height:26px}
+}
 .grow{flex:1}
 .ghost{
   border:1px solid var(--line-2);background:transparent;color:var(--ink-2);
@@ -114,6 +146,69 @@ h1 em{
   -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
 }
 .lede{font-size:16px;color:var(--muted);margin:0;max-width:520px}
+
+.countdown{
+  margin-top:20px;display:inline-flex;align-items:center;gap:9px;
+  font-size:13px;font-weight:600;color:var(--ink-2);
+  background:var(--panel);border:1px solid var(--line);
+  padding:8px 15px;border-radius:999px;box-shadow:var(--shadow-sm);
+}
+.countdown b{color:#f43f5e;font-weight:800}
+.countdown span{color:var(--muted);font-weight:500;font-size:12px}
+
+/* progress by subject */
+.prog-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:14px}
+.prog-card{
+  --c1:#6366f1;
+  display:flex;align-items:center;gap:14px;
+  padding:15px 16px;border-radius:18px;
+  background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow-sm);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+}
+.prog-card.empty{opacity:.62}
+.ring-wrap{position:relative;width:62px;height:62px;flex:none}
+.ring{width:62px;height:62px;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:7;stroke-linecap:round}
+.ring-bg{stroke:var(--line-2);opacity:.55}
+.ring-fg{stroke:var(--c1);stroke-dasharray:170;stroke-dashoffset:170;transition:stroke-dashoffset .9s cubic-bezier(.22,1,.36,1)}
+.ring-txt{position:absolute;inset:0;display:grid;place-content:center;text-align:center;line-height:1.05}
+.ring-txt b{font-size:15px;font-weight:800;letter-spacing:-.03em}
+.ring-txt span{font-size:9px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.prog-body{min-width:0}
+.prog-body h4{margin:0;font-size:13.5px;font-weight:800;letter-spacing:-.02em}
+.prog-body .line{font-size:11.5px;color:var(--muted);font-weight:600;margin-top:3px}
+.prog-body .line b{color:var(--ink);font-weight:800}
+.prog-body .warn{color:#e11d48}
+html[data-theme="dark"] .prog-body .warn{color:#fb7185}
+.prog-note{font-size:11.5px;color:var(--muted);margin:12px 0 0}
+.weak-sub{
+  font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--muted);margin:18px 0 9px;
+}
+.reset{
+  border:1px solid var(--line-2);background:transparent;color:var(--muted);
+  font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer;
+  padding:8px 14px;border-radius:10px;transition:.2s;
+}
+.reset:hover{border-color:#f43f5e;color:#f43f5e}
+
+/* score badges on cards */
+.badge{
+  font-size:11px;font-weight:800;padding:4px 10px;border-radius:8px;
+  display:inline-flex;align-items:center;gap:5px;
+}
+.badge.good{background:rgba(16,185,129,.14);color:#059669}
+.badge.mid{background:rgba(245,158,11,.16);color:#d97706}
+.badge.low{background:rgba(244,63,94,.14);color:#e11d48}
+html[data-theme="dark"] .badge.good{color:#34d399}
+html[data-theme="dark"] .badge.mid{color:#fbbf24}
+html[data-theme="dark"] .badge.low{color:#fb7185}
+.card.done{border-color:rgba(16,185,129,.4)}
+.tick{
+  position:absolute;top:14px;right:14px;width:20px;height:20px;border-radius:50%;
+  background:#10b981;color:#fff;display:grid;place-items:center;z-index:2;
+}
+.tick svg{width:12px;height:12px}
 
 .stats{display:flex;gap:26px;flex-wrap:wrap;margin-top:26px}
 .stat b{display:block;font-size:24px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
@@ -256,8 +351,12 @@ footer code{
   <nav>
     <div class="brand">
       <div class="logo">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <g class="orbit"><ellipse cx="12" cy="12" rx="10" ry="4.2" opacity=".85"/></g>
+          <g class="orbit orbit-2"><ellipse cx="12" cy="12" rx="10" ry="4.2" opacity=".55" transform="rotate(60 12 12)"/></g>
+          <g class="e1"><circle cx="22" cy="12" r="1.7" fill="currentColor" stroke="none"/></g>
+          <g class="e2"><circle cx="2" cy="12" r="1.4" fill="currentColor" stroke="none" opacity=".8"/></g>
+          <circle class="nucleus" cx="12" cy="12" r="2.6" fill="currentColor" stroke="none"/>
         </svg>
       </div>
       <div>
@@ -274,7 +373,20 @@ footer code{
     <h1>Practice makes<br><em>perfect.</em></h1>
     <p class="lede">Objective quizzes for Form 2–5 Physics &amp; Science, plus full SPM Kertas 1 past papers. Pick a chapter and start.</p>
     <div class="stats" id="stats"></div>
+    <div class="countdown" id="countdown"></div>
   </header>
+
+  <section id="progressPanel" hidden>
+    <div class="sec-head">
+      <h2>Your progress by subject</h2>
+      <span class="rule"></span>
+      <button class="reset" id="resetBtn" title="Clear saved scores">Reset</button>
+    </div>
+    <div class="prog-grid" id="progressGrid"></div>
+    <p class="prog-note">Best scores are saved in this browser only — nothing is sent anywhere.</p>
+  </section>
+
+  <div id="weakWrap"></div>
 
   <div class="toolbar">
     <div class="search">
@@ -387,6 +499,92 @@ ORDER.forEach(c => makeChip(c, c, QUIZZES.filter(x=>x.c===c).length));
 
 const strip = h => { const d=document.createElement("div"); d.innerHTML=h; return d.textContent; };
 
+/* ── revision progress ───────────────────────────── */
+const PKEY = "quizhub-progress";
+const idOf = x => x.p.replace(/\/index\.html$/,"");
+let PROG = {};
+function loadProg(){
+  try{ PROG = JSON.parse(localStorage.getItem(PKEY) || "{}"); }catch(e){ PROG = {}; }
+}
+function pctOf(x){
+  const r = PROG[idOf(x)];
+  if(!r || !r.total) return null;
+  return Math.round(r.got / r.total * 100);
+}
+function badgeFor(x){
+  const r = PROG[idOf(x)];
+  if(!r || !r.total) return "";
+  const p = Math.round(r.got / r.total * 100);
+  const cls = p >= 75 ? "good" : p >= 50 ? "mid" : "low";
+  return '<span class="badge '+cls+'">'+r.got+'/'+r.total+' · '+p+'%</span>';
+}
+const TICK = '<span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5.5 5.5L20 7"/></svg></span>';
+
+function renderProgress(){
+  const panel = document.getElementById("progressPanel");
+  const anyDone = QUIZZES.some(x => pctOf(x) !== null);
+  if(!anyDone){ panel.hidden = true; document.getElementById("weakWrap").innerHTML = ""; return; }
+  panel.hidden = false;
+
+  // one card per subject — kept completely separate
+  document.getElementById("progressGrid").innerHTML = ORDER.map(cat=>{
+    const all  = QUIZZES.filter(x => x.c === cat);
+    if(!all.length) return "";
+    const done = all.filter(x => pctOf(x) !== null);
+    const pct  = Math.round(done.length / all.length * 100);
+    const col  = CATS[cat].c1;
+    const off  = 170 - (170 * pct / 100);
+
+    let line2;
+    if(done.length){
+      const avg  = Math.round(done.reduce((a,x)=>a+pctOf(x),0) / done.length);
+      const weak = done.filter(x => pctOf(x) < 60).length;
+      line2 = 'Avg <b>'+avg+'%</b>' +
+              (weak ? ' · <span class="warn">'+weak+' need work</span>' : ' · all solid');
+    } else {
+      line2 = 'Not started yet';
+    }
+
+    return '<div class="prog-card'+(done.length?'':' empty')+'" style="--c1:'+col+'">'+
+      '<div class="ring-wrap">'+
+        '<svg class="ring" viewBox="0 0 62 62" aria-hidden="true">'+
+          '<circle class="ring-bg" cx="31" cy="31" r="27"/>'+
+          '<circle class="ring-fg" cx="31" cy="31" r="27" style="stroke-dashoffset:'+off+'"/>'+
+        '</svg>'+
+        '<div class="ring-txt"><b>'+pct+'%</b><span>done</span></div>'+
+      '</div>'+
+      '<div class="prog-body">'+
+        '<h4>'+cat+'</h4>'+
+        '<div class="line"><b>'+done.length+'</b> of <b>'+all.length+'</b> attempted</div>'+
+        '<div class="line">'+line2+'</div>'+
+      '</div></div>';
+  }).join("");
+
+  // "Revise these first" — also grouped by subject
+  const wrap = document.getElementById("weakWrap");
+  const weakAll = QUIZZES.filter(x => { const p = pctOf(x); return p !== null && p < 60; });
+  if(!weakAll.length){ wrap.innerHTML = ""; return; }
+
+  let html = '<div class="sec-head"><h2>Revise these first</h2>'+
+             '<span class="pill">'+weakAll.length+'</span><span class="rule"></span></div>';
+
+  ORDER.forEach(cat=>{
+    const items = weakAll.filter(x => x.c === cat).sort((a,b)=>pctOf(a)-pctOf(b));
+    if(!items.length) return;
+    html += '<div class="weak-sub">'+cat+'</div><div class="grid">'+
+      items.map(x=>{
+        const col = CATS[x.c];
+        return '<a class="card" href="'+encodeURI(x.p)+'" style="--c1:'+col.c1+';--c2:'+col.c2+'">'+
+          '<div class="top"><div class="ico">'+x.i+'</div>'+
+          '<div><h3>'+x.t+'</h3><p>'+x.s+'</p></div></div>'+
+          '<div class="foot">'+badgeFor(x)+
+          '<span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>'+
+          '</div></a>';
+      }).join("") + '</div>';
+  });
+  wrap.innerHTML = html;
+}
+
 function render(){
   const term = qEl.value.trim().toLowerCase();
   const list = QUIZZES.filter(x=>{
@@ -416,11 +614,14 @@ function render(){
       a.className = "card";
       a.href = encodeURI(x.p);
       a.style.cssText = "--c1:"+col.c1+";--c2:"+col.c2+";animation-delay:"+(d++*32)+"ms";
+      const p = pctOf(x);
+      if(p !== null) a.classList.add("done");
       a.innerHTML =
+        (p !== null ? TICK : '')+
         '<div class="top"><div class="ico">'+x.i+'</div>'+
         '<div><h3>'+x.t+'</h3><p>'+x.s+'</p></div></div>'+
         '<div class="foot">'+
-          (x.n ? '<span class="tag">'+x.n+'</span>' : '')+
+          (p !== null ? badgeFor(x) : (x.n ? '<span class="tag">'+x.n+'</span>' : ''))+
           '<span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>'+
         '</div>';
       g.appendChild(a);
@@ -430,7 +631,32 @@ function render(){
 }
 
 qEl.addEventListener("input", render);
+loadProg();
 render();
+renderProgress();
+
+// refresh progress when returning from a quiz
+addEventListener("pageshow", ()=>{ loadProg(); render(); renderProgress(); });
+addEventListener("visibilitychange", ()=>{ if(!document.hidden){ loadProg(); render(); renderProgress(); } });
+
+document.getElementById("resetBtn").onclick = ()=>{
+  if(!confirm("Clear all saved scores on this device?")) return;
+  try{ localStorage.removeItem(PKEY); }catch(e){}
+  loadProg(); render(); renderProgress();
+};
+
+/* ── SPM countdown ───────────────────────────────
+   Official SPM 2026 timetable was not published yet when this
+   was written. Update the date below once KPM announces it. */
+const SPM_DATE = "2026-11-02";   // <-- edit me
+const SPM_ESTIMATE = true;       // set false once the date is official
+(function(){
+  const el = document.getElementById("countdown");
+  const days = Math.ceil((new Date(SPM_DATE) - new Date()) / 86400000);
+  if(!isFinite(days) || days < 0){ el.style.display = "none"; return; }
+  el.innerHTML = '📅 <b>'+days+'</b> days to SPM 2026 <span>'+
+    (SPM_ESTIMATE ? '(anggaran / estimated)' : '') + '</span>';
+})();
 
 // theme
 const SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.5 1.5M17.6 17.6l1.5 1.5M19.1 4.9l-1.5 1.5M6.4 17.6l-1.5 1.5"/></svg>';
@@ -445,6 +671,11 @@ let saved="light";
 try{ saved = localStorage.getItem("quizhub-theme") || "light"; }catch(e){}
 setTheme(saved);
 btn.onclick = ()=> setTheme(document.documentElement.getAttribute("data-theme")==="dark" ? "light" : "dark");
+
+// offline support (only works over http/https, not file://)
+if("serviceWorker" in navigator && location.protocol.startsWith("http")){
+  addEventListener("load", ()=>{ navigator.serviceWorker.register("sw.js").catch(()=>{}); });
+}
 
 // "/" focuses search
 addEventListener("keydown", e=>{

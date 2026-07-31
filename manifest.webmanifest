@@ -1,0 +1,16 @@
+{
+  "name": "CG Huong Quiz Hub",
+  "short_name": "Quiz Hub",
+  "description": "Physics and Science revision quizzes for Form 2-5 KSSM, plus SPM Kertas 1 past papers.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#4f46e5",
+  "orientation": "portrait-primary",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

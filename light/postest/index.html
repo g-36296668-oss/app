@@ -85,39 +85,9 @@
   </div>
 </div>
 
+<script>/*qz-guard*/function _qz(s){var k="qzwd8d1dz2",b=atob(s),o="";for(var i=0;i<b.length;i++)o+=String.fromCharCode(b.charCodeAt(i)^k.charCodeAt(i%k.length));return JSON.parse(decodeURIComponent(escape(o)))}</script>
 <script>
-const questions = [
- {t:"Refraction", q:"Light bends when it passes from air into glass. The fundamental cause of this bending is ______.",
-  o:["the change in the velocity of light between the two media","the change in the colour of light","the absorption of light by the glass","the reflection of light at the boundary"],
-  a:0, e:"Refraction happens because light changes velocity when it moves between media of different optical densities. Light slows down entering a denser medium (bends towards the normal) and speeds up entering a less dense medium (bends away from the normal)."},
- {t:"Snell's Law", q:"A light ray travels from air into a glass block with an angle of incidence of 60° and an angle of refraction of 35°. What is the refractive index of the glass?",
-  o:["1.71","0.66","1.51","2.42"],
-  a:2, e:"Using Snell's law, n = sin i ÷ sin r = sin 60° ÷ sin 35° = 0.866 ÷ 0.574 = 1.51."},
- {t:"Refractive Index", q:"The refractive index of a type of glass is 1.5. Given the speed of light in air is 3.0 × 10⁸ m s⁻¹, what is the speed of light in the glass?",
-  o:["4.5 × 10⁸ m s⁻¹","2.0 × 10⁸ m s⁻¹","1.5 × 10⁸ m s⁻¹","3.0 × 10⁸ m s⁻¹"],
-  a:1, e:"From n = c/v: v = c ÷ n = (3.0 × 10⁸) ÷ 1.5 = 2.0 × 10⁸ m s⁻¹. Light always travels more slowly in a denser medium than in air."},
- {t:"Apparent Depth", q:"A fish in a lake appears to be at a depth of 3.0 m. If the refractive index of water is 1.33, what is the real depth of the fish?",
-  o:["2.26 m","3.0 m","4.0 m","1.33 m"],
-  a:2, e:"n = real depth ÷ apparent depth, so real depth H = n × h = 1.33 × 3.0 = 3.99 ≈ 4.0 m. The fish is actually deeper than it appears — important to remember when spearing fish!"},
- {t:"Critical Angle", q:"The refractive index of diamond is 2.42. Calculate its critical angle.",
-  o:["24.4°","41.1°","48.8°","65.6°"],
-  a:0, e:"sin c = 1/n = 1 ÷ 2.42 = 0.413, so c = 24.4°. This very small critical angle means most light inside a diamond undergoes total internal reflection repeatedly, which makes the diamond sparkle."},
- {t:"Total Internal Reflection", q:"A light ray inside a glass block (critical angle 42°) hits the glass–air boundary at an angle of incidence of 50°. What happens to the ray?",
-  o:["It refracts out of the glass, bending away from the normal","It refracts out of the glass, bending towards the normal","It undergoes total internal reflection back into the glass","It stops at the boundary"],
-  a:2, e:"The ray travels from a denser medium (glass) towards a less dense medium (air), and the angle of incidence (50°) is greater than the critical angle (42°). Both conditions for total internal reflection are met, so the ray is completely reflected back into the glass."},
- {t:"Lenses", q:"In a projector, an object (film slide) is placed between f and 2f of a convex lens. The image formed on the screen is ______.",
-  o:["virtual, upright and magnified","real, inverted and magnified, formed beyond 2F","real, inverted and diminished, formed between F and 2F","virtual, upright and diminished"],
-  a:1, e:"When f < u < 2f, a convex lens forms a real, inverted and magnified image beyond 2F (v > 2f). That is why the slide in a projector is inserted upside down — so the image on the screen appears upright."},
- {t:"Lens Formula", q:"An object is placed 30 cm from a convex lens of focal length 10 cm. What are the image distance and the magnification?",
-  o:["v = 15 cm, m = 0.5","v = 7.5 cm, m = 0.25","v = 20 cm, m = 1.5","v = 15 cm, m = 2.0"],
-  a:0, e:"1/f = 1/u + 1/v → 1/10 = 1/30 + 1/v → 1/v = 1/10 − 1/30 = 2/30, so v = 15 cm. Magnification m = v/u = 15 ÷ 30 = 0.5. Since m < 1, the image is real, inverted and diminished (u > 2f)."},
- {t:"Optical Instruments", q:"An astronomical telescope at normal adjustment uses an objective lens of focal length 60 cm and an eyepiece of focal length 5 cm. What are the magnifying power and the distance between the lenses?",
-  o:["m = 12, distance = 65 cm","m = 12, distance = 55 cm","m = 300, distance = 65 cm","m = 5, distance = 60 cm"],
-  a:0, e:"At normal adjustment: magnifying power m = fₒ/fₘ = 60 ÷ 5 = 12, and the distance between lenses = fₒ + fₘ = 60 + 5 = 65 cm. Note the objective lens has the longer focal length in a telescope."},
- {t:"Mirrors", q:"An object is placed beyond the centre of curvature C of a concave mirror (u > 2f). The image formed is ______.",
-  o:["virtual, upright and magnified","real, inverted and diminished, formed between F and C","real, inverted and magnified, formed beyond C","virtual, upright and diminished"],
-  a:1, e:"For a concave mirror with u > 2f, the image is real, inverted and diminished, and forms between F and C. Compare this with u < f, where the image becomes virtual, upright and magnified (as used by dentists)."},
-];
+const questions = _qz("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");
 
 const quizDiv = document.getElementById('quiz');
 let answered = 0, score = 0;
@@ -176,5 +146,49 @@ function showResult() {
   box.scrollIntoView({behavior:'smooth'});
 }
 </script>
+<script>/*qz-progress*/(function(){
+var ID="light/postest",TOTAL=10,KEY="quizhub-progress";
+function save(g,t){try{var s=JSON.parse(localStorage.getItem(KEY)||"{}"),c=s[ID];
+if(!c||(g/t)>(c.got/c.total)+1e-9){s[ID]={got:g,total:t,at:Date.now()};localStorage.setItem(KEY,JSON.stringify(s));}}catch(e){}}
+var SKIP=/dijawab|answered|attempted|remaining|baki|belum|left|unanswered|of *\d/i;
+var HINT=/skor|score|markah|keputusan|result|betul|correct|jumlah|gred|grade|final/i;
+function strip(t){return t.replace(/[\(\[][^\)\]]{0,60}[\)\]]/g,function(m){return SKIP.test(m)?" ":m;});}
+function scan(){
+ if(!document.body)return;
+ var best=null,els=document.body.querySelectorAll("*");
+ for(var i=0;i<els.length;i++){
+  var el=els[i]; if(el.children.length>4)continue;
+  var raw=el.textContent||""; if(!raw||raw.length>260)continue;
+  var t=strip(raw);
+  var par=el.parentElement,ptxt=par?strip((par.textContent||"").slice(0,300)):"";
+  var idc=((el.id||"")+" "+String(el.className||"")+" "+(par?(par.id||"")+" "+String(par.className||""):""));
+  var idHint=HINT.test(idc);
+  var re=/(\d{1,3})\s*\/\s*(\d{1,3})/g,m;
+  while((m=re.exec(t))!==null){
+   var g=+m[1],tt=+m[2];
+   if(tt<3||g>tt)continue;
+   if(TOTAL!==null&&tt!==TOTAL)continue;
+   var win=t.slice(Math.max(0,m.index-45),m.index+m[0].length+45);
+   if(SKIP.test(win))continue;
+   if(!(/%/.test(win)||HINT.test(win)||HINT.test(ptxt)||idHint))continue;
+   if(!best||g/tt>best.g/best.t)best={g:g,t:tt};
+  }
+  if(TOTAL!==null){
+   var pm=t.match(/(\d{1,3})(?:\.\d+)?\s*%/);
+   if(pm&&(HINT.test(t)||HINT.test(ptxt)||idHint)){
+    var pc=+pm[1];
+    if(pc>=0&&pc<=100){var gg=Math.round(pc*TOTAL/100);
+     if(!best||gg/TOTAL>best.g/best.t)best={g:gg,t:TOTAL};}
+   }
+  }
+ }
+ if(best)save(best.g,best.t);
+}
+var tm;function ping(){clearTimeout(tm);tm=setTimeout(scan,350);}
+document.addEventListener("click",ping,true);
+document.addEventListener("change",ping,true);
+if(window.MutationObserver)new MutationObserver(ping).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
+window.addEventListener("beforeunload",scan);
+})();</script>
 </body>
 </html>
