@@ -125,6 +125,31 @@ nav{
 .ghost:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
 .ghost svg{width:17px;height:17px}
 
+.install{
+  display:inline-flex;align-items:center;gap:7px;flex:none;
+  font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer;
+  padding:9px 14px;border-radius:12px;border:none;color:#fff;
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  box-shadow:0 6px 16px -8px var(--ring);transition:transform .18s ease,box-shadow .18s ease;
+}
+.install:hover{transform:translateY(-1px);box-shadow:0 10px 22px -8px var(--ring)}
+.install svg{width:15px;height:15px}
+@media (max-width:560px){ .install span{display:none} .install{padding:9px 11px} }
+
+.ios-tip{
+  position:relative;margin:14px 0 0;padding:15px 17px;border-radius:16px;
+  font-size:13px;line-height:1.55;color:var(--ink-2);
+  background:var(--panel);border:1px solid var(--line-2);box-shadow:var(--shadow);
+}
+.ios-tip b{color:var(--ink)}
+.ios-tip svg{width:15px;height:15px;vertical-align:-3px;margin:0 1px}
+.ios-tip button{
+  display:block;margin-top:10px;font-family:inherit;font-size:12px;font-weight:700;
+  cursor:pointer;padding:7px 13px;border-radius:9px;
+  border:1px solid var(--line-2);background:transparent;color:var(--muted);
+}
+.ios-tip button:hover{border-color:var(--accent);color:var(--accent)}
+
 /* ── hero ────────────────────────────── */
 .hero{padding:52px 4px 30px;max-width:680px}
 .eyebrow{
@@ -365,8 +390,18 @@ footer code{
       </div>
     </div>
     <div class="grow"></div>
+    <button class="install" id="installBtn" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+      <span>Install app</span>
+    </button>
     <button class="ghost" id="themeBtn" title="Toggle theme" aria-label="Toggle theme"></button>
   </nav>
+
+  <div class="ios-tip" id="iosTip" hidden>
+    <b>Add to Home Screen</b>
+    Tap the <b>Share</b> button <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m0 0L8 7m4-4l4 4M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg> at the bottom of Safari, then choose <b>Add to Home Screen</b>.
+    <button id="iosClose">Got it</button>
+  </div>
 
   <header class="hero">
     <div class="eyebrow"><span class="dot"></span> <span id="count">15</span> interactive quizzes</div>
@@ -452,7 +487,16 @@ const QUIZZES = [
   {t:"Chapter 9: Heat", s:"Form 2 Science · objective quiz", p:"f2c9/index.html", c:"Science F2", i:"🔥", n:"40 questions", lang:"BM"},
   {t:"Chapter 10: Sound Waves", s:"Form 2 Science · objective quiz", p:"F2C10/index.html", c:"Science F2", i:"🔊", n:"40 questions", lang:"BM/EN"},
   {t:"Chapter 11: Stars and Galaxies", s:"Form 2 Science · objective quiz", p:"F2C11/index.html", c:"Science F2", i:"✨", n:"40 questions", lang:"BM/EN"},
-  {t:"Chapters 12 &amp; 13: Space", s:"Form 2 Science · Solar System &amp; Meteoroids", p:"F2C1213/index.html", c:"Science F2", i:"🪐", n:"40 questions", lang:"BM/EN"}
+  {t:"Chapters 12 &amp; 13: Space", s:"Form 2 Science · Solar System &amp; Meteoroids", p:"F2C1213/index.html", c:"Science F2", i:"🪐", n:"40 questions", lang:"BM/EN"},
+
+  // Science — Form 1
+  {t:"Chapter 2: Cell", s:"Form 1 Science · objective quiz", p:"F1C2/index.html", c:"Science F1", i:"🔬", n:"40 questions", lang:"BM/EN"},
+  {t:"Chapter 3: Coordination and Responses", s:"Form 1 Science · objective quiz", p:"F1C3/index.html", c:"Science F1", i:"🧠", n:"40 questions", lang:"BM/EN"},
+  {t:"Chapter 4: Reproduction", s:"Form 1 Science · objective quiz", p:"F1C4/index.html", c:"Science F1", i:"🌱", n:"40 questions", lang:"BM/EN"},
+  {t:"Chapter 5: Matter", s:"Form 1 Science · objective quiz", p:"F1C5/index.html", c:"Science F1", i:"🧊", n:"40 questions", lang:"BM/EN"},
+  {t:"Chapter 7: Air", s:"Form 1 Science · objective quiz", p:"F1C7/index.html", c:"Science F1", i:"💨", n:"40 questions", lang:"BM/EN"},
+  {t:"Chapter 8: Light and Optics", s:"Form 1 Science · objective quiz", p:"F1C8/index.html", c:"Science F1", i:"💡", n:"40 questions", lang:"BM/EN"},
+  {t:"Chapter 9: The Earth", s:"Form 1 Science · objective quiz", p:"F1C9/index.html", c:"Science F1", i:"🌍", n:"40 questions", lang:"BM/EN"}
 ];
 
 const CATS = {
@@ -460,6 +504,7 @@ const CATS = {
   "Physics F4":     {c1:"#0ea5e9", c2:"#22d3ee"},
   "Science F3":     {c1:"#10b981", c2:"#84cc16"},
   "Science F2":     {c1:"#f59e0b", c2:"#facc15"},
+  "Science F1":     {c1:"#ec4899", c2:"#fb7185"},
   "SPM Past Paper": {c1:"#f43f5e", c2:"#fb923c"}   // not a subject — always last
 };
 const ORDER = Object.keys(CATS);
@@ -676,6 +721,53 @@ btn.onclick = ()=> setTheme(document.documentElement.getAttribute("data-theme")=
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){
   addEventListener("load", ()=>{ navigator.serviceWorker.register("sw.js").catch(()=>{}); });
 }
+
+/* ── install app button ─────────────────────────── */
+(function(){
+  const btn  = document.getElementById("installBtn");
+  const tip  = document.getElementById("iosTip");
+  const DKEY = "quizhub-install-dismissed";
+
+  const standalone = (typeof matchMedia === "function" &&
+                      matchMedia("(display-mode: standalone)").matches) ||
+                     navigator.standalone === true;
+  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+                (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  let dismissed = false;
+  try{ dismissed = localStorage.getItem(DKEY) === "1"; }catch(e){}
+
+  // already installed, or not served over http(s) → nothing to do
+  if(standalone || !location.protocol.startsWith("http")) return;
+
+  let deferred = null;
+
+  addEventListener("beforeinstallprompt", e=>{
+    e.preventDefault();
+    deferred = e;
+    btn.hidden = false;
+  });
+
+  // iOS Safari never fires beforeinstallprompt — show the button anyway
+  if(isIOS && !dismissed) btn.hidden = false;
+
+  btn.onclick = async ()=>{
+    if(deferred){
+      deferred.prompt();
+      const { outcome } = await deferred.userChoice;
+      deferred = null;
+      if(outcome === "accepted") btn.hidden = true;
+      return;
+    }
+    tip.hidden = !tip.hidden;                 // iOS: show manual instructions
+  };
+
+  document.getElementById("iosClose").onclick = ()=>{
+    tip.hidden = true; btn.hidden = true;
+    try{ localStorage.setItem(DKEY,"1"); }catch(e){}
+  };
+
+  addEventListener("appinstalled", ()=>{ btn.hidden = true; tip.hidden = true; });
+})();
 
 // "/" focuses search
 addEventListener("keydown", e=>{
