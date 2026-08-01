@@ -1,7 +1,7 @@
 {
   "name": "CG Huong Quiz Hub",
   "short_name": "Quiz Hub",
-  "description": "Physics and Science revision quizzes for Form 2-5 KSSM, plus SPM Kertas 1 past papers.",
+  "description": "Physics and Science revision quizzes for Form 1-5 KSSM, plus SPM Kertas 1 past papers.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
