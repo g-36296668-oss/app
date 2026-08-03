@@ -274,7 +274,7 @@ render();update();
 var ID="F3C7",TOTAL=40,KEY="quizhub-progress";
 function save(g,t){try{var s=JSON.parse(localStorage.getItem(KEY)||"{}"),c=s[ID];
 if(!c||(g/t)>(c.got/c.total)+1e-9){s[ID]={got:g,total:t,at:Date.now()};localStorage.setItem(KEY,JSON.stringify(s));}}catch(e){}}
-var SKIP=/dijawab|answered|attempted|remaining|baki|belum|left|unanswered|of *\d/i;
+var SKIP=/dijawab|answered|attempted|remaining|baki|belum|left|unanswered|progress|kemajuan|of *\d/i;
 var HINT=/skor|score|markah|keputusan|result|betul|correct|jumlah|gred|grade|final/i;
 function strip(t){return t.replace(/[\(\[][^\)\]]{0,60}[\)\]]/g,function(m){return SKIP.test(m)?" ":m;});}
 function scan(){
@@ -294,15 +294,16 @@ function scan(){
    if(TOTAL!==null&&tt!==TOTAL)continue;
    var win=t.slice(Math.max(0,m.index-45),m.index+m[0].length+45);
    if(SKIP.test(win))continue;
-   if(!(/%/.test(win)||HINT.test(win)||HINT.test(ptxt)||idHint))continue;
-   if(!best||g/tt>best.g/best.t)best={g:g,t:tt};
+   var strong=/%/.test(win);
+   if(!(strong||HINT.test(win)||HINT.test(ptxt)||idHint))continue;
+   if(!best||(strong&&!best.s)||(strong===best.s&&g/tt>best.g/best.t))best={g:g,t:tt,s:strong};
   }
   if(TOTAL!==null){
    var pm=t.match(/(\d{1,3})(?:\.\d+)?\s*%/);
    if(pm&&(HINT.test(t)||HINT.test(ptxt)||idHint)){
     var pc=+pm[1];
     if(pc>=0&&pc<=100){var gg=Math.round(pc*TOTAL/100);
-     if(!best||gg/TOTAL>best.g/best.t)best={g:gg,t:TOTAL};}
+     if(!best||(!best.s)||(best.s&&gg/TOTAL>best.g/best.t))best={g:gg,t:TOTAL,s:true};}
    }
   }
  }
@@ -314,5 +315,7 @@ document.addEventListener("change",ping,true);
 if(window.MutationObserver)new MutationObserver(ping).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
 window.addEventListener("beforeunload",scan);
 })();</script>
+<script>/*qz-collect*/window.QZ_TOPICS={"id":"F3C7","subject":"Science F3","topics":["7.1 Work, Energy & Power","7.2 Potential & Kinetic Energy","7.3 Conservation of Energy"]};</script>
+<script src="../collect.js"></script>
 </body>
 </html>
