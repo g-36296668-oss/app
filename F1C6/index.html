@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 6 · The Periodic Table — full paper</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0F1B24; --ink-soft:#54626D; --paper:#E7EBEE; --line:#C3CCD3;
+    --ok:#127A45; --no:#C42B1C;
+    --sA:#1F5FD9; --sB:#0E8074; --sC:#B3541E; --sD:#6B34C7; --sE:#B81E63;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background-color:var(--paper);
+    background-image:
+      linear-gradient(to right, rgba(15,27,36,.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(15,27,36,.045) 1px, transparent 1px);
+    background-size:26px 26px;
+    color:var(--ink);font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:820px;margin:0 auto;padding:0 16px 90px}
+  button{font-family:inherit;font-size:inherit;cursor:pointer}
+  :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+
+  /* masthead */
+  .masthead{display:flex;gap:16px;align-items:flex-start;padding:24px 0 18px}
+  .chaptile{width:64px;height:64px;flex:0 0 auto;background:var(--ink);color:#fff;
+    border:3px solid var(--ink);display:flex;align-items:center;justify-content:center;position:relative}
+  .chaptile b{font-family:"Archivo Black","Arial Black","Helvetica Neue",Impact,sans-serif;font-size:30px}
+  .chaptile span{position:absolute;top:3px;left:5px;font-family:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:10px;opacity:.75}
+  h1{font-family:"Archivo Black","Arial Black","Helvetica Neue",Impact,sans-serif;font-size:clamp(22px,5.2vw,34px);margin:0 0 4px;
+    text-transform:uppercase;letter-spacing:-.5px;line-height:1.02}
+  .sub{margin:0;font-family:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:13px;color:var(--ink-soft)}
+
+  /* sticky bar */
+  .bar{position:sticky;top:0;z-index:20;background:var(--ink);color:#fff;
+    display:flex;align-items:center;gap:14px;padding:10px 14px;margin-bottom:22px}
+  .bar .count{font-family:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:12.5px;white-space:nowrap}
+  .track{flex:1;height:8px;background:rgba(255,255,255,.22)}
+  .fill{height:100%;width:0;background:#fff;transition:width .3s ease}
+  .bar button{border:2px solid #fff;background:transparent;color:#fff;padding:7px 16px;font-weight:600;font-size:14px}
+  .bar button:hover{background:#fff;color:var(--ink)}
+
+  /* name row */
+  .namerow{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:26px}
+  .namerow input{flex:1;min-width:190px;padding:11px 12px;border:2px solid var(--line);background:#fff;font:inherit}
+  .namerow input:focus{border-color:var(--ink);outline:none}
+  .namerow label{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink-soft)}
+  .namerow input[type=checkbox]{flex:0;min-width:0;width:18px;height:18px;accent-color:var(--sD)}
+
+  /* section heading */
+  .sechead{display:flex;align-items:center;gap:12px;margin:38px 0 16px;padding-top:8px;
+    border-top:3px solid var(--ink)}
+  .chip{width:38px;height:38px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;
+    font-family:"Archivo Black","Arial Black","Helvetica Neue",Impact,sans-serif;font-size:15px;color:#fff}
+  .sechead h2{font-family:"Archivo Black","Arial Black","Helvetica Neue",Impact,sans-serif;font-size:16px;margin:0;text-transform:uppercase;letter-spacing:.02em}
+  .sechead small{display:block;font-family:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:11px;
+    letter-spacing:.1em;color:var(--ink-soft);font-weight:400;text-transform:none}
+
+  /* question */
+  .q{background:#fff;border:2px solid var(--line);border-left:6px solid var(--c);
+    padding:16px 18px;margin-bottom:12px;scroll-margin-top:70px}
+  .q.marked-ok{border-color:var(--ok);border-left-color:var(--ok)}
+  .q.marked-no{border-color:var(--no);border-left-color:var(--no)}
+  .qn{font-family:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:12px;color:var(--c);font-weight:600;margin-bottom:6px}
+  .qt{font-size:17px;font-weight:500;margin:0 0 14px}
+  .opts{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  .opt{width:100%;display:flex;gap:11px;align-items:flex-start;text-align:left;
+    border:2px solid var(--line);background:#fff;padding:10px 12px;color:var(--ink);
+    transition:border-color .12s ease,background .12s ease}
+  .opt:hover:not(:disabled){border-color:var(--c)}
+  .opt:disabled{cursor:default}
+  .ltr{flex:0 0 auto;width:25px;height:25px;border:2px solid var(--line);display:flex;
+    align-items:center;justify-content:center;font-family:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:13px;font-weight:600}
+  .opt[aria-pressed="true"]{border-color:var(--c);background:color-mix(in srgb,var(--c) 9%,#fff)}
+  .opt[aria-pressed="true"] .ltr{background:var(--c);border-color:var(--c);color:#fff}
+  .opt[data-state="ok"]{border-color:var(--ok);background:#EAF6EF}
+  .opt[data-state="ok"] .ltr{background:var(--ok);border-color:var(--ok);color:#fff}
+  .opt[data-state="no"]{border-color:var(--no);background:#FBECEA}
+  .opt[data-state="no"] .ltr{background:var(--no);border-color:var(--no);color:#fff}
+  .why{margin:12px 0 0;padding:9px 11px;font-size:14px;border-left:4px solid}
+  .why.ok{border-color:var(--ok);background:#EAF6EF;color:#0B5A32}
+  .why.no{border-color:var(--no);background:#FBECEA;color:#8E1F14}
+
+  /* results */
+  .result{background:#fff;border:3px solid var(--ink);box-shadow:6px 6px 0 rgba(15,27,36,.12);
+    padding:22px;margin:26px 0 6px}
+  .score{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+  .scoretile{width:110px;height:110px;background:var(--ink);color:#fff;flex:0 0 auto;
+    display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .scoretile b{font-family:"Archivo Black","Arial Black","Helvetica Neue",Impact,sans-serif;font-size:36px;line-height:1}
+  .scoretile span{font-family:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:11px;opacity:.8;margin-top:4px}
+  .grade{font-family:"Archivo Black","Arial Black","Helvetica Neue",Impact,sans-serif;font-size:24px;text-transform:uppercase;margin:0 0 4px}
+  .bars{display:grid;gap:11px;margin-top:22px}
+  .brow{display:grid;grid-template-columns:32px 1fr 48px;gap:10px;align-items:center}
+  .btrack{height:13px;background:#DDE3E8;border:1px solid var(--line)}
+  .bfill{height:100%;transition:width .6s ease}
+  .blbl{font-family:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:12px;color:var(--ink-soft)}
+  .again{border:2px solid var(--ink);background:var(--ink);color:#fff;padding:11px 20px;font-weight:600;margin-top:20px}
+  .hide{display:none!important}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+  @media (max-width:620px){.q{padding:14px}.qt{font-size:16px}}
+  @media print{
+    .bar,.again,.namerow{display:none}
+    body{background:#fff}
+    .q{break-inside:avoid;box-shadow:none}
+  }
+</style>
+</head>
+<body>
+<!-- quizhub-back: added by Quiz Hub -->
+<style>
+#quizhub-back-bar{
+  box-sizing:border-box;width:100%;padding:12px 16px 0;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+}
+#quizhub-back-bar a{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:8px 15px 8px 12px;border-radius:999px;
+  background:linear-gradient(135deg,#4f46e5,#7c3aed);
+  color:#fff!important;text-decoration:none!important;
+  font-size:13px;font-weight:700;line-height:1;letter-spacing:-.01em;
+  box-shadow:0 6px 16px -8px rgba(79,70,229,.9);
+  border:none;transition:transform .18s ease,box-shadow .18s ease;
+}
+#quizhub-back-bar a:hover{transform:translateY(-1px);box-shadow:0 10px 22px -8px rgba(79,70,229,.95)}
+#quizhub-back-bar svg{width:15px;height:15px;flex:none}
+@media print{#quizhub-back-bar{display:none}}
+</style>
+<div id="quizhub-back-bar">
+  <a href="../index.html">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H6M12 5l-7 7 7 7"/></svg>
+    Quiz Hub
+  </a>
+</div>
+<!-- /quizhub-back -->
+
+<div class="wrap">
+  <header class="masthead">
+    <div class="chaptile"><span>6</span><b>Pt</b></div>
+    <div>
+      <h1>The Periodic Table</h1>
+      <p class="sub">Form 1 Science KSSM · Chapter 6 · 40 questions · answer shown as you go</p>
+    </div>
+  </header>
+
+  <div class="bar">
+    <span class="count" id="count">0 / 40</span>
+    <span class="track"><span class="fill" id="fill"></span></span>
+    <button id="check">See my score</button>
+  </div>
+
+  <div class="namerow">
+    <input id="who" type="text" placeholder="Your name" autocomplete="off">
+    <label><input type="checkbox" id="shuffle"> Shuffle options</label>
+  </div>
+
+  <div class="result hide" id="result">
+    <div class="score">
+      <div class="scoretile"><b id="r-score">0</b><span id="r-pct">0%</span></div>
+      <div>
+        <p class="grade" id="r-grade"></p>
+        <p style="margin:0;color:var(--ink-soft);font-size:14px" id="r-line"></p>
+      </div>
+    </div>
+    <div class="bars" id="bars"></div>
+    <button class="again" id="again">Clear and start again</button>
+  </div>
+
+  <div id="paper"></div>
+</div>
+
+<script>/*qz-guard*/function _qz(s){var k="qzbqn1svxv",b=atob(s),o="";for(var i=0;i<b.length;i++)o+=String.fromCharCode(b.charCodeAt(i)^k.charCodeAt(i%k.length));return JSON.parse(decodeURIComponent(escape(o)))}</script>
+<script>
+const SECTIONS = {
+  A:{sym:"At", name:"Structure of the atom", color:"#1F5FD9"},
+  B:{sym:"Ec", name:"Elements, compounds & mixtures", color:"#0E8074"},
+  C:{sym:"Mn", name:"Metals & non-metals", color:"#B3541E"},
+  D:{sym:"Pt", name:"The Periodic Table", color:"#6B34C7"},
+  E:{sym:"Ng", name:"Noble gases & uses", color:"#B81E63"}
+};
+
+const QUESTIONS = _qz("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");
+
+const LETTERS=["A","B","C","D"];
+const $=id=>document.getElementById(id);
+let order=[], picks=[], locked=[];
+
+function build(){
+  const shuf=$("shuffle").checked;
+  order=QUESTIONS.map(()=> shuf ? [0,1,2,3].sort(()=>Math.random()-0.5) : [0,1,2,3]);
+  picks=QUESTIONS.map(()=>null);
+  locked=QUESTIONS.map(()=>false);
+  $("result").classList.add("hide");
+
+  let html="", last="";
+  QUESTIONS.forEach((q,i)=>{
+    const sec=SECTIONS[q.s];
+    if(q.s!==last){
+      last=q.s;
+      const n=QUESTIONS.filter(x=>x.s===q.s).length;
+      html+=`<div class="sechead"><span class="chip" style="background:${sec.color}">${sec.sym}</span>
+        <h2>${sec.name}<small>${n} questions</small></h2></div>`;
+    }
+    html+=`<section class="q" id="q${i}" style="--c:${sec.color}">
+      <div class="qn">${String(i+1).padStart(2,"0")}</div>
+      <p class="qt">${q.q}</p>
+      <ul class="opts">${order[i].map((real,shown)=>
+        `<li><button class="opt" data-q="${i}" data-s="${shown}" aria-pressed="false">
+          <span class="ltr">${LETTERS[shown]}</span><span>${q.o[real]}</span></button></li>`).join("")}
+      </ul>
+      <p class="why hide"></p>
+    </section>`;
+  });
+  $("paper").innerHTML=html;
+  $("paper").querySelectorAll(".opt").forEach(b=>{
+    b.onclick=()=>pick(+b.dataset.q, +b.dataset.s);
+  });
+  tally();
+}
+
+function right(i){ return picks[i]!==null && order[i][picks[i]]===QUESTIONS[i].a; }
+
+/* answer + explanation appear the moment an option is tapped */
+function pick(i,shown){
+  if(locked[i]) return;
+  picks[i]=shown; locked[i]=true;
+  const q=QUESTIONS[i], card=$("q"+i), ok=right(i);
+
+  card.classList.add(ok?"marked-ok":"marked-no");
+  card.querySelectorAll(".opt").forEach(b=>{
+    const sh=+b.dataset.s, real=order[i][sh];
+    b.disabled=true;
+    b.setAttribute("aria-pressed", sh===shown);
+    if(real===q.a) b.dataset.state="ok";
+    else if(sh===shown) b.dataset.state="no";
+  });
+
+  const why=card.querySelector(".why");
+  why.classList.remove("hide");
+  why.classList.add(ok?"ok":"no");
+  why.textContent=(ok ? "Correct. "
+    : "The answer is "+LETTERS[order[i].indexOf(q.a)]+". ") + q.w;
+
+  tally();
+  if(picks.every(p=>p!==null)) showResult();
+}
+
+function tally(){
+  const done=picks.filter(p=>p!==null).length;
+  const score=QUESTIONS.reduce((t,_,i)=>t+(right(i)?1:0),0);
+  $("count").textContent=done+" / "+QUESTIONS.length+"  ·  "+score+" correct";
+  $("fill").style.width=(done/QUESTIONS.length*100)+"%";
+}
+
+function showResult(){
+  const done=picks.filter(p=>p!==null).length;
+  if(!done){ alert("Answer at least one question first."); return; }
+  const score=QUESTIONS.reduce((t,_,i)=>t+(right(i)?1:0),0);
+  const pct=Math.round(score/QUESTIONS.length*100);
+  $("r-score").textContent=score;
+  $("r-pct").textContent=pct+"%";
+  $("r-grade").textContent=pct>=90?"Cemerlang":pct>=70?"Baik":pct>=50?"Memuaskan":"Keep going";
+  const name=$("who").value.trim();
+  $("r-line").textContent=(name?name+" scored ":"You scored ")+score+" out of "+QUESTIONS.length+
+    " ("+pct+"%)"+(done<QUESTIONS.length ? " — "+(QUESTIONS.length-done)+" still unanswered." : ".");
+
+  const t={};
+  QUESTIONS.forEach((q,i)=>{ t[q.s]=t[q.s]||{r:0,n:0}; t[q.s].n++; if(right(i)) t[q.s].r++; });
+  $("bars").innerHTML=Object.entries(SECTIONS).map(([k,s])=>{
+    const d=t[k], p=Math.round(d.r/d.n*100);
+    return `<div class="brow" title="${s.name}">
+      <span class="chip" style="background:${s.color};width:32px;height:32px;font-size:13px">${s.sym}</span>
+      <span class="btrack"><span class="bfill" style="width:${p}%;background:${s.color}"></span></span>
+      <span class="blbl">${d.r}/${d.n}</span></div>`;
+  }).join("");
+
+  $("result").classList.remove("hide");
+  $("result").scrollIntoView({block:"start"});
+}
+
+$("check").onclick=showResult;
+$("again").onclick=()=>{ build(); window.scrollTo({top:0}); };
+$("shuffle").onchange=build;
+build();
+</script>
+<script>/*qz-progress*/(function(){
+var ID="F1C6",TOTAL=40,KEY="quizhub-progress";
+function save(g,t){try{var s=JSON.parse(localStorage.getItem(KEY)||"{}"),c=s[ID];
+if(!c||(g/t)>(c.got/c.total)+1e-9){s[ID]={got:g,total:t,at:Date.now()};localStorage.setItem(KEY,JSON.stringify(s));}}catch(e){}}
+var SKIP=/dijawab|answered|attempted|remaining|baki|belum|left|unanswered|progress|kemajuan|of *\d/i;
+var HINT=/skor|score|markah|keputusan|result|betul|correct|jumlah|gred|grade|final/i;
+function strip(t){return t.replace(/[\(\[][^\)\]]{0,60}[\)\]]/g,function(m){return SKIP.test(m)?" ":m;});}
+function scan(){
+ if(!document.body)return;
+ var best=null,els=document.body.querySelectorAll("*");
+ for(var i=0;i<els.length;i++){
+  var el=els[i]; if(el.children.length>4)continue;
+  var raw=el.textContent||""; if(!raw||raw.length>260)continue;
+  var t=strip(raw);
+  var par=el.parentElement,ptxt=par?strip((par.textContent||"").slice(0,300)):"";
+  var idc=((el.id||"")+" "+String(el.className||"")+" "+(par?(par.id||"")+" "+String(par.className||""):""));
+  var idHint=HINT.test(idc);
+  var re=/(\d{1,3})\s*\/\s*(\d{1,3})/g,m;
+  while((m=re.exec(t))!==null){
+   var g=+m[1],tt=+m[2];
+   if(tt<3||g>tt)continue;
+   if(TOTAL!==null&&tt!==TOTAL)continue;
+   var win=t.slice(Math.max(0,m.index-45),m.index+m[0].length+45);
+   if(SKIP.test(win))continue;
+   var strong=/%/.test(win);
+   if(!(strong||HINT.test(win)||HINT.test(ptxt)||idHint))continue;
+   if(!best||(strong&&!best.s)||(strong===best.s&&g/tt>best.g/best.t))best={g:g,t:tt,s:strong};
+  }
+  if(TOTAL!==null){
+   var pm=t.match(/(\d{1,3})(?:\.\d+)?\s*%/);
+   if(pm&&(HINT.test(t)||HINT.test(ptxt)||idHint)){
+    var pc=+pm[1];
+    if(pc>=0&&pc<=100){var gg=Math.round(pc*TOTAL/100);
+     if(!best||(!best.s)||(best.s&&gg/TOTAL>best.g/best.t))best={g:gg,t:TOTAL,s:true};}
+   }
+  }
+ }
+ if(best)save(best.g,best.t);
+}
+var tm;function ping(){clearTimeout(tm);tm=setTimeout(scan,350);}
+document.addEventListener("click",ping,true);
+document.addEventListener("change",ping,true);
+if(window.MutationObserver)new MutationObserver(ping).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
+window.addEventListener("beforeunload",scan);
+})();</script>
+<script>/*qz-collect*/window.QZ_TOPICS={"id":"F1C6","subject":"Science F1","topics":["Structure of the atom","Elements, compounds & mixtures","Metals & non-metals","The Periodic Table","Noble gases & uses"]};</script>
+<script src="../collect.js"></script>
+</body>
+</html>

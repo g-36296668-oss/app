@@ -24,6 +24,7 @@ const ENDPOINT = "";
   if (!CFG) return;
 
   var SENT = false;
+  var TOUCHED = false;      // has the student actually interacted?
 
   function norm(s) {
     return String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
@@ -48,7 +49,7 @@ const ENDPOINT = "";
       var t = (el.textContent || "").replace(/\s+/g, " ");
       if (!t || t.length > 200) continue;
 
-      var f = t.match(/(\d{1,3})\s*\/\s*(\d{1,3})/);
+      var f = t.match(/(\d{1,3})\s*(?:\/|out of|out-of|daripada|drpd)\s*(\d{1,3})/i);
       if (!f) continue;
       var got = +f[1], total = +f[2];
       if (total < 3 || got > total) continue;
@@ -86,8 +87,11 @@ const ENDPOINT = "";
       for (var j = 0; j < els.length; j++) {
         var raw = els[j].textContent || "";
         if (raw.length > 260) continue;
-        if (norm(raw).indexOf(label) === -1) continue;
-        var m = raw.match(/(\d{1,3})\s*\/\s*(\d{1,3})/);
+        // some quizzes put the topic name in title="" and only show a symbol
+        var hay = norm(raw + " " + (els[j].getAttribute("title") || "") +
+                            " " + (els[j].getAttribute("aria-label") || ""));
+        if (hay.indexOf(label) === -1) continue;
+        var m = raw.match(/(\d{1,3})\s*(?:\/|out of|daripada)\s*(\d{1,3})/i);
         if (!m) continue;
         if (+m[1] > +m[2]) continue;
         if (!best || raw.length < best.len) best = { c: +m[1], t: +m[2], len: raw.length };
@@ -100,6 +104,7 @@ const ENDPOINT = "";
   }
 
   function gather() {
+    if (!TOUCHED) return null;                  // never report an untouched quiz
     var els = smallEls();
     var score = finalScore(els);
     if (!score) return null;                    // quiz not finished, or no clear score
@@ -135,6 +140,8 @@ const ENDPOINT = "";
   var timer;
   function ping() { clearTimeout(timer); timer = setTimeout(send, 800); }
 
+  document.addEventListener("click", function () { TOUCHED = true; }, true);
+  document.addEventListener("change", function () { TOUCHED = true; }, true);
   document.addEventListener("click", ping, true);
   if (window.MutationObserver) {
     new MutationObserver(ping).observe(document.documentElement,
