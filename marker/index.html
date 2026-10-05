@@ -153,7 +153,8 @@ const COL_W=21.5, LABEL_W=5, BUB_PITCH=4.4, BUB_R=1.9;
 const MARK_S=9, MARK_S_SMALL=6.5;   // BL is the small one -> tells us orientation
 const PAGE_PAD=3, QUIET=3.5;        // paper edge -> square, and square -> bubbles
 const ORIGIN=PAGE_PAD+MARK_S+QUIET; // top-left of the answer area
-const NAME_H=13;                    // name band, above the top squares
+const NAME_H=22;                    // name band (above the top squares) — holds the handwriting box
+const NB_TOP=5, NB_H=12, NB_LABEL=22; // name box: top offset, height, and label width (mm)
 const LETTERS=['A','B','C','D'];
 function gridShape(n){
   const blocks=Math.max(1,Math.ceil(n/Q_PER_BLOCK));
@@ -255,8 +256,10 @@ $('#keyText').addEventListener('input',e=>{
 function sheetHTML(){
   const n=sheetQ(), p=pageSize(n);
   let items='';
-  items+=`<div style="position:absolute;left:${ORIGIN}mm;top:${NAME_H*0.22}mm;font-size:4.2mm;line-height:6mm;font-weight:700;color:#000">Name:</div>`;
-  items+=`<div style="position:absolute;left:${ORIGIN+19}mm;top:${NAME_H*0.22+5.6}mm;width:${p.w-2*ORIGIN-19}mm;border-bottom:0.4mm solid #000"></div>`;
+  // Name box — a clear bordered field students write their name in by hand; the
+  // app crops this strip from each scan and shows/embeds it beside the score.
+  items+=`<div style="position:absolute;left:${ORIGIN}mm;top:${NB_TOP}mm;width:${p.w-2*ORIGIN}mm;height:${NB_H}mm;border:0.5mm solid #000;border-radius:1.2mm"></div>`;
+  items+=`<div style="position:absolute;left:${ORIGIN+2.5}mm;top:${NB_TOP+NB_H/2-3}mm;font-size:4mm;line-height:6mm;font-weight:700;color:#000">Name:</div>`;
   for(const m of markers(n))
     items+=`<div style="position:absolute;left:${m.cx-m.s/2}mm;top:${m.cy-m.s/2}mm;width:${m.s}mm;height:${m.s}mm;background:#000"></div>`;
   for(let q=0;q<n;q++){
@@ -534,7 +537,7 @@ function cropName(sheet,H,N){
   sheet.nameCrop=null; sheet.nameCanvas=null; sheet.nameCropAR=4;
   // Sample the writing area only: right of the printed "Name:" label and above
   // the printed rule, so neither ends up in the picture.
-  const p=pageSize(N), x0=ORIGIN+18, x1=p.w-ORIGIN, y0=1.0, y1=NAME_H*0.22+5.0;
+  const p=pageSize(N), x0=ORIGIN+NB_LABEL, x1=p.w-ORIGIN-2, y0=NB_TOP+1.5, y1=NB_TOP+NB_H-1.5;
   // Pull the strip through the homography pixel by pixel rather than taking a
   // bounding box around it. A photo is never perfectly square-on, and the
   // bounding box of a tilted strip reaches into the printed rule below it and
