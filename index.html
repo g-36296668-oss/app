@@ -693,16 +693,31 @@ document.getElementById("resetBtn").onclick = ()=>{
 };
 
 /* ── SPM countdown ───────────────────────────────
-   Official SPM 2026 timetable was not published yet when this
-   was written. Update the date below once KPM announces it. */
-const SPM_DATE = "2026-11-02";   // <-- edit me
-const SPM_ESTIMATE = true;       // set false once the date is official
+   Official KPM timetable: written papers 23 Nov – 17 Dec 2026.
+   Edit SPM_DATE each year when the new timetable is announced. */
+const SPM_DATE = "2026-11-23";   // first written paper
+const SPM_END  = "2026-12-17";   // last written paper
 (function(){
   const el = document.getElementById("countdown");
-  const days = Math.ceil((new Date(SPM_DATE) - new Date()) / 86400000);
-  if(!isFinite(days) || days < 0){ el.style.display = "none"; return; }
-  el.innerHTML = '📅 <b>'+days+'</b> days to SPM 2026 <span>'+
-    (SPM_ESTIMATE ? '(anggaran / estimated)' : '') + '</span>';
+  if(!el) return;
+  const day = 86400000;
+  const today = new Date(); today.setHours(0,0,0,0);
+  // "T00:00:00" forces local time — a bare date string is parsed as UTC,
+  // which shifts the count by a day in Malaysia (UTC+8).
+  const start = new Date(SPM_DATE + "T00:00:00");
+  const end   = new Date(SPM_END  + "T23:59:59");
+  const days = Math.ceil((start - today) / day);
+
+  if(days > 0){
+    const wk = Math.floor(days / 7);
+    el.innerHTML = '📅 <b>' + days + '</b> ' + (days === 1 ? 'day' : 'days') +
+      ' to SPM 2026 <span>' +
+      (wk >= 2 ? '· ' + wk + ' weeks · starts 23 Nov' : '· starts 23 Nov') + '</span>';
+  } else if(today <= end){
+    el.innerHTML = '📣 <b>SPM 2026 is on</b> <span>· all the best!</span>';
+  } else {
+    el.style.display = "none";
+  }
 })();
 
 // theme
