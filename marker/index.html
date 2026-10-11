@@ -92,6 +92,11 @@
       <div class="field" style="flex:1;min-width:260px"><label>Type your answers in order (e.g. ABCDA BCDAB …) or click them below — the number of questions follows what you enter</label>
         <input type="text" id="keyText" placeholder="ABCDA BCDAB ..."></div>
     </div>
+    <div class="row" style="margin-top:10px;align-items:center">
+      <button id="keySheetBtn" class="secondary" style="font-size:13px">📄 Scan key from a filled sheet</button>
+      <span class="hint" style="margin:0">Or fill a blank sheet with the correct answers and upload it — the key is read straight off the sheet, so numbering can never be mixed up.</span>
+    </div>
+    <input type="file" id="keySheetInput" accept="image/*" style="display:none">
     <div id="keyGrid"></div>
     <div class="hint" id="keyStatus"></div>
     <div class="hint" id="keyWarn" style="color:#b4530a"></div>
@@ -675,6 +680,37 @@ $('#sens').addEventListener('change',e=>{
 });
 $('#drop').onclick=()=>$('#fileInput').click();
 $('#fileInput').onchange=e=>{handleFiles(e.target.files); e.target.value='';};
+$('#keySheetBtn').onclick=()=>$('#keySheetInput').click();
+$('#keySheetInput').onchange=e=>{const f=e.target.files[0]; e.target.value=''; if(f) handleKeySheet(f);};
+// Read the answer key straight off a filled sheet. The key sheet and the student
+// sheets are read with the SAME bubble mapping, so comparing them is always
+// correct no matter which way the numbers run — no hand-typing, no order mix-ups.
+async function handleKeySheet(f){
+  if(f.type==='application/pdf'||/\.pdf$/i.test(f.name)){ alert('Please use a photo or scan (JPG/PNG) of the key sheet, not a PDF.'); return; }
+  setStatus('Reading answer-key sheet…');
+  try{
+    const img=await loadImage(f);
+    const sc=Math.min(1,MAXDIM/Math.max(img.width,img.height));
+    const c=document.createElement('canvas');
+    c.width=Math.round(img.width*sc); c.height=Math.round(img.height*sc);
+    c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+    const sheet={canvas:c,corners:null};
+    analyzeSheet(sheet);
+    setStatus('');
+    if(!sheet.cornersOK){ alert('Could not find the four black corner squares on the key sheet. Use a flatter, well-lit photo with all four corners in frame.'); return; }
+    let arr=(sheet.answers||[]).map(a=>a&&a.choice!=null?a.choice:null);
+    while(arr.length && arr[arr.length-1]==null) arr.pop();   // trailing blanks set the test length
+    if(!arr.length){ alert('No answers were detected on the key sheet. Make sure the bubbles are filled in dark.'); return; }
+    setKey(arr); syncKeyText();
+    const blanks=[]; arr.forEach((v,i)=>{ if(v==null) blanks.push(i+1); });
+    const multi=[]; (sheet.answers||[]).slice(0,arr.length).forEach((a,i)=>{ if(a&&a.flag==='multiple marks') multi.push(i+1); });
+    let warn='';
+    if(blanks.length) warn+='No answer detected for Q'+blanks.join(', Q')+'. ';
+    if(multi.length) warn+='More than one mark on Q'+multi.join(', Q')+'. ';
+    $('#keyWarn').textContent=warn?('⚠ '+warn+'Click the correct letter for those in the grid below.'):'';
+    $('#keyStatus').textContent='✓ Answer key read from the sheet — '+arr.length+' questions. Check it below, then upload the students’ sheets.';
+  }catch(err){ setStatus(''); alert('Could not read the key sheet: '+err.message); }
+}
 ['dragover','dragleave','drop'].forEach(ev=>$('#drop').addEventListener(ev,e=>{
   e.preventDefault();
   $('#drop').classList.toggle('over',ev==='dragover');
