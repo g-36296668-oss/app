@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kuiz KRS — Kadet Remaja Sekolah</title>
+<style>
+  :root{
+    --hijau:#0f6b3d; --hijau-muda:#e8f5ee; --merah:#c62828; --kuning:#f9a825;
+    --teks:#1c2321; --lembut:#6b7a72; --sempadan:#dde5e0; --putih:#fff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+    background:linear-gradient(160deg,#f4f8f5 0%,#eaf1ec 100%);
+    color:var(--teks);min-height:100vh;padding:20px 14px 60px;line-height:1.55;
+  }
+  .bekas{max-width:760px;margin:0 auto}
+
+  header{
+    background:var(--hijau);color:#fff;border-radius:16px;padding:24px 22px;
+    text-align:center;box-shadow:0 6px 20px rgba(15,107,61,.22)
+  }
+  header h1{font-size:1.55rem;letter-spacing:.3px}
+  header p{opacity:.9;font-size:.92rem;margin-top:6px}
+  .jalur{height:5px;border-radius:99px;margin-top:14px;
+    background:linear-gradient(90deg,var(--merah) 0 33%,var(--kuning) 33% 66%,#fff 66% 100%)}
+
+  .panel{background:var(--putih);border:1px solid var(--sempadan);border-radius:14px;
+    padding:18px;margin-top:16px;box-shadow:0 2px 10px rgba(0,0,0,.04)}
+
+  .statbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+  .stat{font-size:.85rem;color:var(--lembut);font-weight:600}
+  .stat b{color:var(--hijau);font-size:1.05rem}
+  .progres{height:8px;background:#e6ece8;border-radius:99px;overflow:hidden;margin-top:12px}
+  .progres i{display:block;height:100%;width:0;background:var(--hijau);transition:width .3s}
+
+  .tag{display:inline-block;background:var(--hijau-muda);color:var(--hijau);
+    font-size:.72rem;font-weight:700;letter-spacing:.6px;text-transform:uppercase;
+    padding:4px 10px;border-radius:99px;margin-bottom:10px}
+  .soalan{font-size:1.12rem;font-weight:650;margin-bottom:16px}
+
+  .pilihan{display:flex;flex-direction:column;gap:9px}
+  .pil{
+    display:flex;gap:11px;align-items:flex-start;text-align:left;width:100%;
+    background:#fbfdfc;border:1.6px solid var(--sempadan);border-radius:11px;
+    padding:12px 14px;font:inherit;font-size:.97rem;color:var(--teks);cursor:pointer;
+    transition:.15s
+  }
+  .pil:hover:not(:disabled){border-color:var(--hijau);background:var(--hijau-muda)}
+  .pil:disabled{cursor:default}
+  .huruf{flex:0 0 25px;height:25px;border-radius:50%;background:#e6ece8;color:var(--lembut);
+    display:grid;place-items:center;font-weight:700;font-size:.82rem}
+  .pil.betul{border-color:#2e7d32;background:#e8f5e9}
+  .pil.betul .huruf{background:#2e7d32;color:#fff}
+  .pil.salah{border-color:var(--merah);background:#fdecec}
+  .pil.salah .huruf{background:var(--merah);color:#fff}
+
+  .maklum{margin-top:14px;padding:13px 15px;border-radius:11px;font-size:.93rem;display:none}
+  .maklum.tunjuk{display:block}
+  .maklum.ok{background:#e8f5e9;border-left:4px solid #2e7d32}
+  .maklum.no{background:#fdecec;border-left:4px solid var(--merah)}
+  .maklum strong{display:block;margin-bottom:3px}
+
+  .kawalan{display:flex;gap:10px;margin-top:16px;justify-content:flex-end;flex-wrap:wrap}
+  button.btn{background:var(--hijau);color:#fff;border:0;border-radius:10px;
+    padding:11px 22px;font:inherit;font-weight:650;cursor:pointer;transition:.15s}
+  button.btn:hover{background:#0c5631}
+  button.btn.hantu{background:transparent;color:var(--hijau);border:1.6px solid var(--hijau)}
+  button.btn.hantu:hover{background:var(--hijau-muda)}
+  button.btn:disabled{opacity:.4;cursor:not-allowed}
+
+  #keputusan{display:none;text-align:center}
+  #keputusan.tunjuk{display:block}
+  .markah{font-size:3.2rem;font-weight:800;color:var(--hijau);line-height:1.1}
+  .gred{font-size:1.15rem;font-weight:700;margin:6px 0 4px}
+  .komen{color:var(--lembut);font-size:.95rem;margin-bottom:18px}
+  .semak{text-align:left;margin-top:20px;border-top:1px solid var(--sempadan);padding-top:16px}
+  .semak h3{font-size:1rem;margin-bottom:10px}
+  .item{font-size:.9rem;padding:9px 12px;border-radius:9px;margin-bottom:7px;background:#f7faf8;
+    border-left:4px solid #2e7d32}
+  .item.x{border-left-color:var(--merah)}
+  .item b{display:block;margin-bottom:3px}
+  .item span{color:var(--lembut)}
+  footer{text-align:center;color:var(--lembut);font-size:.78rem;margin-top:22px}
+</style>
+</head>
+<body>
+<div class="bekas">
+
+  <header>
+    <h1>Kuiz Kadet Remaja Sekolah</h1>
+    <p>30 soalan objektif &middot; Peringkat Sekolah Menengah</p>
+    <div class="jalur"></div>
+  </header>
+
+  <div class="panel" id="papanKuiz">
+    <div class="statbar">
+      <span class="stat">Soalan <b id="noSoalan">1</b> / 30</span>
+      <span class="stat">Markah <b id="skor">0</b></span>
+    </div>
+    <div class="progres"><i id="bar"></i></div>
+
+    <div style="margin-top:20px">
+      <span class="tag" id="tajukTag">Sejarah</span>
+      <div class="soalan" id="teksSoalan"></div>
+      <div class="pilihan" id="pilihan"></div>
+      <div class="maklum" id="maklum"></div>
+      <div class="kawalan">
+        <button class="btn" id="btnSeterusnya" disabled>Seterusnya &rarr;</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel" id="keputusan">
+    <div class="markah"><span id="akhirSkor">0</span>/30</div>
+    <div class="gred" id="gred"></div>
+    <div class="komen" id="komen"></div>
+    <div class="kawalan" style="justify-content:center">
+      <button class="btn" onclick="mulaSemula()">Cuba Lagi</button>
+      <button class="btn hantu" onclick="togolSemak()" id="btnSemak">Lihat Jawapan</button>
+    </div>
+    <div class="semak" id="semak" style="display:none">
+      <h3>Semakan Jawapan</h3>
+      <div id="senaraiSemak"></div>
+    </div>
+  </div>
+
+  <footer>Kuiz latihan KRS &middot; Rujuk buku panduan rasmi KRS/TKRS untuk maklumat lanjut</footer>
+</div>
+
+<script>
+const soalanSemua = [
+ {t:"Sejarah",s:"Siapakah pengasas Kadet Remaja Sekolah (KRS)?",p:["En. Wan Mohd Ariffin bin Wan Hussin","En. Muhammad Thani bin Sha'aban","Tan Sri Wan Mohd Zahid bin Wan Mohd Nordin","Ustaz Ahmad Farazilla bin Abdul Ghani"],j:1,e:"KRS diasaskan oleh En. Muhammad Thani bin Sha'aban pada 27 Jun 1987."},
+ {t:"Sejarah",s:"Di sekolah manakah KRS mula-mula diasaskan?",p:["SM Taman Tun Dr Ismail","SM Seri Titiwangsa","SM Raja Abdullah, Jalan Kepong","SM Agama Ma'ahad Hamidiah"],j:2,e:"KRS bermula di Sekolah Menengah Raja Abdullah, Jalan Kepong, Kuala Lumpur."},
+ {t:"Sejarah",s:"Apakah nama asal pasukan ini sebelum ditukar kepada KRS?",p:["Kadet Putera Islam Malaysia (KPIM)","Kadet Bersatu Malaysia","Pasukan Remaja Bersepadu","Briged Putera Sekolah"],j:0,e:"Nama asalnya ialah Kadet Putera Islam Malaysia (KPIM), kemudian Kadet Remaja Islam (KRIS) sebelum menjadi KRS."},
+ {t:"Sejarah",s:"Pada tahun berapakah pelancaran KRS peringkat kebangsaan diadakan?",p:["1987","1993","1995","1999"],j:2,e:"Pelancaran peringkat kebangsaan berlangsung pada 20 Jun 1995."},
+ {t:"Sejarah",s:"Siapakah Menteri Pendidikan yang melancarkan KRS peringkat kebangsaan pada tahun 1995?",p:["Dato' Seri Mohd Najib Tun Abdul Razak","Tun Dr Mahathir Mohamad","Dato' Sri Hishammuddin Hussein","Dato' Noh bin Omar"],j:0,e:"Pelancaran disempurnakan oleh Menteri Pendidikan ketika itu, Dato' Seri Mohd Najib Tun Abdul Razak."},
+ {t:"Sejarah",s:"Tunas Kadet Remaja Sekolah (TKRS) ditubuhkan khas untuk murid…",p:["Sekolah rendah","Tingkatan 6","Kolej matrikulasi","Sekolah teknik sahaja"],j:0,e:"TKRS (diasaskan 15 Mac 1999) ialah KRS di peringkat sekolah rendah."},
+ {t:"Cogan Kata",s:"Apakah cogan kata KRS/TKRS?",p:["Berani, Setia, Taat","Ilmu, Iman, Amal","Cergas, Cerdas, Berdisiplin","Bersatu Teguh, Bercerai Roboh"],j:1,e:"Cogan kata KRS/TKRS ialah 'Ilmu, Iman, Amal'."},
+ {t:"Cogan Kata",s:"Dalam cogan kata KRS, 'ILMU' membawa maksud…",p:["Asas keintelektualan dan keterampilan ahli","Kekuatan fizikal ahli","Ketaatan kepada pemimpin","Kemahiran berkawad"],j:0,e:"ILMU ialah asas keintelektualan dan keterampilan ahli KRS/TKRS."},
+ {t:"Logo",s:"Perisai pada logo KRS melambangkan…",p:["Kekayaan negara","Benteng ketahanan diri daripada gejala tidak sihat","Semangat kesukanan","Perpaduan kaum"],j:1,e:"Perisai melambangkan benteng ketahanan diri daripada gejala yang tidak sihat."},
+ {t:"Logo",s:"Bulan dan bintang pada logo KRS melambangkan…",p:["Kegiatan waktu malam","Agama Islam sebagai agama rasmi negara","Cita-cita yang tinggi","Perkhemahan tahunan"],j:1,e:"Bulan dan bintang melambangkan agama Islam sebagai agama rasmi Malaysia."},
+ {t:"Logo",s:"Dua tangkai padi bersilang pada logo KRS melambangkan…",p:["Hasil pertanian negara","Resmi padi — berilmu, berketrampilan, matang dan rasional","Dua peringkat keahlian","Kemakmuran ekonomi"],j:1,e:"Dua tangkai padi bersilang melambangkan resmi padi: berilmu, berketrampilan, matang dan rasional."},
+ {t:"Logo",s:"Warna merah pada logo KRS melambangkan…",p:["Kemarahan dan amaran","Keperwiraan dan sedia berjuang mempertahankan negara","Darah pengorbanan guru","Semangat sukan"],j:1,e:"Merah melambangkan keperwiraan dan kesediaan mempertahankan negara."},
+ {t:"Logo",s:"Warna putih pada logo KRS melambangkan…",p:["Keikhlasan serta kesucian","Kedamaian antarabangsa","Pakaian seragam rasmi","Kejujuran pemimpin sahaja"],j:0,e:"Putih melambangkan keikhlasan serta kesucian."},
+ {t:"Pangkat",s:"Apakah pangkat pertama yang boleh dicapai oleh seorang ahli kadet biasa?",p:["Sarjan","Koperal","Lans Koperal","Pegawai Waran"],j:2,e:"Kenaikan pangkat bermula dengan Lans Koperal, diikuti Koperal dan Sarjan."},
+ {t:"Pangkat",s:"Susunan pangkat yang betul dari rendah ke tinggi ialah…",p:["Koperal → Lans Koperal → Sarjan","Lans Koperal → Koperal → Sarjan","Sarjan → Koperal → Lans Koperal","Lans Koperal → Sarjan → Koperal"],j:1,e:"Urutannya: Lans Koperal → Koperal → Sarjan."},
+ {t:"Pangkat",s:"Berapa lamakah tempoh minimum seseorang perlu memegang sesuatu pangkat sebelum layak dinaikkan pangkat?",p:["1 bulan","3 bulan","6 bulan","2 tahun"],j:2,e:"Tempoh minimum ialah 6 bulan sebelum layak menduduki ujian kenaikan pangkat seterusnya."},
+ {t:"Organisasi",s:"Berapakah bilangan ahli dalam satu seksyen KRS/TKRS?",p:["8 orang","10 orang","12 orang","20 orang"],j:2,e:"Satu seksyen terdiri daripada 12 orang: 1 koperal, 1 lans koperal dan 10 ahli kadet."},
+ {t:"Organisasi",s:"Berapakah bilangan ahli dalam satu platun KRS/TKRS?",p:["24 orang","30 orang","38 orang","50 orang"],j:2,e:"Satu platun terdiri daripada 38 orang: 1 pegawai, 1 sarjan, 3 koperal, 3 lans koperal dan 30 ahli kadet."},
+ {t:"Kawad Kaki",s:"Arahan 'Ke kanan — pusing' memerlukan pusingan sebanyak…",p:["45 darjah","90 darjah","180 darjah","360 darjah"],j:1,e:"Pusingan ke kanan atau ke kiri ialah 90 darjah."},
+ {t:"Kawad Kaki",s:"Arahan 'Ke belakang — pusing' memerlukan pusingan sebanyak…",p:["90 darjah","135 darjah","180 darjah","270 darjah"],j:2,e:"Pusingan ke belakang ialah 180 darjah."},
+ {t:"Kawad Kaki",s:"Semasa kedudukan 'Sedia', kedudukan kaki yang betul ialah…",p:["Kedua-dua kaki rapat sepenuhnya","Tumit dirapatkan, hujung jari kaki dibuka membentuk sudut lebih kurang 30 darjah","Kaki dibuka seluas bahu","Sebelah kaki ke hadapan"],j:1,e:"Dalam kedudukan 'Sedia', tumit dirapatkan dan hujung jari kaki dibuka membentuk sudut lebih kurang 30 darjah."},
+ {t:"Kawad Kaki",s:"Dalam arahan kawad 'Ke kanan — PUSING', perkataan 'PUSING' dikenali sebagai…",p:["Perkataan amaran","Perkataan pelaksanaan","Perkataan hormat","Perkataan bersurai"],j:1,e:"'Ke kanan' ialah perkataan amaran manakala 'PUSING' ialah perkataan pelaksanaan."},
+ {t:"Kawad Kaki",s:"Apakah tujuan utama latihan kawad kaki dalam KRS?",p:["Melatih ahli menjadi askar profesional","Membentuk disiplin, ketangkasan dan semangat berpasukan","Menggantikan kelas Pendidikan Jasmani","Memenuhi masa kokurikulum sahaja"],j:1,e:"Kawad kaki bertujuan membentuk disiplin diri, ketangkasan, ketaatan arahan dan semangat berpasukan."},
+ {t:"Perkhemahan",s:"Simpulan 'buku sila' (reef knot) digunakan untuk…",p:["Menyambung dua utas tali yang sama besar","Mengikat tali pada tiang khemah","Menarik balak yang berat","Membuat tangga tali"],j:0,e:"Buku sila digunakan untuk menyambung dua utas tali yang sama saiz, juga lazim dipakai dalam pembalutan pertolongan cemas."},
+ {t:"Perkhemahan",s:"Ikatan 'balak' (timber hitch) paling sesuai digunakan untuk…",p:["Mengikat dua tali berlainan saiz","Mengikat dan menarik kayu balak","Mengikat lengan yang patah","Menyambung tali kasut"],j:1,e:"Ikatan balak digunakan untuk mengikat kayu balak sebelum ditarik atau diseret."},
+ {t:"Kompas",s:"Berapakah bacaan bearing bagi arah Utara pada kompas?",p:["0 darjah / 360 darjah","90 darjah","180 darjah","270 darjah"],j:0,e:"Arah Utara ialah 0 darjah (atau 360 darjah); Timur 90°, Selatan 180°, Barat 270°."},
+ {t:"Pertolongan Cemas",s:"Dalam prinsip DRSABC, huruf 'D' merujuk kepada…",p:["Doctor (Doktor)","Danger (Bahaya)","Dressing (Balutan)","Distance (Jarak)"],j:1,e:"'D' ialah Danger — pastikan kawasan selamat untuk penyelamat dan mangsa sebelum bertindak."},
+ {t:"Pertolongan Cemas",s:"Apakah nombor talian kecemasan di Malaysia?",p:["991","994","999","112 sahaja"],j:2,e:"999 ialah talian kecemasan utama Malaysia (ambulans, polis, bomba)."},
+ {t:"Pertolongan Cemas",s:"Tindakan pertama yang paling sesuai untuk luka yang berdarah banyak ialah…",p:["Membasuh luka dengan air panas","Menekan terus pada luka dengan kain bersih dan menaikkan anggota yang cedera","Menyapu ubat gigi pada luka","Membiarkan darah mengalir sehingga berhenti sendiri"],j:1,e:"Tekanan terus (direct pressure) dengan kain bersih dan menaikkan anggota yang cedera membantu menghentikan pendarahan."},
+ {t:"Pertolongan Cemas",s:"Rawatan awal yang betul bagi melecur ringan ialah…",p:["Menyapu minyak atau ubat gigi","Memecahkan gelembung air","Menyejukkan dengan air paip yang mengalir selama 10–20 minit","Membalut ketat dengan kain kering serta-merta"],j:2,e:"Sejukkan kawasan melecur dengan air mengalir 10–20 minit, kemudian tutup longgar dengan pembalut bersih. Jangan pecahkan gelembung."}
+];
+
+const soalan = soalanSemua;
+
+let indeks=0, skor=0, jawapanSaya=[];
+
+const el = id => document.getElementById(id);
+
+function papar(){
+  const q = soalan[indeks];
+  el('noSoalan').textContent = indeks+1;
+  el('skor').textContent = skor;
+  el('bar').style.width = ((indeks)/soalan.length*100)+'%';
+  el('tajukTag').textContent = q.t;
+  el('teksSoalan').textContent = (indeks+1)+". "+q.s;
+  el('maklum').className='maklum';
+  el('btnSeterusnya').disabled = true;
+  el('btnSeterusnya').textContent = (indeks === soalan.length-1) ? 'Lihat Keputusan' : 'Seterusnya →';
+
+  const kotak = el('pilihan');
+  kotak.innerHTML='';
+  q.p.forEach((teks,i)=>{
+    const b=document.createElement('button');
+    b.className='pil';
+    b.innerHTML='<span class="huruf">'+'ABCD'[i]+'</span><span>'+teks+'</span>';
+    b.onclick=()=>jawab(i,b);
+    kotak.appendChild(b);
+  });
+}
+
+function jawab(pilih,btn){
+  const q=soalan[indeks];
+  const butang=[...document.querySelectorAll('.pil')];
+  butang.forEach(b=>b.disabled=true);
+  const betul = pilih===q.j;
+  if(betul){ skor++; btn.classList.add('betul'); }
+  else{ btn.classList.add('salah'); butang[q.j].classList.add('betul'); }
+  jawapanSaya.push({soalan:q.s, pilih:q.p[pilih], betulTeks:q.p[q.j], ok:betul, e:q.e});
+
+  const m=el('maklum');
+  m.className='maklum tunjuk '+(betul?'ok':'no');
+  m.innerHTML='<strong>'+(betul?'✓ Betul!':'✗ Salah — jawapan: '+'ABCD'[q.j]+'. '+q.p[q.j])+'</strong>'+q.e;
+  el('skor').textContent=skor;
+  el('btnSeterusnya').disabled=false;
+}
+
+el('btnSeterusnya').onclick=()=>{
+  if(indeks < soalan.length-1){ indeks++; papar(); window.scrollTo({top:0,behavior:'smooth'}); }
+  else tamat();
+};
+
+function tamat(){
+  el('papanKuiz').style.display='none';
+  el('keputusan').classList.add('tunjuk');
+  el('akhirSkor').textContent=skor;
+  const pct = skor/soalan.length*100;
+  let g,k;
+  if(pct>=90){g='Cemerlang — Gred A';k='Hebat! Kamu benar-benar menguasai pengetahuan KRS.';}
+  else if(pct>=75){g='Baik — Gred B';k='Bagus! Ulang kaji sedikit lagi untuk sempurna.';}
+  else if(pct>=60){g='Sederhana — Gred C';k='Usaha yang baik. Semak semula bahagian yang tersilap.';}
+  else if(pct>=40){g='Lemah — Gred D';k='Perlu banyak ulang kaji. Jangan putus asa, cuba lagi!';}
+  else{g='Perlu Bimbingan — Gred E';k='Rujuk buku panduan KRS dan cuba kuiz ini semula.';}
+  el('gred').textContent=g;
+  el('komen').textContent=k;
+
+  const senarai=el('senaraiSemak');
+  senarai.innerHTML='';
+  jawapanSaya.forEach((a,i)=>{
+    const d=document.createElement('div');
+    d.className='item'+(a.ok?'':' x');
+    d.innerHTML='<b>'+(i+1)+'. '+a.soalan+'</b><span>'+
+      (a.ok?'✓ Jawapan kamu betul: ':'✗ Jawapan kamu: '+a.pilih+' &nbsp;|&nbsp; Jawapan betul: ')+
+      a.betulTeks+'<br>'+a.e+'</span>';
+    senarai.appendChild(d);
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function togolSemak(){
+  const s=el('semak');
+  const buka = s.style.display==='none';
+  s.style.display = buka?'block':'none';
+  el('btnSemak').textContent = buka?'Sembunyi Jawapan':'Lihat Jawapan';
+}
+
+function mulaSemula(){
+  indeks=0;skor=0;jawapanSaya=[];
+  el('semak').style.display='none';
+  el('btnSemak').textContent='Lihat Jawapan';
+  el('keputusan').classList.remove('tunjuk');
+  el('papanKuiz').style.display='block';
+  papar();window.scrollTo({top:0,behavior:'smooth'});
+}
+
+papar();
+</script>
+</body>
+</html>

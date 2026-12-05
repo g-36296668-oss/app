@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPM Physics Paper 2 — Marking Tool / Alat Pemarkahan</title>
+<style>
+:root{
+  --bg:#0f1420; --panel:#171d2b; --panel2:#1e2637; --line:#2b3548;
+  --txt:#e6ebf4; --dim:#94a3b8;
+  --good:#22c55e; --goodbg:#0d2a1a; --goodline:#1a5c38;
+  --bad:#f43f5e;  --badbg:#2c0f18;  --badline:#7a1e34;
+  --warn:#f59e0b; --warnbg:#2c2109; --warnline:#7a5510;
+  --acc:#38bdf8;  --accbg:#0c2434;  --accline:#155e75;
+  --pur:#a78bfa;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);
+  font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+header{padding:22px 20px 16px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#141b29,#0f1420);position:sticky;top:0;z-index:50}
+h1{margin:0 0 4px;font-size:20px;letter-spacing:-.3px}
+.sub{color:var(--dim);font-size:13px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+nav button{background:var(--panel2);color:var(--dim);border:1px solid var(--line);
+  padding:7px 13px;border-radius:999px;cursor:pointer;font-size:13px;font-weight:600}
+nav button:hover{color:var(--txt)}
+nav button.on{background:var(--acc);border-color:var(--acc);color:#05202e}
+#search{width:100%;margin-top:12px;padding:10px 14px;border-radius:10px;border:1px solid var(--line);
+  background:var(--panel);color:var(--txt);font-size:14px}
+#search::placeholder{color:#5b6780}
+main{padding:24px 20px 80px}
+section{display:none}
+section.on{display:block}
+h2{font-size:17px;margin:26px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+h2:first-child{margin-top:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0}
+.card h3{margin:0 0 8px;font-size:15px;color:#fff}
+.card .bm{color:var(--dim);font-size:12.5px;font-style:italic;margin:-4px 0 8px}
+.row{display:flex;gap:9px;align-items:flex-start;margin:6px 0;font-size:13.6px}
+.tag{flex:0 0 auto;font-size:10.5px;font-weight:800;letter-spacing:.4px;padding:2.5px 7px;border-radius:5px;margin-top:2px;white-space:nowrap}
+.t-must{background:var(--warnbg);color:var(--warn);border:1px solid var(--warnline)}
+.t-ok{background:var(--goodbg);color:var(--good);border:1px solid var(--goodline)}
+.t-no{background:var(--badbg);color:var(--bad);border:1px solid var(--badline)}
+.t-note{background:var(--accbg);color:var(--acc);border:1px solid var(--accline)}
+.t-m{background:#241b3d;color:var(--pur);border:1px solid #4c3a86}
+code{background:#0a0e17;padding:1px 6px;border-radius:4px;font-size:12.5px;color:#7dd3fc;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.kw{background:#143024;color:#6ee7b7;padding:1px 5px;border-radius:4px;font-weight:700}
+.no{background:#33121d;color:#fda4af;padding:1px 5px;border-radius:4px;text-decoration:line-through}
+.pill{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:var(--panel2);
+  border:1px solid var(--line);color:var(--dim);margin-left:8px;vertical-align:middle;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:10px}
+label.chk{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:8px;
+  background:var(--panel2);border:1px solid var(--line);margin:5px 0;cursor:pointer;font-size:13.6px}
+label.chk:hover{border-color:#3d4b66}
+label.chk input{margin-top:3px;accent-color:var(--good);flex:0 0 auto;width:16px;height:16px}
+label.chk.done{background:var(--goodbg);border-color:var(--goodline)}
+.mk{font-weight:800;color:var(--pur);flex:0 0 auto;font-size:12px;margin-top:2px;min-width:26px}
+.score{position:sticky;bottom:0;background:#0c111c;border-top:1px solid var(--line);
+  padding:11px 20px;font-size:14px;display:flex;justify-content:space-between;align-items:center;z-index:40}
+.score b{color:var(--good);font-size:17px}
+.btn{background:var(--panel2);border:1px solid var(--line);color:var(--dim);padding:6px 12px;
+  border-radius:8px;cursor:pointer;font-size:12.5px;font-weight:600}
+.btn:hover{color:var(--txt)}
+.hidden{display:none !important}
+.hitnote{color:var(--dim);font-size:12.5px;margin:8px 0}
+.big{background:linear-gradient(135deg,#1b2334,#141b29);border:1px solid #3b4a66}
+ul{margin:6px 0;padding-left:20px}li{margin:4px 0;font-size:13.6px}
+.warnbox{background:var(--warnbg);border:1px solid var(--warnline);border-radius:10px;padding:11px 14px;margin:10px 0;font-size:13.5px}
+.warnbox b{color:var(--warn)}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>SPM Physics Paper 2 — Marking Tool</h1>
+  <div class="sub">Alat semakan jawapan struktur &amp; esei · Based on the official 2025 marking scheme + 2024 examiner's answering-technique notes</div>
+  <nav>
+    <button class="on" data-s="rules">⚖️ Golden Rules</button>
+    <button data-s="traps">🚩 Top Traps</button>
+    <button data-s="topics">🔑 Keyword Bank</button>
+    <button data-s="essay">📝 Essay Formula</button>
+    <button data-s="q2025">📄 2025 Q-by-Q</button>
+    <button data-s="q2024">📄 2024 Q-by-Q</button>
+  </nav>
+  <input id="search" placeholder="🔍 Search any keyword… e.g. 'momentum', 'berkadar songsang', 'half-life', 'resultant'">
+</div></header>
+
+<main class="wrap">
+
+<!-- ================= RULES ================= -->
+<section id="rules" class="on">
+
+<h2>A. Calculation questions — the 5 rules that lose marks</h2>
+<div class="card big">
+  <div class="row"><span class="tag t-must">MUST</span><div><b>Write the formula in its ORIGINAL shape first</b>, then substitute. Do not jump straight to numbers.<br><span class="bm">Tunjuk formula asal → gantian → jawapan. M1 formula, M2 gantian, M3 jawapan + unit.</span></div></div>
+  <div class="row"><span class="tag t-must">MUST</span><div><b>Answer must carry a unit.</b> A correct number with no unit loses the final mark (M3).</div></div>
+  <div class="row"><span class="tag t-must">MUST</span><div><b>No fractions in the final answer.</b> Convert to decimal — the decimal point must be visible. <span class="bm">Tiada pecahan / mesti nampak d.p.</span></div></div>
+  <div class="row"><span class="tag t-must">MUST</span><div><b>Do not round off early.</b> Keep 4+ d.p. through the working; final answer minimum 2 d.p. (min 2 t.p.) unless told otherwise.</div></div>
+  <div class="row"><span class="tag t-must">MUST</span><div><b>Convert units before substituting</b> — e.g. 500 g → <code>0.5 kg</code> is itself worth M1 in 2025 Q6(d)(i). mA→A, µA→A, mm→m, cm→m.</div></div>
+  <div class="row"><span class="tag t-ok">GOOD NEWS</span><div><b>e.c.f. applies</b> (error carried forward). If part (ii) is wrong, part (iii) still scores full marks if you use your own wrong value correctly. <i>2025 Q10(a)(iii) states "e.c.f. a(ii)M3".</i></div></div>
+  <div class="row"><span class="tag t-ok">GOOD NEWS</span><div><b>If the question itself is faulty</b> (wrong constant, missing value) — <b>keep going</b>. Use any sensible number / follow the wrong number / wrong formula. <span class="no">Do NOT take an average</span> (the 2022 half-life trap).</div></div>
+  <div class="row"><span class="tag t-note">RANGE</span><div>A range of answers is usually accepted (2025 Q8(b): <code>11180.33 – 11181.38 m/s</code>). Small rounding differences are safe — <b>as long as you showed substitution.</b></div></div>
+</div>
+
+<h2>B. Structured questions (comparison type) — how marks are awarded</h2>
+<div class="card">
+  <div class="row"><span class="tag t-must">MUST</span><div><b>Compare BOTH cases, and name the diagram.</b> Write <span class="kw">"Diagram 6.1 &lt; Diagram 6.2"</span> — <span class="no">"6.1 &lt; 6.2"</span> alone was rejected in 2024 Q6.</div></div>
+  <div class="row"><span class="tag t-must">MUST</span><div><b>M1 must link to M2.</b> The characteristic and its consequence must connect logically. If the marker can't see the link, M2 dies with M1.</div></div>
+  <div class="row"><span class="tag t-no">REJECT</span><div><b>M1 and M2 must NOT be the same statement.</b> Stated explicitly in 2025 Q4(c) ("M1 dan M2 tidak boleh sama"), 2025 Q11(d) (M15 &amp; M16), 2024 Q8(iii). Repeating a point in different words = 1 mark, not 2.</div></div>
+  <div class="row"><span class="tag t-must">MUST</span><div><b>Two quantities = two separate sentences.</b> 2024 Q4: "I<sub>b</sub> and I<sub>c</sub> mesti 2 ayat" — if you combine them into one sentence, only ONE is marked.</div></div>
+  <div class="row"><span class="tag t-no">REJECT</span><div><b>Never repeat information already given in the question.</b> 2024 Q8(iii) rejected "lebih terang" because the question already said it. You must supply <i>new</i> physics.</div></div>
+  <div class="row"><span class="tag t-no">REJECT</span><div><b>Every comparison needs a PHYSICS QUANTITY.</b> <span class="no">"heavy pile"</span> → <span class="kw">"large mass of pile"</span>. <span class="no">"light turbine"</span> → <span class="kw">"low density of turbine"</span>. <span class="no">"strong spring"</span> → <span class="kw">"large spring constant"</span>.</div></div>
+  <div class="row"><span class="tag t-no">REJECT</span><div><b>"Berkadar songsang" / "inversely proportional" is dangerous.</b> Rejected in 2024 Q5 (diffraction), 2024 half-life, 2025 Q5(c)(i). Instead write the trend twice: <span class="kw">"the higher the …, the lower the …"</span>.<br><i>Exception: it IS accepted in 2025 Q11(c)(ii) for temperature–density and density–buoyant force.</i> When unsure, write the trend in words.</div></div>
+  <div class="row"><span class="tag t-no">REJECT</span><div><b>Don't state a relationship backwards.</b> 2024 nuclear: <span class="no">"tenaga ubah jadi cacat jisim"</span> → must be <span class="kw">"mass defect changes into nuclear energy"</span>.</div></div>
+  <div class="row"><span class="tag t-note">STYLE</span><div><b>Best comparison phrasing (2024 examiner):</b> <span class="kw">"the higher the X … the higher the Y"</span> / <span class="kw">"X increases … Y increases"</span>. Safe every time.</div></div>
+  <div class="row"><span class="tag t-note">STYLE</span><div><b>Answer in ONE language consistently.</b> The scheme rejected <span class="no">"siri"</span> while accepting "series", and rejected <span class="no">"kerintangan rendah"</span> while accepting "low resistance". Mixing BM into an English answer costs marks.</div></div>
+</div>
+
+<h2>C. Definition questions — the exact wording matters</h2>
+<div class="card">
+  <div class="row"><span class="tag t-must">MUST</span><div>A definition must contain <b>every element the scheme lists</b>. Missing one element = 0, not partial.</div></div>
+  <div class="row"><span class="tag t-note">CHECK</span><div>Look for these four ingredients: <b>(1) the quantity</b> (heat / force / pressure…), <b>(2) the condition</b> (per unit mass, per unit length, without change in temperature), <b>(3) the amount</b> (1 kg, 1 m, 1 K), <b>(4) the process</b> (boiling, raising temperature, complete circuit).</div></div>
+  <div class="row"><span class="tag t-no">REJECT</span><div>Symbols instead of words where the scheme says so: 2025 Q1(a) <span class="no">symbol "e"</span> → write <span class="kw">"photoelectron/electron"</span>. 2024 Q1(b) <span class="no">symbol "c"</span> → write it out.</div></div>
+</div>
+
+<h2>D. Drawing / graph questions</h2>
+<div class="card">
+  <div class="row"><span class="tag t-no">REJECT</span><div><b>No units on ray-diagram drawings</b> (2024 Q3).</div></div>
+  <div class="row"><span class="tag t-must">MUST</span><div><b>Rays must touch the middle line / principal axis</b> — a ray stopping short is rejected (2024 Q3). Label the direction with arrows.</div></div>
+  <div class="row"><span class="tag t-must">MUST</span><div><b>Force diagrams need direction arrows on EVERY force</b> — 2025 Q3(b) splits it: M1 = draw both T lines, M2 = draw both directions correctly. Drawing without arrows = half marks.</div></div>
+  <div class="row"><span class="tag t-must">MUST</span><div><b>Wavefronts:</b> minimum 2 lines, and the wavelength must clearly look the same for incident and reflected waves (or be labelled λ the same) — 2025 Q4(b).</div></div>
+</div>
+
+</section>
+
+<!-- ================= TRAPS ================= -->
+<section id="traps">
+<h2>The 12 mistakes that cost the most marks</h2>
+<div class="hitnote">Ranked by how often the examiners wrote "Rej:" next to them across 2024 &amp; 2025.</div>
+<div id="trapList"></div>
+</section>
+
+<!-- ================= TOPICS ================= -->
+<section id="topics">
+<h2>Keyword bank by topic — Bank kata kunci mengikut topik</h2>
+<div class="hitnote"><span class="tag t-must">MUST</span> = compulsory word, answer dies without it &nbsp;·&nbsp; <span class="tag t-ok">ACCEPT</span> = safe alternatives &nbsp;·&nbsp; <span class="tag t-no">REJECT</span> = scores zero</div>
+<div id="topicList"></div>
+</section>
+
+<!-- ================= ESSAY ================= -->
+<section id="essay">
+<h2>Section B/C essay (10 marks) — the fixed formula</h2>
+<div class="card big">
+<p style="font-size:14px;margin:2px 0 10px">Every "suggest modifications / choose the most suitable" essay is marked in <b>pairs</b>. The pattern never changes:</p>
+<ul>
+<li><b>M1</b> = a <i>characteristic / feature</i> of the object &nbsp;→&nbsp; <b>M2</b> = the <i>physics reason</i> for it</li>
+<li><b>M3</b> = characteristic 2 &nbsp;→&nbsp; <b>M4</b> = reason 2</li>
+<li><b>M5</b> → <b>M6</b>, &nbsp; <b>M7</b> → <b>M8</b> &nbsp;(four pairs = 8 marks)</li>
+<li><b>M9</b> = state your <b>CHOICE</b> (the letter: P / Q / R / L / Y)</li>
+<li><b>M10</b> = the <b>reason for the choice</b> — awarded only if your choice is consistent with the features you praised. This is <b>dependent marking</b>.</li>
+</ul>
+<div class="warnbox"><b>The scheme literally writes:</b> <code>M10: M1,M3,M5,M7 / M2,M4,M6,M8 / M1,M3,M6,M8…</code> — meaning your justification must repeat the characteristics AND/OR reasons you already gave. If you choose an option whose features you never praised, M9 and M10 both die.</div>
+</div>
+
+<div class="card">
+<h3>Scoring your own essay — the checklist</h3>
+<div class="row"><span class="tag t-must">1</span><div>Did I give <b>4 characteristics</b>, each with a <b>separate reason</b>? (Not 8 characteristics, not 8 reasons.)</div></div>
+<div class="row"><span class="tag t-must">2</span><div>Is every characteristic phrased with a <b>physics quantity</b>? (density, mass, spring constant, resistivity, half-life, specific heat capacity, thickness, s.w.g.)</div></div>
+<div class="row"><span class="tag t-must">3</span><div>Are the reason and the characteristic <b>different statements</b>? "Low density → light" is fine. "Low density → less dense" is 1 mark.</div></div>
+<div class="row"><span class="tag t-must">4</span><div>Did I write the <b>letter</b> of my choice explicitly (M9)?</div></div>
+<div class="row"><span class="tag t-must">5</span><div>Did I write a <b>separate justification paragraph</b> (M10) that lists the chosen option's features again?</div></div>
+<div class="row"><span class="tag t-no">6</span><div>Have I avoided <b>durability words</b>? <span class="no">tahan lasak / tahan lama / durable / lasting</span> were rejected repeatedly in 2024 — use <span class="kw">strong / does not tear / withstand high force/pressure</span> instead.</div></div>
+<div class="row"><span class="tag t-note">7</span><div>Some essays cap sub-parts: 2025 Q9(c) and Q11(b) say <b>"maximum 4 marks"</b> — writing 6 points there earns 4. Spend the time on part (d) instead.</div></div>
+</div>
+
+<div class="card">
+<h3>Universal essay word-bank (safe, high-scoring phrases)</h3>
+<div class="row"><span class="tag t-ok">MATERIAL</span><div>strong · does not break/tear · withstand high force/pressure/temperature · chemically inert · does not react with · not rust · heat resistant · water proof · opaque</div></div>
+<div class="row"><span class="tag t-ok">MASS</span><div>low density → light / low mass / low inertia / high acceleration / high rate of change of velocity</div></div>
+<div class="row"><span class="tag t-ok">MOTION</span><div>high momentum · large change of momentum · high rate of change of momentum · high impulse · large resultant force · high kinetic energy</div></div>
+<div class="row"><span class="tag t-ok">ELECTRIC</span><div>low resistivity → low resistance → high current → strong magnetic field → large force</div></div>
+<div class="row"><span class="tag t-ok">SIZE</span><div>large area → displace more air/water → higher buoyant force · small surface area → high pressure · thick → low resistance / high stiffness</div></div>
+<div class="row"><span class="tag t-ok">SPRING</span><div>large spring constant → large force · high elasticity · less stretch · maintain the shape</div></div>
+</div>
+</section>
+
+<!-- ================= QUESTIONS ================= -->
+<section id="q2025"><div id="q2025List"></div></section>
+<section id="q2024"><div id="q2024List"></div></section>
+
+</main>
+
+<div class="score" id="scorebar">
+  <span>Self-check score: <b id="scoreVal">0</b> <span id="scoreMax" style="color:var(--dim)"></span></span>
+  <button class="btn" onclick="resetAll()">Reset all ticks</button>
+</div>
+
+<script>
+/* ============================ DATA ============================ */
+
+const TRAPS = [
+{t:'Using a describing word instead of a PHYSICS QUANTITY',
+ d:'The single most common rejection. The examiner needs a measurable quantity.',
+ bad:['heavy pile','light turbine','strong spring','thick solenoid','kuat / tegar / rigid / hard','topi kukuh / plastik keras'],
+ good:['large mass of pile','low density of turbine','large spring constant','thick wire','low spring constant / less elastic','strong plastic / carbon fibre']},
+
+{t:'Saying "inversely proportional" / "berkadar songsang"',
+ d:'Rejected in diffraction, half-life, and transistor questions. Write the trend out in words instead.',
+ bad:['berkadar songsang','inversely proportional','berkadar terus'],
+ good:['the shorter the half-life, the higher the decay rate','when frequency decreases, wavelength increases','high resistance, low current']},
+
+{t:'Repeating the same idea for M1 and M2',
+ d:'"M1 dan M2 tidak boleh sama" appears in 2025 Q4(c), Q11(d) M15/M16, 2024 Q8(iii). Two marks need two different physics statements.',
+ bad:['M1: low density / M2: less dense','M1: strong / M2: not weak'],
+ good:['M1: low density / M2: light, low inertia, high acceleration','M1: strong / M2: does not tear, withstands high force']},
+
+{t:'Answering with something already stated in the question',
+ d:'2024 Q8(iii) rejected "lebih terang / brighter" because the question already said the lamp is brighter.',
+ bad:['brighter (when the question says brighter)','see the baby (Lihat bayi)'],
+ good:['high efficiency / less heat lost / high output power','scan tissue of foetus / detect internal organs']},
+
+{t:'Dropping the unit, or leaving a fraction',
+ d:'M3 in every calculation is "jawapan DAN unit yang betul". A bare number scores 0 for that mark.',
+ bad:['346.41','1/2 × 20 × 8','75'],
+ good:['346.41 N','1.13 × 10⁶ J','75 m']},
+
+{t:'Skipping the formula and going straight to numbers',
+ d:'M1 is almost always "rumus yang betul / nampak formula". Free mark thrown away.',
+ bad:['= 1500 × 0.1 / 2 = 75 m'],
+ good:['d = vt/2 → d = (1500)(0.1)/2 → d = 75 m']},
+
+{t:'Vague force words',
+ d:'Force questions have very tight vocabulary.',
+ bad:['gravity','reduce impact','menyerap hentakan / hentaman','F = 0','high power (in a momentum question)','pecutan tinggi (pile driver)'],
+ good:['gravitational force','reduce impulsive force / rate of change of momentum','absorb force / energy / impact','resultant force = 0 / net force = 0','high momentum / high impulse','high velocity']},
+
+{t:'Wrong definition of atmospheric pressure',
+ d:'2024 explicitly rejected the "force per unit area" wording here.',
+ bad:['force of air per unit area'],
+ good:['pressure caused by the WEIGHT of the air layer acting on the surface of the earth']},
+
+{t:'Confusing "accurate" with "precise"',
+ d:'2024 barometer question: only accuracy words score.',
+ bad:['precise','precision','sensitive','peka','kepersisan'],
+ good:['accurate','jitu','tepat','reading can be taken accurately']},
+
+{t:'Durability words in essays',
+ d:'Rejected across the whole 2024 barometer / safety-helmet essay.',
+ bad:['tahan lasak','tahan lama','durable','lasting','last longer'],
+ good:['strong','does not tear','does not break','withstand high force/pressure/compression']},
+
+{t:'Naming a choice but not justifying it (M9/M10)',
+ d:'Dependent marking — M10 is only awarded if the justification matches the features you praised.',
+ bad:['"I choose Q." (full stop)'],
+ good:['"I choose Q because it has low density (light), large spring constant (large force), thick wire (low resistance) and a strong magnetic field (big force)."']},
+
+{t:'Mixing BM and English in one answer',
+ d:'The scheme accepted "series" but rejected "siri"; accepted "low resistance" but rejected "kerintangan rendah".',
+ bad:['siri','kerintangan rendah','tebal / sangat tebal (for s.w.g.)'],
+ good:['series','low resistance','low s.w.g.']}
+];
+
+const TOPICS = [
+{n:'1. Force & Motion — Daya & Gerakan',
+ e:[
+ {q:'Force in equilibrium (2025 Q3a)',
+  must:['<b>Resultant / net</b> force = zero','"The forces acting on the object produce <b>zero resultant force</b>" · F<sub>net</sub> = 0'],
+  ok:['zero resultant force','net force = 0','F net = 0'],
+  no:['F = 0','zero acceleration','uniform velocity','stationary'],
+  note:'The word RESULTANT/NET is compulsory. "F = 0" alone is rejected.'},
+ {q:'Resolution of forces (2025 Q3c)',
+  must:['M1 equation, M2 substitution, M3 answer + unit'],
+  ok:['2T cos30 = W','T sin30 + T sin30 = 600','T/sin30 = W/sin120 (Lami)'],
+  no:['answer without unit','answer to fewer than 2 d.p.'],
+  note:'346.41 N accepted; 346.42 N accepted if you used cos30 = 0.866.'},
+ {q:'Momentum & inertia (2025 Q9c, 2024 pile driver)',
+  must:['<b>Big mass</b> (not "heavy mass")','high inertia · large momentum · momentum = mass × velocity'],
+  ok:['large momentum','high inertia','momentum directly proportional to mass','large forward force','large backward/frictional force'],
+  no:['heavy mass','high power','pecutan tinggi','menghentam dengan lebih kuat'],
+  note:'2025 Q9(c) caps at maximum 4 marks.'},
+ {q:'Impulse & impulsive force (2024 safety helmet)',
+  must:['<b>Impulsive force</b> (never just "impact")','<b>Extend impact / contact time</b>'],
+  ok:['soft material inside','extend impact time','absorb force/energy/impact','reduce impulsive force','reduce rate of change of momentum','impulsive force is inversely proportional to impact time'],
+  no:['reduce impact','menyerap hentakan','menyerap hentaman','topi kukuh','plastik keras'],
+  note:'Careful — "when impact time increases, impulsive force decreases" is treated as M2+M5 already, not a new mark.'},
+ {q:'Aerodynamics / vehicle essay (2025 Q9d)',
+  must:['Aerodynamic shape → reduce air resistance'],
+  ok:['reduce air resistance / drag / friction','reduce backward force','larger forward resultant force','larger acceleration','high rate of change of velocity'],
+  no:['more further','faster'],
+  note:''}
+ ]},
+
+{n:'2. Pressure & Archimedes — Tekanan & Keapungan',
+ e:[
+ {q:'Atmospheric pressure definition (2024)',
+  must:['<b>Weight</b> of the air layer','acting on the <b>surface of the earth</b>'],
+  ok:['pressure caused by weight of air layer acting on the surface of earth'],
+  no:['force of air per unit area'],
+  note:''},
+ {q:'Mercury in a barometer (2024)',
+  must:['high <b>density</b>','high cohesive / low adhesive force'],
+  ok:['high density','high cohesive force','low adhesive force','opaque','short barometer','does not wet the glass wall','reading can be taken accurately','accurate / jitu / tepat'],
+  no:['precise','precision','sensitive','peka','kepersisan'],
+  note:''},
+ {q:'Barometer parts essay (2024)',
+  must:['pair each part with its physics reason'],
+  ok:['leather bag → strong / not tear / withstand force/pressure/compression','brass protector tube → protect the glass, strong, does not break','ivory or steel pointer → does not react with mercury, not rust, chemically inert','thermometer → measure temperature / determine pressure at different temperature'],
+  no:['tahan lasak','tahan lama','durable','lasting'],
+  note:'M9 = choice Q. M10 = restate M1,3,5,7 / M2,4,6,8.'},
+ {q:'Buoyant force / sky lantern (2025 Q11)',
+  must:['<b>Buoyant force / upthrust</b>','F = ρgV (no need to define symbols)'],
+  ok:['temperature of air inside is high','density of air inside is low','buoyant force is produced','buoyant force is greater than the weight','resultant force acts upwards','high temperature → low density (inversely proportional ACCEPTED here)','low density → high buoyant force'],
+  no:['naming only the effect without the quantity'],
+  note:'Part (b) is capped at maximum 4 marks. Archimedes is the named principle in (a).'},
+ {q:'Hot-air balloon essay (2025 Q11d)',
+  must:['balloon material + density + elasticity + thickness + size, burner, fuel, basket'],
+  ok:['nylon/polyester/synthetic fibre → strong, not tear, heat resistant, low density, water proof, withstand high temperature','low density balloon → light / low mass','high elasticity → less stretch, maintain shape, not tear','thick balloon → less stretch / not tear','large balloon → displace more air, high buoyant force, high resultant force','more burners → high temperature, low density air, hot fast','LPG / propane / butane → high rate of combustion, complete combustion','rattan / carbon fibre / aluminium basket → low density, light, absorb impact, strong, support big mass','parachute valve → release hot air, reduce temperature, increase density','soft material under the basket → increase collision time, decrease impulsive force'],
+  no:['hot easily','More efficient','M15 and M16 being the same statement'],
+  note:''},
+ {q:'Pressure & surface area (2024 pile driver)',
+  must:['sharp/pointed tip → <b>high pressure</b>, small surface area'],
+  ok:['produce high pressure','small surface area','pile goes in deeper'],
+  no:['push in the pile'],
+  note:''}
+ ]},
+
+{n:'3. Heat — Haba',
+ e:[
+ {q:'Specific heat capacity definition (2024 Q1)',
+  must:['the amount of <b>HEAT</b> energy','raise/change the temperature','of <b>1 kg</b>','by <b>1 °C / 1 K</b>'],
+  ok:['amount of heat energy required to raise the temperature of 1 kg of a substance by 1 °C'],
+  no:['amount of energy (without "heat")','heat capacity','symbol c alone'],
+  note:''},
+ {q:'Land & sea breeze (2024 Q1c)',
+  must:['<b>Sea breeze</b>','specific heat capacity of land is SMALLER than sea water'],
+  ok:['sea breeze','specific heat capacity of land is smaller'],
+  no:['ocean breeze','perolakan / convection','kenaikan suhu darat lebih cepat'],
+  note:''},
+ {q:'Specific latent heat of vaporisation (2025 Q6a)',
+  must:['heat <b>absorbed</b> (or released)','to <b>boil</b> liquid to gas (or condense gas to liquid)','<b>1 kg</b>','<b>without change in temperature</b> / at constant temperature'],
+  ok:['heat absorbed / required / needed, boiling liquid to gas, 1 kg, at constant temperature','heat released / dissipated / lost, condensation, gas to liquid, 1 kg, at fixed temperature'],
+  no:['omitting "without change in temperature"','omitting "1 kg"'],
+  note:'All four ingredients required.'},
+ {q:'Latent heat calculation (2025 Q6d)',
+  must:['<b>Convert g → kg first</b> (this is M1 on its own)'],
+  ok:['0.5 kg → (0.5)(2.26 × 10⁶) → 1.13 × 10⁶ J'],
+  no:['leaving the mass in grams','answer without J'],
+  note:''}
+ ]},
+
+{n:'4. Light & Optics — Cahaya',
+ e:[
+ {q:'Lens type (2025 Q2a — note the change from 2024!)',
+  must:['<b>Convex</b> lens or <b>Converging</b>'],
+  ok:['Convex (lens)','Converging'],
+  no:['Converge','positif / positive'],
+  note:'⚠️ 2024 accepted "converge/positive"; the 2025 scheme REJECTED them. Always write the full word "converging" or "convex".'},
+ {q:'Image characteristics (2025 Q2b)',
+  must:['<b>Virtual</b> and <b>Upright</b> — two separate marks'],
+  ok:['virtual, upright'],
+  no:['only one of the two'],
+  note:''},
+ {q:'Lens formula (2025 Q2c)',
+  must:['1/f = 1/u + 1/v shown, then substitution, then answer + unit'],
+  ok:['−10 cm'],
+  no:['answer without the minus sign','answer without cm'],
+  note:''},
+ {q:'Ray diagram (2024 Q3)',
+  must:['rays must <b>touch the middle line</b>'],
+  ok:['decreases (berkurang)','diminished / small / shrink / dikecilkan / mengecut'],
+  no:['pantulan (reflection)','units written on the drawing','fraction answers','kecut'],
+  note:''}
+ ]},
+
+{n:'5. Waves — Gelombang',
+ e:[
+ {q:'Diffraction (2024 Q5)',
+  must:['spell the noun <b>Diffraction</b>'],
+  ok:['Diffraction','Difraction (BOD)'],
+  no:['diffract','diffracted','penyebaran (not a physical quantity)','berkadar songsang','belau jauh'],
+  note:'Best phrasing: "increases … increases".'},
+ {q:'Sound heard further away (2024 Q5)',
+  must:['M1 <b>decrease the frequency</b> of sound → M2 <b>wavelength increases</b> → diffract more'],
+  ok:['energy decreases','energy spread / damping','frequency decreases','wavelength increases','diffract more'],
+  no:['answers with no mention of energy','wave spread more (with no energy statement)'],
+  note:''},
+ {q:'Wave type & ultrasound (2025 Q4)',
+  must:['Longitudinal / mechanical / progressive wave'],
+  ok:['M1: high frequency / high energy / short wavelength / high amplitude / high intensity','M2: can propagate further / less diffraction / increase resolution / increase image quality / less energy loss'],
+  no:['Kuasa penembusan tinggi (high penetrating power)','Clearer image','M1 and M2 being the same'],
+  note:'Uses: scan tissue of foetus, image internal organs, break kidney stones, teeth scaling, detect tumour. REJECT "Lihat bayi".'},
+ {q:'Wavefront drawing (2025 Q4b)',
+  must:['minimum <b>2 wavefront lines</b>','wavelength must look equal for incident and reflected (or label λ the same)'],
+  ok:['dashed or solid lines'],
+  no:['a single line','visibly unequal wavelengths with no λ label'],
+  note:''},
+ {q:'Ultrasound depth (2025 Q4d)',
+  must:['<b>d = vt / 2</b> — the ÷2 is essential'],
+  ok:['(1500 × 0.1)/2 = 75 m'],
+  no:['forgetting to halve','no unit'],
+  note:''}
+ ]},
+
+{n:'6. Electricity — Keelektrikan',
+ e:[
+ {q:'e.m.f. definition (2024 Q8)',
+  must:['<b>energy supplied / work done</b> by an electrical source','to move <b>one coulomb</b> of charge','in a <b>complete circuit</b>'],
+  ok:['E = I(R + r) with correct symbols'],
+  no:['omitting "complete circuit"','answer x without unit'],
+  note:''},
+ {q:'Resistivity (2025 Q10a)',
+  must:['resistance of a conductor of <b>unit length</b> / 1 m length','ability of a conductor to <b>oppose the flow of current</b>'],
+  ok:['A = πr², then ρl/A, then answer in Ω to min 2 s.f.'],
+  no:['using diameter instead of radius','forgetting to convert mm → m'],
+  note:'e.c.f. is allowed into the power calculation that follows.'},
+ {q:'Cell arrangement (2024 Q8)',
+  must:['<b>series</b> (in English) → higher e.m.f. → higher current'],
+  ok:['series','e.m.f. increases','high voltage','high current','more energy'],
+  no:['siri','kuasa bertambah'],
+  note:''},
+ {q:'Efficient lamp (2024 Q8iii)',
+  must:['<b>LED</b>'],
+  ok:['reduce energy lost','high efficiency','reduce power lost','less heat','high output power','high intensity of light','save energy/electricity'],
+  no:['lebih terang (already in the question)','last longer','reduce voltage lost','M1 and M2 being the same'],
+  note:''},
+ {q:'Power formula derivation (2025 Q10b)',
+  must:['Q = E/V and Q = It shown, then combined'],
+  ok:['P = VIt/t → P = VI → P = (V/R)(V) = V²/R'],
+  no:['stating P = V²/R with no derivation'],
+  note:''}
+ ]},
+
+{n:'7. Electromagnetism — Keelektromagnetan',
+ e:[
+ {q:'Motor effect (2025 Q7)',
+  must:["Fleming's <b>Left Hand</b> rule (or Right Hand palm rule)"],
+  ok:['Electrical energy → kinetic energy','Chemical → electrical → kinetic (BOD)','Electrical → mechanical (BOD)'],
+  no:['naming the wrong hand'],
+  note:''},
+ {q:'Catapult field (2024 Q6, 2025 Q7d)',
+  must:['the words <b>MAGNETIC FIELD</b> must appear'],
+  ok:['resultant magnetic field produced from the interaction between the magnetic field of the current-carrying conductor and the permanent magnetic field','paduan / bersih / interaksi / saling tindak','strong catapult field','high force'],
+  no:['combination / gabungan','magnet sementara','Region','omitting "magnetic field"'],
+  note:'In SPM, magnetic field = magnetic flux is accepted.'},
+ {q:'a.c. in a motor (2024 Q6)',
+  must:['direction of force is <b>reversed periodically</b>'],
+  ok:['vibrate / shaking / does not rotate','static / not moving / stationary (BOD)','force direction constantly changes / keeps changing'],
+  no:['kekal pada keadaan asal','berkadar terus'],
+  note:''},
+ {q:'Wire choice (2025 Q7e)',
+  must:['<b>Copper</b>','<b>Low s.w.g.</b> (thicker wire) — not "thick"'],
+  ok:['low resistance','low resistivity','high current','high force','high strength of magnetic field'],
+  no:['Tebal / sangat tebal','kerintangan rendah (BM in an English answer)'],
+  note:''},
+ {q:'Transformer / generator essay (2025 Q9d, 2024 nuclear)',
+  must:['a.c. → changing magnetic field → induced e.m.f.'],
+  ok:['alternating current','potential difference can be increased/reduced','changing magnetic field','produce output voltage / induced e.m.f.','thick wire → low resistance','copper / low resistivity wire','big turbine → cut more magnetic flux → more change of flux → higher e.m.f.','more turns of solenoid → cut more flux'],
+  no:['thick solenoid (must be thick WIRE)','light turbine (must be LOW DENSITY turbine)'],
+  note:''}
+ ]},
+
+{n:'8. Electronics — Transistor & LDR',
+ e:[
+ {q:'LDR / transistor circuit (2025 Q5, 2024 Q4)',
+  must:['5 linked steps: R of LDR increases → base voltage increases → I<sub>b</sub> flows → transistor turns on → I<sub>c</sub> high'],
+  ok:['V_B > V_BE','I_b flows / not zero','transistor turn on / activated','I_c high / flows','bertambah / increase (BOD)','hidup switch (BOD)'],
+  no:['combining I_b and I_c into one sentence','Inversely proportional (2025 Q5c i)'],
+  note:'⚠️ I_b and I_c MUST be two separate sentences. If combined, only one is marked.'},
+ {q:'Current gain (2025 Q5d)',
+  must:['convert both currents to the same unit before dividing'],
+  ok:['60 mA / 100 µA = 60×10⁻³ / 100×10⁻⁶ = 600'],
+  no:['mixing mA with µA'],
+  note:''},
+ {q:'Swapping components (2025 Q5e)',
+  must:['the word <b>interchange / exchange / swap</b>'],
+  ok:['Interchange the position of P and Q','Swap','Mutual replacement','P at the bottom, Q at the top'],
+  no:['Terbalikkan kedudukan P dan Q','Ubah P dan Q','Change P and Q','Ganti / terbalik / songsang'],
+  note:'A very tight vocabulary — "change" is NOT accepted, only "interchange/exchange/swap".'},
+ {q:'Potential divider (2024 Q4)',
+  must:['show the formula shape, correct substitution, answer + unit'],
+  ok:['50/60 × 18 = 15 V','18/60000 = 0.3 A'],
+  no:['no working shown'],
+  note:''}
+ ]},
+
+{n:'9. Nuclear — Nuklear',
+ e:[
+ {q:'Half-life definition (2024)',
+  must:['the <b>time taken</b>','for the number of nuclei / mass / activity','to <b>decay to half</b> of its <b>initial value</b>'],
+  ok:['number of nucleus / mass / activity'],
+  no:['omitting "initial value"'],
+  note:''},
+ {q:'Half-life comparison (2024)',
+  must:['half-life of X is <b>greater/longer</b> than Y','decay rate of X is <b>lower</b> than Y'],
+  ok:['number of original nuclei is the same for both','the number of original nuclei is not affected by half-life','the shorter the half-life, the higher the decay rate'],
+  no:['half-life fast','decay rate faster / slower','kadar reputan lebih singkat','bilangan asal seragam / uniform','berkadar songsang'],
+  note:'"Fast/slow" cannot describe a half-life — only long/short.'},
+ {q:'Mass defect (2024)',
+  must:['<b>mass defect</b> = total mass before − total mass after','<b>E = mc²</b> / Einstein\'s mass-energy equivalence'],
+  ok:['total mass before is greater','mass loss / mass reduce','mass defect changes to nuclear energy','mass and energy are interchangeable'],
+  no:['tenaga ubah jadi cacat jisim (backwards!)'],
+  note:''},
+ {q:'Nuclear reactor essay (2024)',
+  must:['pair each component with its physics reason'],
+  ok:['thick reactor wall → avoid leakage of radiation','long half-life → not replaced frequently / long lasting','solid radioisotope → easy to handle/carry, does not spill','uranium-235/236 → longer half-life, fission occurs, chain reaction occurs','boron / cadmium control rod → absorb excess neutrons, control the chain reaction','graphite / heavy water moderator → slow down fast-moving neutrons','water coolant → absorb heat, high specific heat capacity, prevent overheating','low density turbine → smaller inertia, light, small mass'],
+  no:['elak sinaran terbebas','elak sinaran nuklear','kadar reputan rendah','tidak mudah mereput','lambat mereput','mudah alih / portable','melambatkan tindak balas neutron','suhu lambat air','menyejukkan reaktor','light turbine'],
+  note:''}
+ ]},
+
+{n:'10. Quantum — Fizik Kuantum',
+ e:[
+ {q:'Photoelectric effect (2025 Q1)',
+  must:['write the word <b>photoelectron / electron</b> in full'],
+  ok:['frequency of light ≥ threshold frequency','f > f₀ / f ≥ f₀ / f = f₀','overcome threshold frequency (BOD)','high / increase','more photoelectrons / electrons / photons'],
+  no:['symbol e alone'],
+  note:''}
+ ]},
+
+{n:'11. Gravitation & Space — Graviti & Angkasa',
+ e:[
+ {q:'Gravitational field strength (2025 Q8a)',
+  must:['<b>gravitational FORCE</b> per unit mass (or weight per mass)'],
+  ok:['F/m or W/m — but you must define the symbols'],
+  no:['Tarikan graviti per jisim','Gravitational pull per mass'],
+  note:'"Pull/tarikan" is rejected — use "force".'},
+ {q:'Escape velocity (2025 Q8b)',
+  must:['v = √(2GM/R) with correct substitution'],
+  ok:['11181.38 m/s','1.12 × 10⁴ m/s','range 11180.33 – 11181.38 m/s'],
+  no:['no unit','fewer than 2 d.p.'],
+  note:''},
+ {q:'Rocket design (2025 Q8c)',
+  must:['every reason must be a physics quantity, not "speed"'],
+  ok:['high thrust/force','high acceleration','high rate of change of velocity','high rate of change of momentum','large momentum','high impulse','high energy / work','low inertia','high mass of exhaust gas','high power (BOD)'],
+  no:['high speed','force required low'],
+  note:'⚠️ "Speed" is rejected throughout this question. Always say VELOCITY.'},
+ {q:'Satellite orbits (2024 Q7)',
+  must:['<b>Gravitational force</b> = <b>Centripetal force</b>','geostationary reasons'],
+  ok:['always in the same geographical position','moves around the earth in the same direction as the earth\'s rotation','orbital period 24 hours','orbital period = earth\'s rotation period'],
+  no:['gravity','using the mass of the earth when it is not given'],
+  note:'2024 note: "NO MASS OF EARTH" — the question omitted it; you still had to continue.'}
+ ]}
+];
+
+const Q2025 = [
+{n:'Question 1 — Photoelectric effect', m:4, p:[
+ {k:'(a)',t:'Photoelectron / electron',x:'REJECT: symbol e'},
+ {k:'(b)',t:'Frequency of light ≥ / = / > threshold frequency',x:'BOD: "overcome threshold frequency"'},
+ {k:'(c)(i)',t:'High / increase / seerti',x:''},
+ {k:'(c)(ii)',t:'More photoelectrons / electrons / photons',x:''}]},
+{n:'Question 2 — Lens', m:5, p:[
+ {k:'(a)',t:'Convex (lens) / Converging',x:'⚠️ REJECT: "Converge" or "positif"'},
+ {k:'(b) M1',t:'Virtual',x:''},
+ {k:'(b) M2',t:'Upright',x:''},
+ {k:'(c) M1',t:'Correct substitution into 1/10 = 1/5 + 1/v',x:''},
+ {k:'(c) M2',t:'−10 cm — answer AND unit',x:''}]},
+{n:'Question 3 — Force in equilibrium', m:6, p:[
+ {k:'(a)',t:'Forces produce ZERO RESULTANT / NET force',x:'REJECT: F=0, zero acceleration, uniform velocity, stationary'},
+ {k:'(b) M1',t:'Draw 2 lines showing T at both arms',x:''},
+ {k:'(b) M2',t:'Draw the direction of force for both T correctly',x:''},
+ {k:'(c) M1',t:'State the equation, e.g. 2T cos30 = W',x:''},
+ {k:'(c) M2',t:'Correct substitution: 2T cos30 = 600',x:''},
+ {k:'(c) M3',t:'346.41 N (min 2 d.p.) — with unit',x:'346.42 N accepted if cos30 = 0.866 used'}]},
+{n:'Question 4 — Waves / ultrasound', m:9, p:[
+ {k:'(a)',t:'Longitudinal / mechanical / progressive wave',x:''},
+ {k:'(b) M1',t:'Correct wavefront shape, minimum 2 lines',x:'Dashed or solid both accepted'},
+ {k:'(b) M2',t:'Wavelength appears equal for incident & reflected (or λ labelled the same)',x:''},
+ {k:'(c) M1',t:'High frequency / high energy / short wavelength / high amplitude / high intensity',x:''},
+ {k:'(c) M2',t:'Can propagate further / less diffraction / increase resolution / less energy loss',x:'⚠️ M1 and M2 must NOT be the same. REJECT "kuasa penembusan tinggi", "clearer image"'},
+ {k:'(d) M1',t:'Formula d = vt/2',x:''},
+ {k:'(d) M2',t:'Substitution (1500 × 0.1)/2',x:''},
+ {k:'(d) M3',t:'75 m — with unit',x:''},
+ {k:'(e)',t:'Scan foetus / internal organ / break kidney stone / teeth scaling / tumour',x:'REJECT: "Lihat bayi"'}]},
+{n:'Question 5 — Transistor & LDR', m:9, p:[
+ {k:'(a)',t:'Light Dependent Resistor / LDR',x:''},
+ {k:'(b)(i)',t:'5.1 < / 5.2 > (or vice versa)',x:''},
+ {k:'(b)(ii)',t:'5.1 > / 5.2 < , or "5.1 flows, 5.2 does not flow"',x:''},
+ {k:'(b)(iii)',t:'5.1 > / 5.2 < , or "5.1 flows, 5.2 does not flow"',x:''},
+ {k:'(c)(i)',t:'High, low / current flows, resistance low',x:'REJECT: "Inversely proportional"'},
+ {k:'(c)(ii)',t:'Flow, flow / High, high / small change in I_B, big change in I_C / I_C ∝ I_B',x:''},
+ {k:'(d) M1',t:'Correct substitution 60 mA / 100 µA (same units)',x:''},
+ {k:'(d) M2',t:'600',x:''},
+ {k:'(e)',t:'Interchange / exchange / swap the positions of P and Q',x:'REJECT: terbalikkan, ubah, "Change P and Q", ganti, songsang'}]},
+{n:'Question 6 — Latent heat', m:9, p:[
+ {k:'(a)',t:'Heat absorbed, boiling liquid to gas, 1 kg, without change in temperature',x:'All four elements needed'},
+ {k:'(b)(i)',t:'6.1 > / 6.2 < (or vice versa)',x:''},
+ {k:'(b)(ii)',t:'Same',x:''},
+ {k:'(b)(iii)',t:'Correct comparison for the case shown',x:''},
+ {k:'(c)(i)',t:'Heat changes, specific latent heat unchanged / constant',x:''},
+ {k:'(c)(ii)',t:'Correct relationship for the case shown',x:''},
+ {k:'(d) M1',t:'Convert 500 g → 0.5 kg',x:'This conversion is a mark on its own'},
+ {k:'(d) M2',t:'Substitution (0.5)(2.26 × 10⁶)',x:''},
+ {k:'(d) M3',t:'1.13 × 10⁶ J — with unit',x:''}]},
+{n:'Question 7 — Motor effect', m:9, p:[
+ {k:'(a)',t:"Fleming's Left Hand rule / Right Hand palm rule",x:''},
+ {k:'(b)',t:'Out from the paper / towards the front',x:''},
+ {k:'(c)',t:'Electrical energy → kinetic energy',x:'BOD: chemical→electrical→kinetic; electrical→mechanical'},
+ {k:'(d)',t:'High force / strong catapult field / strong resultant magnetic field',x:''},
+ {k:'(e)(i) M1',t:'Copper',x:''},
+ {k:'(e)(i) M2',t:'Low resistance / low resistivity / high current / high force / strong magnetic field',x:''},
+ {k:'(e)(ii) M1',t:'Low s.w.g. / high thickness',x:'REJECT: "Tebal / sangat tebal"'},
+ {k:'(e)(ii) M2',t:'Low resistance / high current / high force / strong magnetic field',x:'REJECT: "kerintangan rendah"'},
+ {k:'(f)',t:'3.7 V / high e.m.f. / high voltage / high potential difference',x:''}]},
+{n:'Question 8 — Gravitation & rockets', m:9, p:[
+ {k:'(a)',t:'Gravitational force per unit mass / weight per mass (define symbols)',x:'REJECT: "tarikan graviti per jisim", "gravitational pull per mass"'},
+ {k:'(b) M1',t:'Correct substitution into √(2GM/R)',x:''},
+ {k:'(b) M2',t:'11181.38 m/s or 1.12 × 10⁴ m/s (min 2 d.p.)',x:'Range 11180.33 – 11181.38 m/s accepted'},
+ {k:'(c)(i) M1',t:'High',x:''},
+ {k:'(c)(i) M2',t:'High thrust/force, high acceleration, high rate of change of momentum, large momentum',x:''},
+ {k:'(c)(ii) M1',t:'Low / light',x:''},
+ {k:'(c)(ii) M2',t:'High acceleration / large resultant force / low inertia',x:'REJECT: "high speed", "force required low"'},
+ {k:'(c)(iii) M1',t:'High',x:''},
+ {k:'(c)(iii) M2',t:'High force/thrust/acceleration/impulse/energy/momentum/mass of exhaust gas',x:'REJECT: "High Speed"'}]},
+{n:'Question 9 — Motion graph + vehicle essay (Section B)', m:20, p:[
+ {k:'(a)',t:'Displacement of 20 m in 1 s / per second / every second',x:''},
+ {k:'(b)(i) M1',t:'Correct substitution, e.g. (40−20)/4',x:''},
+ {k:'(b)(i) M2',t:'5 m s⁻² — with unit',x:''},
+ {k:'(b)(ii) M1',t:'Correct displacement, e.g. ½(8+4)(20) + (20×10) = 320',x:''},
+ {k:'(b)(ii) M2',t:'Average velocity 320/10',x:''},
+ {k:'(b)(ii) M3',t:'32 m s⁻¹ — with unit',x:''},
+ {k:'(c) M1',t:'Big mass',x:'REJECT: "Heavy mass"'},
+ {k:'(c) M2',t:'High inertia',x:''},
+ {k:'(c) M3',t:'Large momentum',x:''},
+ {k:'(c) M4',t:'Momentum directly proportional to mass / momentum = mass × velocity',x:''},
+ {k:'(c) M5',t:'Large forward force',x:''},
+ {k:'(c) M6',t:'Large backward / frictional force',x:'⚠️ Maximum 4 marks for part (c)'},
+ {k:'(d) M1',t:'Aerodynamic',x:''},
+ {k:'(d) M2',t:'Reduce air resistance / drag / larger forward resultant force / larger acceleration',x:'REJECT: "more further", "faster"'},
+ {k:'(d) M3',t:'Low density',x:''},
+ {k:'(d) M4',t:'Light / low mass / low inertia / high acceleration',x:''},
+ {k:'(d) M5',t:'High power',x:''},
+ {k:'(d) M6',t:'Large force / energy / acceleration / momentum',x:''},
+ {k:'(d) M7',t:'Alternating current',x:''},
+ {k:'(d) M8',t:'Voltage can be increased/reduced / changing magnetic field / produce induced e.m.f.',x:''},
+ {k:'(d) M9',t:'Choice: L',x:''},
+ {k:'(d) M10',t:'Justification restating M1,M3,M5,M7 and/or M2,M4,M6,M8',x:'⚠️ Dependent marking'}]},
+{n:'Question 10 — Resistivity + spring/magnet essay (Section B)', m:20, p:[
+ {k:'(a)(i)',t:"Conductor's ability to oppose current flow / resistance per unit length / in 1 m",x:''},
+ {k:'(a)(ii) M1',t:'Cross-sectional area πr² = (3.142)(0.38 × 10⁻³)²',x:''},
+ {k:'(a)(ii) M2',t:'Correct substitution (1.68×10⁻⁸)(0.07)/4.53708×10⁻⁷',x:''},
+ {k:'(a)(ii) M3',t:'2.591993737 × 10⁻³ Ω (min 2 d.p. / 3 s.f.)',x:''},
+ {k:'(a)(iii) M1',t:'Substitution 10²/2.591993737×10⁻³ (e.c.f. from a(ii)M3)',x:'e.c.f. allowed'},
+ {k:'(a)(iii) M2',t:'38580.34013 W / 3.858 × 10⁴ W — with unit',x:''},
+ {k:'(b)(i) M1',t:'State Q = E/V and Q = It',x:''},
+ {k:'(b)(i) M2',t:'Correct substitution V = E/It',x:''},
+ {k:'(b)(ii) M1',t:'P = VIt/t → P = VI',x:''},
+ {k:'(b)(ii) M2',t:'P = (V/R)(V) = V²/R',x:''},
+ {k:'(d) M1',t:'High resistivity',x:''},
+ {k:'(d) M2',t:'High resistance / more heat',x:''},
+ {k:'(d) M3',t:'Large spring constant',x:''},
+ {k:'(d) M4',t:'Large force / high velocity / short time upward / high kinetic or elastic P.E.',x:''},
+ {k:'(d) M5',t:'Large thickness',x:''},
+ {k:'(d) M6',t:'Large spring constant / large force / high stiffness / high elasticity',x:''},
+ {k:'(d) M7',t:'Strong magnetic field',x:''},
+ {k:'(d) M8',t:'Big force',x:''},
+ {k:'(d) M9',t:'Choice: Y',x:''},
+ {k:'(d) M10',t:'Justification restating M1,M3,M5,M7 and/or M2,M4,M6,M8',x:'⚠️ Dependent marking'}]},
+{n:'Question 11 — Buoyancy + hot-air balloon essay (Section B)', m:20, p:[
+ {k:'(a)(i)',t:'Archimedes (principle)',x:''},
+ {k:'(b) M1',t:'The temperature of the air in the lantern is high',x:''},
+ {k:'(b) M2',t:'The density of the air inside the lantern is low',x:''},
+ {k:'(b) M3',t:'Buoyant force / upthrust is produced',x:''},
+ {k:'(b) M4',t:'F = ρgV (symbols need NOT be defined)',x:''},
+ {k:'(b) M5',t:'Buoyant force is greater than the weight of the lantern',x:''},
+ {k:'(b) M6',t:'Resultant force acts upwards',x:'⚠️ Maximum 4 marks for part (b)'},
+ {k:'(c)(i) M1',t:'Temperature of air in Q is higher than P (or vice versa)',x:''},
+ {k:'(c)(i) M2',t:'Density of air in Q is lower than P',x:''},
+ {k:'(c)(i) M3',t:'Buoyant force on Q is higher than P',x:''},
+ {k:'(c)(ii) M4',t:'High temperature → low density of air',x:'"Inversely proportional" IS accepted here'},
+ {k:'(c)(ii) M5',t:'Low density of air → high buoyant force',x:'"Inversely proportional" IS accepted here'},
+ {k:'(d) M1/M2',t:'Nylon/polyester/synthetic balloon → strong, not tear, heat resistant, low density, waterproof',x:''},
+ {k:'(d) M3/M4',t:'Low density balloon → light / low mass',x:''},
+ {k:'(d) M5/M6',t:'High elasticity → less stretch / maintain shape / not tear',x:''},
+ {k:'(d) M7/M8',t:'Thick balloon → less stretch / not tear',x:''},
+ {k:'(d) M9/M10',t:'Large balloon → displaces more air / high buoyant force / high resultant force',x:''},
+ {k:'(d) M11/M12',t:'More burners → high temperature / low density air',x:'REJECT: "hot easily"'},
+ {k:'(d) M13/M14',t:'LPG / propane / butane → high rate of combustion / complete combustion',x:'REJECT: "More efficient"'},
+ {k:'(d) M15/M16',t:'Rattan / carbon fibre / aluminium basket → low density, light, absorb impact, strong',x:'⚠️ M15 and M16 must NOT be the same'},
+ {k:'(d) M21/M22',t:'Parachute valve → release hot air / reduce temperature / increase density',x:''},
+ {k:'(d) M25/M26',t:'Soft material under the basket → increase collision time / decrease impulsive force',x:''}]}
+];
+
+const Q2024 = [
+{n:'Q1 — Specific heat capacity', m:4, p:[
+ {k:'(a)',t:'Amount of HEAT energy, to raise/change/reduce the temperature of 1 kg by 1 °C / 1 K',x:'REJECT: "amount of energy" without "heat"'},
+ {k:'(b)(i)',t:'Any correct marking accepted',x:''},
+ {k:'(b)(ii)',t:'Specific heat capacity of land is SMALLER than sea water',x:'REJECT: "heat capacity", symbol c, "kenaikan suhu darat lebih cepat"'},
+ {k:'(c)',t:'Sea breeze',x:'REJECT: ocean breeze, perolakan / convection'}]},
+{n:'Q2 — Springs', m:3, p:[
+ {k:'—',t:'Answer accepted with no unit (unit means cm, follow the question). If in m, unit is compulsory',x:''},
+ {k:'M1',t:'Less / smaller (kurang / kecil) — must LINK to M2',x:''},
+ {k:'M2',t:'Copper spring has a lower spring constant / copper is softer / steel is stiffer / less elastic',x:'REJECT: kuat, tegar, lemah, strong, rigid, hard. Accept symbol Cu, reject Fe'}]},
+{n:'Q3 — Lens & ray diagram', m:4, p:[
+ {k:'(a)',t:'Converging lens / converge / positive (2024 wording)',x:'⚠️ 2025 REJECTED "converge/positive" — write CONVEX or CONVERGING'},
+ {k:'(b)',t:'Drawing — no units, rays must touch the middle line',x:'REJECT: pantulan, fraction answers'},
+ {k:'(c)(i)',t:'Decreases / berkurang',x:''},
+ {k:'(c)(ii)',t:'Diminished / small / shrink / dikecilkan / mengecut',x:'REJECT: kecut'}]},
+{n:'Q4 — Transistor circuit', m:8, p:[
+ {k:'M1',t:'Resistance in the LDR increases',x:''},
+ {k:'M2',t:'Base voltage increases (V_B > V_BE)',x:''},
+ {k:'M3',t:'I_b flows / not zero',x:'BOD: bertambah / increase'},
+ {k:'M4',t:'Transistor turns on / activated',x:''},
+ {k:'M5',t:'I_c high / flows',x:'⚠️ I_b and I_c must be TWO separate sentences'},
+ {k:'Calc M1',t:'Formula visible',x:''},
+ {k:'Calc M2',t:'Correct substitution, e.g. 50/60 × 18',x:''},
+ {k:'Calc M3',t:'Answer + unit: 15 V (or 18/60000 = 0.3 A)',x:''}]},
+{n:'Q5 — Diffraction & sound', m:5, p:[
+ {k:'(a)',t:'Diffraction (the noun)',x:'REJECT: diffract, diffracted. BOD: Difraction'},
+ {k:'(b)',t:'Relationship stated as "increases … increases"',x:'REJECT: berkadar songsang; "penyebaran" is not a physical quantity'},
+ {k:'(c)',t:'Energy decreases / energy spread / damping',x:'REJECT: any answer without mention of energy'},
+ {k:'M1',t:'Decrease the frequency of the sound',x:''},
+ {k:'M2',t:'Wavelength increases → diffracts more',x:'REJECT: "wave spread more" (no energy), "belau jauh"'}]},
+{n:'Q6 — Catapult field & a.c. motor', m:4, p:[
+ {k:'(a)',t:'Diagram 6.1 (a) < Diagram 6.2 (b) — name the diagrams',x:'REJECT: "6.1 < 6.2" alone'},
+ {k:'(b)',t:'The resultant MAGNETIC FIELD produced from the interaction between the magnetic field of the current-carrying conductor and the permanent magnetic field',x:'MUST contain "magnetic field". Accept paduan/bersih/interaksi/saling tindak. REJECT combination, gabungan, magnet sementara, Region'},
+ {k:'(c)',t:'Vibrate / does not rotate / shaking',x:'BOD: static / not moving / stationary. REJECT: kekal pada keadaan asal'},
+ {k:'(d)',t:'The direction of the force is reversed periodically / constantly changes',x:'REJECT: berkadar terus'}]},
+{n:'Q7 — Satellites', m:6, p:[
+ {k:'(a)',t:'Gravitational force / centripetal force',x:'⚠️ Note: the mass of the earth was NOT given — continue anyway'},
+ {k:'M1',t:'Correct calculation (unit may be ignored) / correct substitution',x:''},
+ {k:'M2',t:'Answer must include K where relevant',x:''},
+ {k:'(i)',t:'Geostationary',x:''},
+ {k:'(i) reason',t:'Always in the same geographical position / moves in the same direction as the earth\'s rotation / orbital period 24 h',x:''},
+ {k:'(ii)',t:'24 hours — same as the earth\'s rotation period',x:''}]},
+{n:'Q8 — e.m.f. & internal resistance', m:8, p:[
+ {k:'(a)',t:'Energy supplied / work done by an electrical source to move one coulomb of charge in a COMPLETE CIRCUIT',x:'⚠️ No value of R was given — use any value'},
+ {k:'M1',t:'E = I(R + r) — symbols must be correct',x:''},
+ {k:'M2',t:'Answer x does not need a unit here',x:''},
+ {k:'(i) m1',t:'More',x:''},
+ {k:'(i) m2',t:'e.m.f. increases / high voltage / high current / more energy',x:'Do not simply repeat "E increases" as the whole answer'},
+ {k:'(ii) m1',t:'Series (in English)',x:'REJECT: "siri"'},
+ {k:'(iii) m1',t:'LED',x:''},
+ {k:'(iii) m2',t:'Reduce energy lost / high efficiency / less heat / high output power / save electricity',x:'REJECT: "lebih terang" (in the question), "last longer", "reduce voltage lost". m1 & m2 must differ'}]},
+{n:'Structure — Impulsive force & safety helmet', m:6, p:[
+ {k:'—',t:'Impulsive force / weight / gravitational force',x:'REJECT: "gravity"'},
+ {k:'M1',t:'Inner part of the helmet is made of soft material',x:''},
+ {k:'M2',t:'Extend impact / contact time / absorb force / energy / impact',x:'REJECT: menyerap hentakan / hentaman'},
+ {k:'M3',t:'Helmet / outer part is strong / strong plastic / carbon fibre',x:'REJECT: topi kukuh / plastik keras'},
+ {k:'M4',t:'Difficult to break / strong / withstand high force',x:''},
+ {k:'M5',t:'Reduce impulsive force / rate of change of momentum',x:'REJECT: "reduce impact"'},
+ {k:'M6',t:'Impulsive force is inversely proportional to impact time',x:'"When impact time increases, impulsive force decreases" counts as M2+M5, not M6'}]},
+{n:'Essay — Pile driver', m:10, p:[
+ {k:'M1',t:'High height of the pile driver',x:''},
+ {k:'M2',t:'High momentum / force / energy / work / impulse / high velocity',x:'REJECT: high power, menghentam lebih kuat, pecutan tinggi'},
+ {k:'M3',t:'Large / heavy MASS of pile',x:'REJECT: "heavy pile" (no physics quantity)'},
+ {k:'M4',t:'High momentum / force / energy / impulse / high inertia',x:'REJECT: high power'},
+ {k:'M5',t:'Concrete / iron pile driver',x:''},
+ {k:'M6',t:'Strong / difficult to break / withstand high force / high inertia',x:''},
+ {k:'M7',t:'Sharp / pointed tip of the pile',x:''},
+ {k:'M8',t:'Produces high pressure / small surface area',x:'REJECT: "push in the pile"'},
+ {k:'M9',t:'Choice: R (concrete) / Q (iron)',x:'Dependent marking'},
+ {k:'M10',t:'Justification: M1,3,5,7 / M2,4,6,8 / M1,3,6,8…',x:''}]},
+{n:'Essay — Barometer', m:10, p:[
+ {k:'(a)',t:'Pressure caused by the WEIGHT of the air layer acting on the surface of the earth',x:'REJECT: "force of air per unit area"'},
+ {k:'—',t:'Mercury: high density / high cohesive force / low adhesive force / opaque / short barometer / does not wet glass / accurate reading',x:'REJECT: precise, precision, sensitive, peka, kepersisan'},
+ {k:'M1/M2',t:'Leather bag → strong / not tear / withstand force / pressure / compression',x:'REJECT: tahan lasak, tahan lama, durable, lasting'},
+ {k:'M3/M4',t:'Brass protector tube → protect the tube / glass, strong, does not break',x:'REJECT: tahan lasak, durable'},
+ {k:'M5/M6',t:'Ivory / steel pointer → does not react with mercury, does not rust, chemically inert',x:''},
+ {k:'M7/M8',t:'Thermometer → measure temperature / determine pressure at different temperatures',x:''},
+ {k:'M9',t:'Choice: Q',x:''},
+ {k:'M10',t:'Justification: M1,3,5,7 / M2,4,6,8',x:''}]},
+{n:'Nuclear — half-life, mass defect, reactor', m:20, p:[
+ {k:'Def',t:'The time taken for the number of nuclei / mass / activity to decay to HALF its INITIAL value',x:''},
+ {k:'M1',t:'The number of original nuclei is the same for both radioisotopes',x:''},
+ {k:'M2',t:'Half-life of X is greater than Y',x:'REJECT: "half-life fast"'},
+ {k:'M3',t:'Decay rate of X is lower than Y',x:'REJECT: "decay rate faster/slower", "kadar reputan lebih singkat"'},
+ {k:'M4',t:'The number of original nuclei is not affected by half-life',x:'REJECT: "bilangan asal seragam / uniform"'},
+ {k:'M5',t:'The shorter the half-life, the higher the decay rate',x:'REJECT: "berkadar songsang"'},
+ {k:'Mass M1',t:'Total mass before is greater / total mass after is smaller',x:''},
+ {k:'Mass M2/M3',t:'Mass loss / mass reduce → mass defect',x:''},
+ {k:'Mass M4',t:'Mass defect = total mass before − total mass after',x:''},
+ {k:'Mass M5',t:"E = mc² / Einstein's mass-energy equivalence equation",x:''},
+ {k:'Mass M6',t:'Mass defect changes into nuclear energy / mass and energy are interchangeable',x:'REJECT: "tenaga ubah jadi cacat jisim" (backwards)'},
+ {k:'R M1/M2',t:'Thick reactor wall → avoid leakage of radiation',x:'REJECT: elak sinaran terbebas / elak sinaran nuklear'},
+ {k:'R M3/M4',t:'Long half-life → not replaced frequently / long lasting',x:'REJECT: kadar reputan rendah, tidak mudah mereput, lambat mereput'},
+ {k:'R M5/M6',t:'Solid radioisotope → easy to handle / carry / does not spill',x:'REJECT: mudah alih / portable'},
+ {k:'R M7/M8',t:'Uranium-235/236 → longer half-life, fission occurs, chain reaction occurs',x:''},
+ {k:'R M9/M10',t:'Boron / cadmium control rod → absorb excess neutrons, control the chain reaction',x:''},
+ {k:'R M11/M12',t:'Graphite / heavy water moderator → slow down fast-moving neutrons',x:'REJECT: melambatkan tindak balas neutron'},
+ {k:'R M13/M14',t:'Water coolant → absorb heat, high specific heat capacity, prevent overheating',x:'REJECT: suhu lambat air, menyejukkan reaktor'},
+ {k:'R M15/M16',t:'Low density turbine → smaller inertia / light / small mass',x:'REJECT: "light turbine"'},
+ {k:'R M17-M24',t:'Thick wire → low resistance · copper / low resistivity · big turbine → cut more flux → higher e.m.f. · more turns of solenoid → cut more flux',x:'REJECT: "thick solenoid"'}]}
+];
+
+/* ============================ RENDER ============================ */
+const esc = s => s;
+
+function renderTraps(){
+  document.getElementById('trapList').innerHTML = TRAPS.map((t,i)=>`
+    <div class="card searchable">
+      <h3>${i+1}. ${t.t}</h3>
+      <div class="bm">${t.d}</div>
+      <div class="row"><span class="tag t-no">REJECT</span><div>${t.bad.map(b=>`<span class="no">${b}</span>`).join(' &nbsp; ')}</div></div>
+      <div class="row"><span class="tag t-ok">WRITE</span><div>${t.good.map(b=>`<span class="kw">${b}</span>`).join(' &nbsp; ')}</div></div>
+    </div>`).join('');
+}
+
+function renderTopics(){
+  document.getElementById('topicList').innerHTML = TOPICS.map(t=>`
+    <h2>${t.n}</h2>
+    ${t.e.map(e=>`
+      <div class="card searchable">
+        <h3>${e.q}</h3>
+        ${e.must.length?`<div class="row"><span class="tag t-must">MUST</span><div>${e.must.join('<br>')}</div></div>`:''}
+        ${e.ok.length?`<div class="row"><span class="tag t-ok">ACCEPT</span><div>${e.ok.map(x=>`<span class="kw">${x}</span>`).join(' &nbsp; ')}</div></div>`:''}
+        ${e.no.length?`<div class="row"><span class="tag t-no">REJECT</span><div>${e.no.map(x=>`<span class="no">${x}</span>`).join(' &nbsp; ')}</div></div>`:''}
+        ${e.note?`<div class="row"><span class="tag t-note">NOTE</span><div>${e.note}</div></div>`:''}
+      </div>`).join('')}
+  `).join('');
+}
+
+function renderQ(list, elId, year){
+  document.getElementById(elId).innerHTML =
+    `<h2>SPM ${year} Paper 2 — tick each mark point you actually wrote</h2>
+     <div class="hitnote">Only tick a point if you wrote it in the exact form the scheme allows. Be strict with yourself — the examiner will be.</div>` +
+    list.map((q,qi)=>`
+      <div class="card searchable">
+        <h3>${q.n}<span class="pill">${q.m} marks</span></h3>
+        ${q.p.map((p,pi)=>`
+          <label class="chk"><input type="checkbox" data-y="${year}" onchange="tick(this)">
+            <span class="mk">${p.k}</span>
+            <span>${p.t}${p.x?`<br><span style="color:var(--dim);font-size:12.3px">${p.x}</span>`:''}</span>
+          </label>`).join('')}
+      </div>`).join('');
+}
+
+function tick(el){
+  el.closest('label').classList.toggle('done', el.checked);
+  updateScore();
+}
+function updateScore(){
+  const sec = document.querySelector('section.on');
+  const boxes = sec ? sec.querySelectorAll('input[type=checkbox]') : [];
+  const done = [...boxes].filter(b=>b.checked).length;
+  document.getElementById('scoreVal').textContent = done;
+  document.getElementById('scoreMax').textContent = boxes.length ? '/ ' + boxes.length + ' mark points ticked' : '';
+  document.getElementById('scorebar').style.display = boxes.length ? 'flex' : 'none';
+}
+function resetAll(){
+  document.querySelectorAll('input[type=checkbox]').forEach(b=>{b.checked=false;b.closest('label').classList.remove('done');});
+  updateScore();
+}
+
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+  document.getElementById('search').value='';
+  document.querySelectorAll('.card,h2,.hitnote').forEach(c=>c.classList.remove('hidden'));
+  document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));
+  document.querySelectorAll('section').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');
+  document.getElementById(b.dataset.s).classList.add('on');
+  window.scrollTo(0,0);
+  updateScore();
+});
+
+function doSearch(v){
+  const q = v.trim().toLowerCase();
+  document.querySelectorAll('.card,h2,.hitnote').forEach(c=>c.classList.remove('hidden'));
+  if(!q){
+    document.querySelectorAll('section').forEach(s=>s.classList.remove('on'));
+    document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));
+    const b=document.querySelector('nav button'); b.classList.add('on');
+    document.getElementById(b.dataset.s).classList.add('on');
+    updateScore(); return;
+  }
+  document.querySelectorAll('section').forEach(s=>s.classList.remove('on'));
+  document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));
+  document.querySelectorAll('section').forEach(s=>{
+    let any=false;
+    s.querySelectorAll('.card').forEach(c=>{
+      const hit = c.textContent.toLowerCase().includes(q);
+      c.classList.toggle('hidden', !hit); if(hit) any=true;
+    });
+    // hide any h2 heading whose whole group is hidden
+    s.querySelectorAll('h2').forEach(h=>{
+      let n=h.nextElementSibling, vis=false;
+      while(n && n.tagName!=='H2'){ if(n.classList.contains('card') && !n.classList.contains('hidden')) vis=true; n=n.nextElementSibling; }
+      h.classList.toggle('hidden', !vis);
+    });
+    s.querySelectorAll('.hitnote').forEach(h=>h.classList.add('hidden'));
+    s.classList.toggle('on', any);
+  });
+  document.getElementById('scorebar').style.display='none';
+}
+document.getElementById('search').addEventListener('input', e=>doSearch(e.target.value));
+
+renderTraps(); renderTopics();
+renderQ(Q2025,'q2025List',2025);
+renderQ(Q2024,'q2024List',2024);
+updateScore();
+</script>
+</body>
+</html>
